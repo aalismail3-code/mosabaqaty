@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <title>تحدي الأعلام</title>
+  <style>
+        .btn-danger{
+          color: #fff !important;
+          background: #e53935 !important;
+          border: none !important;
+        }
+        .btn-success{
+          color:#fff;
+          background:linear-gradient(135deg, var(--success), #1dd39a)
+        }
+    :root{
+      --bg-1:#f4f7ff;
+      --bg-2:#edf3ff;
+      --surface:rgba(255,255,255,.92);
+      --text:#182033;
+      --muted:#707a92;
+      --line:rgba(88,104,156,.16);
+      --shadow-lg:0 24px 60px rgba(23,32,70,.14);
+      --shadow-md:0 14px 30px rgba(23,32,70,.10);
+      --shadow-sm:0 8px 18px rgba(23,32,70,.08);
+      --primary:#6c63ff;
+      --primary-2:#4d9fff;
+      --accent:#ff964f;
+      --success:#16bf8a;
+      --tile-done:#97a1b4;
+      --radius-2xl:36px;
+      --radius-xl:28px;
+      --radius-lg:24px;
+      --radius-md:18px;
+      --radius-sm:14px;
+      --container-max:1420px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+
+    body{
+      min-height:100vh;
+      font-family:"Cairo",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(108,99,255,.15), transparent 24%),
+        radial-gradient(circle at 88% 14%, rgba(77,159,255,.14), transparent 20%),
+        radial-gradient(circle at 50% 100%, rgba(255,150,79,.12), transparent 24%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      padding:16px;
+    }
+
+    img{max-width:100%;display:block}
+
+    button{
+      font-family:inherit;
+      border:none;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+
+    button:hover{transform:translateY(-2px)}
+    button:active{transform:translateY(0)}
+    button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+    .app-shell{
+      width:min(var(--container-max), 100%);
+      margin:0 auto;
+    }
+
+    .board-shell,
+    .question-shell{
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,.82);
+      border-radius:var(--radius-2xl);
+      box-shadow:var(--shadow-lg);
+      overflow:hidden;
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      padding:20px 24px;
+      background:linear-gradient(135deg, #2f3548 0%, #434b64 52%, #2a3043 100%);
+      color:#fff;
+    }
+
+    .brand-group{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+      flex:1 1 320px;
+    }
+
+    .logo-badge{
+      width:60px;
+      height:60px;
+      border-radius:20px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, var(--accent), #ffb15e);
+      color:#fff;
+      font-size:28px;
+      flex-shrink:0;
+      box-shadow:0 12px 24px rgba(255,150,79,.28);
+    }
+
+    .brand-text h1,
+    .brand-text h2{
+      font-size:1.7rem;
+      line-height:1.1;
+      font-weight:900;
+      margin:0;
+    }
+
+    .brand-text p{
+      margin-top:5px;
+      color:rgba(255,255,255,.78);
+      font-size:.92rem;
+      font-weight:700;
+    }
+
+    .toolbar{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:10px;
+      flex-wrap:wrap;
+      flex:1 1 260px;
+    }
+
+    .btn{
+      min-height:48px;
+      padding:12px 18px;
+      border-radius:16px;
+      font-size:.98rem;
+      font-weight:800;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      white-space:nowrap;
+      box-shadow:var(--shadow-sm);
+    }
+
+    .btn-primary{color:#fff;background:linear-gradient(135deg, var(--accent), #ff9f56)}
+    .btn-secondary{color:#fff;background:linear-gradient(135deg, var(--primary), var(--primary-2))}
+    .btn-soft{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+    .btn-light{color:var(--text);background:#edf2ff;border:1px solid #dbe6ff}
+
+    .turn-indicator{
+      margin:0 24px;
+      padding:14px 18px;
+      border-radius:20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      background:linear-gradient(135deg, rgba(108,99,255,.08), rgba(77,159,255,.1));
+      border:1px solid rgba(108,99,255,.13);
+    }
+
+    .turn-indicator strong{
+      font-size:1rem;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .turn-badge{
+      padding:8px 14px;
+      border-radius:999px;
+      color:#fff;
+      font-weight:900;
+      background:linear-gradient(135deg, var(--success), #1dd39a);
+      box-shadow:0 10px 18px rgba(22,191,138,.2);
+    }
+
+    .board-content{padding:22px 24px 24px}
+
+    .questions-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
+      gap:20px;
+    }
+
+    .question-card{
+      background:linear-gradient(135deg,#ffffff,#f8f9fa);
+      border-radius:20px;
+      overflow:hidden;
+      cursor:pointer;
+      transition:var(--transition);
+      box-shadow:0 8px 20px rgba(0,0,0,.15);
+    }
+
+    .question-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 16px 30px rgba(0,0,0,.25);
+    }
+
+    .question-card.answered{
+      opacity:.7;
+      filter:grayscale(.3);
+      cursor:default;
+    }
+
+    .card-header{
+      position:relative;
+      overflow:hidden;
+      padding:28px 16px;
+      text-align:center;
+      color:#fff;
+    }
+
+    .card-title{
+      font-size:.88rem;
+      font-weight:800;
+      opacity:.95;
+      margin-bottom:10px;
+    }
+
+    .card-footer{
+      padding:12px;
+      text-align:center;
+      background:#fff;
+      color:#333;
+    }
+
+    .status{
+      font-size:.75rem;
+      font-weight:800;
+      padding:6px 12px;
+      border-radius:20px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      
+    }
+
+    .status-number{
+      font-size:2.18rem;
+      font-weight:900;
+      line-height:1;
+      background:linear-gradient(135deg,var(--bg-primary),var(--bg-secondary));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .status-solved{
+      background:var(--success);
+      color:#fff;
+    }
+
+    .status-unsolved{
+      background:var(--primary-2);
+      color:#fff;
+    }
+
+    .points{
+      font-size:2.2rem;
+      font-weight:900;
+    }
+
+    .difficulty{
+      font-size:.8rem;
+      margin-top:6px;
+      opacity:.9;
+    }
+
+    .board-note{
+      margin-top:16px;
+      color:var(--muted);
+      font-size:.95rem;
+      font-weight:700;
+      text-align:center;
+    }
+
+    .question-content{
+      display:grid;
+      grid-template-columns:minmax(0,1.35fr) minmax(320px,.8fr);
+      gap:20px;
+      padding:22px 24px 24px;
+    }
+
+    .question-panel,
+    .answer-panel{
+      background:linear-gradient(180deg,#fff,#f8fbff);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:22px;
+      box-shadow:var(--shadow-sm);
+    }
+
+    .meta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:16px;
+    }
+
+    .meta-chip{
+      padding:8px 12px;
+      border-radius:999px;
+      background:#edf2ff;
+      color:#36415f;
+      font-size:.78rem;
+      font-weight:800;
+      border:1px solid #dbe6ff;
+    }
+
+    .question-title{
+      font-size:1.9rem;
+      line-height:1.5;
+      font-weight:900;
+      margin-bottom:8px;
+    }
+
+    .question-subtitle{
+      color:var(--muted);
+      font-size:1rem;
+      font-weight:700;
+      margin-bottom:18px;
+    }
+
+    .image-wrap{
+      position:relative;
+      overflow:hidden;
+      border-radius:26px;
+      background:linear-gradient(180deg,#f6f9ff,#eef4ff);
+      border:1px solid #dce7ff;
+      box-shadow:var(--shadow-sm);
+      min-height:260px;
+    }
+
+    .image-wrap img{
+      width:100%;
+      max-height:420px;
+      min-height:260px;
+      object-fit:contain;
+      background:#edf2ff;
+      cursor:zoom-in;
+      padding:12px;
+    }
+
+    .zoom-hint{
+      position:absolute;
+      left:14px;
+      bottom:14px;
+      background:rgba(24,32,51,.76);
+      color:#fff;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:.78rem;
+      font-weight:800;
+    }
+
+    .answer-panel h3{
+      font-size:1.25rem;
+      font-weight:900;
+      margin-bottom:12px;
+    }
+
+    .answer-box{
+      min-height:120px;
+      padding:18px;
+      border-radius:20px;
+      margin-bottom:14px;
+      background:linear-gradient(180deg,#f7faff,#f0f5ff);
+      border:1px dashed #cfd9f6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+
+    .answer-placeholder,
+    .answer-text{
+      width:100%;
+      display:block;
+      text-align:center;
+      line-height:1.8;
+      word-break:break-word;
+    }
+
+    .answer-placeholder{
+      color:var(--muted);
+      font-size:1rem;
+      font-weight:700;
+    }
+
+    .answer-text{
+      color:var(--text);
+      font-size:2rem;
+      font-weight:900;
+    }
+
+    .answer-actions{
+      display:grid;
+      gap:12px;
+    }
+
+    .answer-actions .btn{width:100%}
+
+    .footer-actions{
+      margin-top:14px;
+      display:grid;
+      gap:12px;
+    }
+
+    .answered-state{
+      padding:12px 14px;
+      border-radius:18px;
+      background:linear-gradient(135deg, rgba(22,191,138,.1), rgba(29,211,154,.12));
+      border:1px solid rgba(22,191,138,.18);
+      color:#0d7d5d;
+      font-weight:800;
+      line-height:1.9;
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      padding:24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(12,16,29,.84);
+      z-index:9999;
+      cursor:zoom-out;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .18s ease;
+    }
+
+    .overlay.active{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .overlay img{
+      max-width:min(1100px, 96vw);
+      max-height:90vh;
+      border-radius:24px;
+      background:#fff;
+      box-shadow:0 25px 70px rgba(0,0,0,.34);
+      padding:10px;
+    }
+
+    @media (max-width: 1080px){
+      .question-content{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 840px){
+      body{padding:12px}
+      .questions-grid{grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));gap:12px}
+      .points{font-size:1.5rem}
+      .topbar,.board-content,.question-content{padding-left:16px;padding-right:16px}
+      .turn-indicator{margin-left:16px;margin-right:16px}
+      .brand-text h1,.brand-text h2{font-size:1.45rem}
+      .question-title{font-size:1.55rem}
+    }
+
+    @media (max-width: 640px){
+      body{padding:10px}
+      .board-shell,.question-shell{border-radius:24px}
+      .topbar{padding:14px}
+      .brand-group,.toolbar{flex:1 1 100%}
+      .toolbar{justify-content:stretch}
+      .toolbar .btn{flex:1 1 calc(50% - 6px);min-width:0}
+      .logo-badge{width:52px;height:52px;border-radius:16px;font-size:24px}
+      .brand-text h1,.brand-text h2{font-size:1.22rem}
+      .brand-text p{font-size:.82rem}
+      .turn-indicator{padding:12px 14px;border-radius:16px}
+      .turn-indicator strong{font-size:.95rem}
+      .board-content{padding-top:16px}
+      .question-panel,.answer-panel{padding:16px;border-radius:22px}
+      .meta-row{gap:6px;margin-bottom:12px}
+      .meta-chip{padding:6px 9px;font-size:.68rem}
+      .question-title{font-size:1.25rem}
+      .question-subtitle{font-size:.9rem}
+      .image-wrap{min-height:200px;border-radius:20px}
+      .image-wrap img{min-height:200px;max-height:300px;padding:8px}
+      .zoom-hint{font-size:.7rem;padding:7px 10px;left:10px;bottom:10px}
+      .answer-box{min-height:88px;padding:14px;border-radius:16px}
+      .answer-placeholder{font-size:.92rem}
+      .answer-text{font-size:1.35rem}
+      .btn{min-height:44px;padding:11px 14px;font-size:.9rem;border-radius:14px}
+      .overlay{padding:12px}
+      .overlay img{border-radius:18px}
+    }
+
+    @media (max-width: 420px){
+      .toolbar .btn{flex:1 1 100%}
+      .question-title{font-size:1.14rem}
+      .answer-text{font-size:1.18rem}
+    }
+  
+/* ==================== AIR STYLE OVERRIDES ==================== */
+:root{--bg-primary:#0a0e27;--bg-secondary:#13183f;--surface-light:rgba(255,255,255,.95);--text-primary:#fff;--accent-gold:#ffd700;--accent-blue:#4d9fff;--accent-green:#16bf8a;--accent-red:#ef4444;--shadow:0 25px 40px rgba(0,0,0,.25);--transition:all .3s cubic-bezier(.4,0,.2,1);--text:#1a1a1a;--muted:#5f6c8c;--radius-2xl:24px;--radius-xl:24px;--radius-md:16px;--primary:#4d9fff;--primary-2:#3d7ed4;--accent:#ffd700;--success:#16bf8a;--tile-done:#6b7280}
+body{color:var(--text-primary)!important;background:linear-gradient(135deg,var(--bg-primary) 0%,var(--bg-secondary) 100%)!important;padding:20px!important}button{transition:var(--transition)!important}button:hover{transform:translateY(-2px);filter:brightness(1.05)}.app-shell{max-width:1600px!important;width:100%!important;margin:0 auto!important}.board-shell,.question-shell{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;backdrop-filter:none!important}.topbar{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.05))!important;backdrop-filter:blur(12px)!important;border-radius:var(--radius-2xl)!important;padding:20px 32px!important;margin-bottom:24px!important;border:1px solid rgba(255,255,255,.1)!important}.logo-badge{width:56px!important;height:56px!important;background:linear-gradient(135deg,var(--accent-gold),#ff9933)!important;color:#1a1a1a!important;border-radius:20px!important;box-shadow:0 8px 20px rgba(255,215,0,.3)!important}.brand-text h1,.brand-text h2{font-size:1.8rem!important;font-weight:900!important;line-height:1.2!important;color:#fff!important}.brand-text p{font-size:.85rem!important;opacity:.8!important;color:#fff!important}.btn{background:rgba(255,255,255,.1)!important;color:#fff!important;backdrop-filter:blur(5px)!important;box-shadow:none!important;border-radius:16px!important;padding:12px 24px!important;min-height:48px!important;font-weight:800!important}.btn-primary,.btn-secondary{background:linear-gradient(135deg,var(--accent-blue),#3d7ed4)!important;box-shadow:0 4px 12px rgba(77,159,255,.3)!important;color:#fff!important}.btn-soft{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.1)!important}.btn-light{background:linear-gradient(135deg,var(--accent-gold),#e6b800)!important;color:#1a1a1a!important;border:0!important}.btn-danger{background:linear-gradient(135deg,var(--accent-red),#b91c1c)!important;color:#fff!important}.btn-success{background:linear-gradient(135deg,var(--accent-green),#0e9f6e)!important;color:#fff!important}.turn-indicator{background:rgba(0,0,0,.3)!important;border-radius:20px!important;padding:16px 24px!important;margin:0 0 24px 0!important;color:#fff!important;border:0!important}.turn-badge{background:var(--accent-gold)!important;color:#1a1a1a!important;box-shadow:none!important;padding:6px 16px!important}.board-content{padding:0!important}.board-note{color:rgba(255,255,255,.78)!important;margin-top:18px!important}.board-grid{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:24px!important;padding:14px!important;box-shadow:none!important}.category-head,.map-card,.question-tile{box-shadow:0 8px 20px rgba(0,0,0,.15)!important}.question-tile,.map-card{transition:var(--transition)!important}.question-tile:hover,.map-card:hover{transform:translateY(-8px)!important;box-shadow:0 16px 30px rgba(0,0,0,.25)!important}.map-card{background:linear-gradient(135deg,#fff,#f8f9fa)!important;border-radius:20px!important;border:0!important;overflow:hidden!important}.map-card.completed{opacity:.7;filter:grayscale(.3)}.map-card-content{background:#fff!important;color:#333!important}.map-card-points{font-size:2rem!important;color:#1a1a1a!important}.map-card-status{background:var(--accent-blue)!important;color:#fff!important}.question-shell{background:var(--surface-light)!important;border-radius:var(--radius-2xl)!important;overflow:hidden!important;color:var(--text)!important;box-shadow:var(--shadow)!important}.question-shell .topbar{border-radius:0!important;margin-bottom:0!important;background:linear-gradient(135deg,var(--bg-primary),var(--bg-secondary))!important}.question-content{padding:32px!important;grid-template-columns:1fr 400px!important}.question-panel{background:#f8f9fa!important;border-radius:20px!important;border:1px solid rgba(0,0,0,.06)!important;box-shadow:0 8px 20px rgba(0,0,0,.08)!important}.meta-chip{background:rgba(77,159,255,.12)!important;color:#30446f!important;border:1px solid rgba(77,159,255,.18)!important}.question-title{color:var(--accent-red)!important;text-align:center!important;font-weight:900!important}.question-subtitle{text-align:center!important;color:var(--muted)!important}.image-wrap{background:#fff!important;border:1px solid rgba(0,0,0,.08)!important;border-radius:20px!important;box-shadow:0 4px 12px rgba(0,0,0,.08)!important}.answer-panel{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%)!important;color:#fff!important;border-radius:20px!important;padding:24px!important;max-width:700px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important}.answer-box{background:rgba(255,255,255,.2)!important;border:0!important;border-radius:16px!important;padding:48px 24px!important;margin:24px 0!important;min-height:220px!important;color:#fff!important}.answer-placeholder,.answer-text{color:#fff!important}.answered-state{background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.18)!important;color:#fff!important;text-align:center!important}.overlay{background:rgba(12,16,29,.9)!important}.overlay-text{color:#1a1a1a!important}@media(max-width:640px){body{padding:12px!important}.topbar{padding:16px!important}.toolbar{width:100%!important}.toolbar .btn{flex:1 1 calc(50% - 6px)!important;min-width:0!important}.logo-badge{width:52px!important;height:52px!important;border-radius:16px!important}.brand-text h1,.brand-text h2{font-size:1.22rem!important}.turn-indicator{padding:12px 14px!important;border-radius:16px!important}.question-content{grid-template-columns:1fr!important;padding:16px!important}.question-panel,.answer-panel{padding:16px!important;border-radius:22px!important}.answer-box{min-height:180px!important;padding:20px 16px!important}.map-card-points{font-size:1.5rem!important}}@media(max-width:420px){.toolbar .btn{flex:1 1 100%!important}}
+
+.info-bar{
+  background:rgba(0,0,0,.3);
+  border-radius:20px;
+  padding:16px 24px;
+  margin-bottom:24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  color:#fff;
+}
+
+.info-item{
+  font-size:1rem;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-weight:700;
+}
+
+.info-badge{
+  background:var(--accent-gold);
+  color:#1a1a1a;
+  padding:6px 16px;
+  border-radius:999px;
+  font-weight:900;
+}
+
+/* Match question cards to the category theme */
+.question-card{
+  background:linear-gradient(135deg,var(--bg-primary),var(--bg-secondary))!important;
+  border:1px solid var(--bg-secondary)!important;
+}
+
+.card-header,
+.card-footer{
+  position:relative;
+  overflow:hidden;
+}
+
+.card-header::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:url('./خلفية/منتجات.png') center/cover no-repeat;
+  opacity:1.0;
+  pointer-events:none;
+}
+
+.card-header > *,
+.card-footer > *{
+  position:relative;
+  z-index:1;
+}
+
+.card-footer{
+  color:#fff!important;
+  border-top:1px solid rgba(255,255,255,.12)!important;
+}
+
+@media (max-width:640px){
+
+  .info-bar{
+    padding:12px 14px;
+    border-radius:16px;
+  }
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app"></div>
+  </div>
+
+  <div class="overlay" id="imageOverlay" aria-hidden="true">
+    <img id="overlayImage" src="" alt="تكبير صورة السؤال">
+  </div>
+
+  <script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+    // ==================== START: Global State Sync Helpers ====================
+    const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+    const DEFAULT_SCORES = { right: 0, left: 0 };
+
+    function loadGlobalGameState() {
+      try {
+        const saved = UserLocalStorage.getItem('globalGameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+            scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+            turn: parsed.turn === 'left' ? 'left' : 'right'
+          };
+        }
+      } catch(e) { console.warn("Failed to load global state", e); }
+      return { teams: DEFAULT_TEAMS, scores: DEFAULT_SCORES, turn: 'right' };
+    }
+
+    function saveGlobalGameState(teams, scores, turn) {
+      const state = { teams, scores, turn };
+      UserLocalStorage.setItem('globalGameState', JSON.stringify(state));
+      window.dispatchEvent(new StorageEvent('storage', { key: UserLocalStorage.getRawKey('globalGameState'), newValue: JSON.stringify(state) }));
+    }
+
+    function updateGlobalScores(newScores) {
+      const current = loadGlobalGameState();
+      const updatedScores = { ...current.scores, ...newScores };
+      saveGlobalGameState(current.teams, updatedScores, current.turn);
+      return updatedScores;
+    }
+
+    function updateGlobalTurn(newTurn) {
+      const current = loadGlobalGameState();
+      saveGlobalGameState(current.teams, current.scores, newTurn);
+      return newTurn;
+    }
+    // ==================== END: Global State Sync Helpers ====================
+
+    // ========== إعداد ملفات الأسئلة والإجابات من مجلدات mark/Quistion وmark/answer ==========
+    // ملاحظة: يجب أن تكون أسماء الملفات متطابقة بين المجلدين
+      const groups = [
+            {
+                id: 1,
+                name: 'المجموعة 1 - الماركات الغذائية',
+                items: [
+                    { name: 'afia', question: 'ما هي هذه الماركة الشهيرة للزيوت والدهون؟', answer: 'Afia' },
+                    { name: 'baja', question: 'ماهي الوان هذا المنتج', answer: 'Baja الازرق و  السماوي' },
+                    { name: 'bounty', question: 'ماهي الوان هذا المنتج', answer: '  السماوي Bounty' },
+                    { name: 'bread', question: 'ما اسم هذه الماركة الشهيرة للخبز؟', answer: 'Fuchsia فوشية' },
+                    { name: 'do', question: 'تعرف على  ماركة الدجاج ', answer: 'دو Doux' },
+                    { name: 'goody', question: 'ماهو اللون الغالب لهذا المنتج', answer: 'الاصفر' },
+                    { name: 'jam', question: 'تعرف على ماركة هذا المربي', answer: 'حلواني' },
+                    { name: 'kaboos', question: 'ماهو اللون الغالب لهذا المنتج', answer: 'السماوي' },
+                    { name: 'kiri', question: 'تعرف على هذه الماركة الشهيرة للجبن', answer: 'Kiri' },
+                    { name: 'puck', question: 'أي ماركة معروفة بالجبن المثلثات؟', answer: 'Puck' },
+                ]
+            }
+        ];
+
+    const markItems = groups.flatMap((group) => group.items);
+
+    function getQuestionImagePath(item) {
+      const questionFile = item.name === 'kiri1' ? `${item.name}.png` : `${item.name} copy.png`;
+      return `./mark/Quistion/${questionFile}`;
+    }
+
+    function getAnswerImagePath(item) {
+      if (item.name === 'kiri1') {
+        return getQuestionImagePath(item);
+      }
+
+      return `./mark/answer/${item.name}.png`;
+    }
+
+    const quistionFiles = markItems.map((item) => {
+      return item.name === 'kiri1' ? `${item.name}.png` : `${item.name} copy.png`;
+    });
+
+    const columnsCount = 5;
+    const totalQuestions = quistionFiles.length;
+    const rowsCount = Math.ceil(totalQuestions / columnsCount);
+
+    function getLevelConfig(index) {
+      if (index % 4 === 0) {
+        return { name: 'درجة 100', points: 100, difficulty: '', time: '10 ثواني', color: 'linear-gradient(135deg,#1ec7a6,#0fb78f)' };
+      } else if (index % 4 === 1) {
+        return { name: 'درجة 300', points: 300, difficulty: '', time: '20 ثانية', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)' };
+      } else if (index % 4 === 2) {
+        return { name: 'درجة 400', points: 400, difficulty: '', time: '30 ثانية', color: 'linear-gradient(135deg,#ff6b6b,#ff4d6d)' };
+      } else {
+        return { name: 'درجة 500', points: 500, difficulty: '', time: '40 ثانية', color: 'linear-gradient(135deg,#b36bff,#7d4dff)' };
+      }
+    }
+
+        function getLevelConfig(index){return{name:'درجة 100',points:100,difficulty:'سهل',time:'10 ثواني',color:'linear-gradient(135deg,#1ec7a6,#0fb78f)'}}function fileNameToAnswer(fileName){return fileName.replace(/\.(png|jpg|jpeg|webp)$/i,'').trim()}function getTileKey(idx){return 'logo-'+idx}function loadProgress(){try{const saved=UserLocalStorage.getItem(PROGRESS_KEY);if(saved){const p=JSON.parse(saved);return new Set(Array.isArray(p)?p:(p.answeredQuestions||[]))}}catch(e){}return new Set()}function saveProgress(){UserLocalStorage.setItem(PROGRESS_KEY,JSON.stringify({answeredQuestions:Array.from(answered)}))}
+
+
+    const markCategory = {
+      id: 42,
+      title: 'تحدي المنتجات',
+      desc: 'شاهد صورة المنتج ثم اختر اسمه الصحيح. عند إظهار الإجابة ستظهر صورة المنتج الصحيحة.',
+      boardColumns: Array.from({ length: columnsCount }, (_, i) => ({
+        title: `منتج رقم ${i + 1}`,
+        image: `./mark/Quistion/${quistionFiles[i] || ''}`
+      })),
+      levels: Array.from({ length: rowsCount }, (_, i) => getLevelConfig(i))
+    };
+
+    function getQuestionIndex(colIndex, levelIndex) {
+      return (levelIndex * columnsCount) + colIndex;
+    }
+
+    function getQuestionLabel(colIndex, levelIndex) {
+      return ` ${getQuestionIndex(colIndex, levelIndex) + 1}`;
+    }
+
+    const questionsData = {
+      getQuestion(colIndex, levelIndex) {
+        const questionIndex = getQuestionIndex(colIndex, levelIndex);
+        const item = markItems[questionIndex];
+        if (!item) return null;
+
+        return {
+          text: item.question,
+          img: getQuestionImagePath(item),
+          answerImg: getAnswerImagePath(item),
+          answer: item.answer
+        };
+      }
+    };
+
+    // Load global state
+    let globalState = loadGlobalGameState();
+    let teams = { ...globalState.teams };
+    let scores = { ...globalState.scores };
+    let currentTurn = globalState.turn;
+    let answered = new Set(); // Local answered set for mark category
+
+    const app = document.getElementById('app');
+    const overlay = document.getElementById('imageOverlay');
+    const overlayImage = document.getElementById('overlayImage');
+
+    function getTurnName() {
+      return currentTurn === 'right' ? teams.right : teams.left;
+    }
+
+    function getTileKey(colIdx, lvlIdx) {
+      return `mark-${colIdx}-${lvlIdx}`;
+    }
+
+    function updateScore(team, operation) {
+      const delta = 100;
+      let newScore = scores[team];
+      if (operation === 'plus') {
+        newScore += delta;
+      } else {
+        newScore = Math.max(0, newScore - delta);
+      }
+      scores[team] = newScore;
+      updateGlobalScores({ [team]: newScore });
+      renderBoard();
+    }
+
+    function buildQuestionCards() {
+      return markCategory.levels.map((level, lvlIdx) => {
+        return markCategory.boardColumns.map((col, colIdx) => {
+          const key = getTileKey(colIdx, lvlIdx);
+          const done = answered.has(key);
+          const questionExists = !!questionsData.getQuestion(colIdx, lvlIdx);
+          if (!questionExists) {
+            return '';
+          }
+
+          const questionIndex = getQuestionIndex(colIdx, lvlIdx);
+          const cardTone = done ? 'linear-gradient(135deg,var(--tile-done),#7f889a)' : level.color;
+          return `
+            <div class="question-card ${done ? 'answered' : ''}" data-col="${colIdx}" data-lvl="${lvlIdx}">
+              <div class="card-header" style="background:${cardTone}">
+                <div class="card-title">السؤال ${questionIndex + 1}</div>
+                <div class="points">${level.points}</div>
+                <div class="difficulty">${done ? '✓ تم عرض السؤال' : level.difficulty}</div>
+              </div>
+              <div class="card-footer" style="background:${cardTone}; color:#fff;">
+                <div class="status ${done ? 'status-solved' : 'status-unsolved'}">
+                  ${done ? '✓ تم العرض' : ` <span class="status-number">${getQuestionIndex(colIdx, lvlIdx) + 1}</span>`}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }).join('');
+    }
+
+    function renderBoard() {
+      app.innerHTML = `
+        <section class="board-shell">
+          <div class="topbar">
+            <div class="brand-group">
+              <div class="logo-badge">🛒</div>
+              <div class="brand-text">
+                <h1>${markCategory.title}</h1>
+                <p>${markCategory.desc}</p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-soft" id="backToCategoriesBtn" type="button"><i class="fas fa-arrow-right"></i> الرجوع للفئات</button>
+              <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-rotate-left"></i> إعادة تعيين الكل</button>
+              <button class="btn btn-primary" id="toggleTurnBtn" type="button"><i class="fas fa-exchange-alt"></i> تبديل الدور</button>
+            </div>
+          </div>
+          ${SharedContestantBar.renderScoreboard({
+            teams: teams,
+            scores: scores,
+            activeTeam: currentTurn,
+            teamOrder: ['right', 'left'],
+            buttonPayloadType: 'op'
+          })}
+
+          <div class="info-bar">
+            <div class="info-item">
+              <i class="fas fa-users"></i>
+              الدور الحالي: <span class="info-badge">${getTurnName()}</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-question-circle"></i>
+              إجمالي الأسئلة: <span class="info-badge">${totalQuestions}</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-check-circle"></i>
+              تم الحل: <span class="info-badge">${answered.size}</span>
+            </div>
+          </div>
+          <div class="board-content">
+            <div class="questions-grid">
+              ${buildQuestionCards()}
+            </div>
+            <div class="board-note">الأسئلة الرمادية معناها أنها عُرضت مسبقًا، والخانات الفارغة ما فيها سؤال.</div>
+          </div>
+        </section>
+      `;
+      bindBoardEvents();
+    }
+
+    function bindBoardEvents() {
+            document.getElementById('resetGameBtn')?.addEventListener('click', resetGame);
+
+            function resetGame() {
+              if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+                answered.clear();
+                persistAnswered();
+                scores = { right: 0, left: 0 };
+                currentTurn = 'right';
+                saveGlobalGameState(teams, scores, currentTurn);
+                renderBoard();
+              }
+            }
+
+            function persistAnswered() {
+              UserLocalStorage.setItem('markAnswered', JSON.stringify(Array.from(answered)));
+            }
+
+            // تحميل الأسئلة المجابة من localStorage
+            try {
+              const savedAnswered = UserLocalStorage.getItem('markAnswered');
+              if (savedAnswered) {
+                const arr = JSON.parse(savedAnswered);
+                answered = new Set(arr);
+              }
+            } catch(e) {}
+      app.querySelectorAll('.score-btn').forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+          const { team, op } = event.currentTarget.dataset;
+          updateScore(team, op);
+        });
+      });
+
+      app.querySelectorAll('.question-card').forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+          if (btn.classList.contains('answered')) {
+            return;
+          }
+          const colIdx = Number(event.currentTarget.dataset.col);
+          const lvlIdx = Number(event.currentTarget.dataset.lvl);
+          renderQuestion(colIdx, lvlIdx);
+        });
+      });
+
+      document.getElementById('toggleTurnBtn')?.addEventListener('click', () => {
+        currentTurn = currentTurn === 'right' ? 'left' : 'right';
+        updateGlobalTurn(currentTurn);
+        renderBoard();
+      });
+
+      document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+    }
+
+    function renderQuestion(colIdx, lvlIdx) {
+      const col = markCategory.boardColumns[colIdx];
+      const level = markCategory.levels[lvlIdx];
+      const qData = questionsData.getQuestion(colIdx, lvlIdx);
+      if (!qData) { renderBoard(); return; }
+      const key = getTileKey(colIdx, lvlIdx);
+      const questionLabel = getQuestionLabel(colIdx, lvlIdx);
+      const wasAnswered = answered.has(key);
+      let showAnswer = false;
+      function renderQuestionContent() {
+        app.innerHTML = `
+          <section class="question-shell">
+            <div class="topbar">
+              <div class="brand-group">
+                <div class="logo-badge">🛒</div>
+                <div class="brand-text">
+                  <h2>${markCategory.title} • ${questionLabel}</h2>
+                  <p>${level.name} • ${level.difficulty}</p>
+                </div>
+              </div>
+              <div class="toolbar">
+                <button class="btn btn-soft" id="backToBoardBtn" type="button"><i class="fas fa-arrow-right"></i> العودة للوحة</button>
+              </div>
+            </div>
+            <div class="question-content">
+              <div class="question-panel">
+                <div class="meta-row">
+                  <span class="meta-chip">التصنيف: ${questionLabel}</span>
+                  <span class="meta-chip">الصعوبة: ${level.difficulty}</span>
+                  <span class="meta-chip">النقاط: ${level.points}</span>
+                  <span class="meta-chip">الوقت: ${level.time}</span>
+                </div>
+                <div class="question-title">${qData.text}</div>
+                <div class="question-subtitle">اضغط على الصورة لتكبيرها.</div>
+                <div class="image-wrap">
+                  <img id="markImg" src="${showAnswer ? qData.answerImg : qData.img}" alt="صورة المنتج" onerror="this.src='https://via.placeholder.com/900x520?text=Not+Found'">
+                   
+                </div>
+              </div>
+              <aside class="answer-panel">
+                <h3>الإجابة</h3>
+                <div class="answer-box">
+                  <div id="answerDisplay" class="${wasAnswered || showAnswer ? 'answer-text' : 'answer-placeholder'}">
+                    ${wasAnswered || showAnswer ? qData.answer : 'اضغط على زر إظهار الإجابة حتى تظهر هنا'}
+                  </div>
+                </div>
+                <div class="answer-actions">
+                  <button class="btn btn-secondary" id="revealAnswerBtn" type="button"><i class="fas fa-eye"></i> إظهار الإجابة</button>
+                  <button class="btn btn-success" id="markAsAnsweredBtn" type="button">
+                    ${wasAnswered ? '✅ تم تعليم السؤال' : '📌 تعليم السؤال كمجاب'}
+                  </button>
+                </div>
+                <div class="footer-actions">
+                  <div class="answered-state">
+                    الدور الحالي: <strong>${getTurnName()}</strong><br>
+                    حالة السؤال: <strong>${wasAnswered || showAnswer ? 'تم عرضه' : 'جديد'}</strong>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </section>
+        `;
+        const backToBoardBtn = document.getElementById('backToBoardBtn');
+        const revealAnswerBtn = document.getElementById('revealAnswerBtn');
+        const markAsAnsweredBtn = document.getElementById('markAsAnsweredBtn');
+        const markImg = document.getElementById('markImg');
+        backToBoardBtn?.addEventListener('click', () => {
+          const latestGlobal = loadGlobalGameState();
+          teams = { ...latestGlobal.teams };
+          scores = { ...latestGlobal.scores };
+          currentTurn = latestGlobal.turn;
+          renderBoard();
+        });
+        // منطق زر إظهار الإجابة (تبديل)
+        revealAnswerBtn?.addEventListener('click', () => {
+          showAnswer = !showAnswer;
+          renderQuestionContent();
+        });
+
+        // منطق زر تعليم السؤال (تبديل)
+        markAsAnsweredBtn?.addEventListener('click', (event) => {
+          if (answered.has(key)) {
+            answered.delete(key);
+            event.currentTarget.innerHTML = '📌 تعليم السؤال كمجاب';
+            event.currentTarget.style.background = 'linear-gradient(135deg, var(--success), #1dd39a)';
+            const answerDisplay = document.getElementById('answerDisplay');
+            answerDisplay.textContent = 'اضغط على زر إظهار الإجابة حتى تظهر هنا';
+            answerDisplay.className = 'answer-placeholder';
+          } else {
+            answered.add(key);
+            event.currentTarget.innerHTML = '✅ تم تعليم السؤال';
+            event.currentTarget.style.background = 'linear-gradient(135deg, var(--success), #1dd39a)';
+            const answerDisplay = document.getElementById('answerDisplay');
+            answerDisplay.textContent = qData.answer;
+            answerDisplay.className = 'answer-text';
+          }
+          persistAnswered();
+        });
+
+        // تحديث حالة الزر عند فتح السؤال
+        if (answered.has(key)) {
+          markAsAnsweredBtn.textContent = 'تم تعليم السؤال';
+          markAsAnsweredBtn.disabled = false;
+        } else {
+          markAsAnsweredBtn.textContent = 'تعليم السؤال كمجاب';
+          markAsAnsweredBtn.disabled = false;
+        }
+        markImg?.addEventListener('click', () => {
+          overlayImage.src = showAnswer ? qData.answerImg : qData.img;
+          overlay.classList.add('active');
+          overlay.setAttribute('aria-hidden', 'false');
+        });
+      }
+      renderQuestionContent();
+    }
+
+    overlay.addEventListener('click', () => {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      overlayImage.src = '';
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && overlay.classList.contains('active')) {
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+        overlayImage.src = '';
+      }
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === UserLocalStorage.getRawKey('globalGameState')) {
+        const newGlobal = loadGlobalGameState();
+        teams = { ...newGlobal.teams };
+        scores = { ...newGlobal.scores };
+        currentTurn = newGlobal.turn;
+        renderBoard();
+      }
+    });
+
+    renderBoard();
+  </script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

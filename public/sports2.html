@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>تحدي الرياضة - صور رياضية</title>
+  <style>
+    :root {
+      --bg-primary: #0a0e27;
+      --bg-secondary: #13183f;
+      --surface-light: rgba(255, 255, 255, 0.95);
+      --text-primary: #ffffff;
+      --accent-gold: #ffd700;
+      --accent-blue: #4d9fff;
+      --accent-green: #16bf8a;
+      --accent-red: #ef4444;
+      --shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --text-dark: #1a1a1a;
+      --muted: #5f6c8c;
+      --radius-2xl: 24px;
+      --radius-xl: 24px;
+      --radius-md: 16px;
+      --tile-done: #97a1b4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", system-ui, sans-serif;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      color: var(--text-primary);
+      padding: 20px;
+    }
+
+    .app-shell { max-width: 1600px; margin: 0 auto; }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    button:active { transform: translateY(0); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* أنماط air.html */
+    .game-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-2xl);
+      padding: 20px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--accent-gold), #ff9933);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #1a1a1a;
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1, .logo-text h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .logo-text p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      backdrop-filter: blur(5px);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      box-shadow: 0 4px 12px rgba(77, 159, 255, 0.3);
+    }
+    .btn-soft { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .btn-light { background: linear-gradient(135deg, var(--accent-gold), #e6b800); color: #1a1a1a; }
+    .btn-success { background: linear-gradient(135deg, var(--accent-green), #0e9f6e); color: #fff; }
+    .btn-danger { background: linear-gradient(135deg, var(--accent-red), #b91c1c); color: #fff; }
+    .btn-secondary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
+
+    .info-bar {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .info-badge {
+      background: var(--accent-gold);
+      color: #1a1a1a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .question-card {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    .question-card:hover { transform: translateY(-8px); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25); }
+    .question-card.answered { opacity: 0.7; filter: grayscale(0.3); }
+
+    .card-header {
+      position: relative;
+      padding: 28px 16px;
+      text-align: center;
+      color: #fff;
+    }
+    .points { font-size: 2.2rem; font-weight: 900; color: #000; }
+    .difficulty { font-size: 0.8rem; margin-top: 6px; opacity: 0.9; }
+
+    .card-footer {
+      padding: 12px;
+      text-align: center;
+      background: #fff;
+      color: #333;
+    }
+        .card-header::after{content:"";position:absolute;inset:0;background:url('./خلفية/رياضة١.png') center/cover no-repeat;opacity:.28;pointer-events:none;}
+
+    .status {
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+    .status-solved { background: var(--accent-green); color: #fff; }
+    .status-unsolved { background: var(--accent-blue); color: #fff; }
+
+    /* واجهة السؤال */
+    .question-container {
+      background: var(--surface-light);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      color: var(--text-dark);
+      box-shadow: var(--shadow);
+    }
+    .question-header {
+      background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .question-main {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 24px;
+      padding: 32px;
+    }
+    .question-info {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .meta-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(77, 159, 255, 0.12);
+      color: #30446f;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid rgba(77, 159, 255, 0.18);
+    }
+    .question-label {
+      font-size: 1.5rem;
+      color: var(--accent-red);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .question-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .image-wrap {
+      position: relative;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .image-wrap img {
+      width: 100%;
+      max-height: 420px;
+      min-height: 260px;
+      object-fit: contain;
+      background: #edf2ff;
+      cursor: zoom-in;
+      padding: 12px;
+    }
+    .zoom-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(24, 32, 51, 0.76);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .answer-panel {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+    .answer-display {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 32px 24px;
+      margin: 24px 0;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-word;
+    }
+    .answer-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .answer-actions .btn { width: 100%; }
+    .answered-state {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 800;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      padding: 24px;
+      background: rgba(12, 16, 29, 0.9);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .overlay.active { opacity: 1; pointer-events: auto; }
+    .overlay img {
+      max-width: min(1100px, 96vw);
+      max-height: 90vh;
+      border-radius: 24px;
+      background: #fff;
+      padding: 10px;
+    }
+
+    @media (max-width: 1080px) { .question-main { grid-template-columns: 1fr; } }
+    @media (max-width: 840px) {
+      .logo-text h1, .logo-text h2 { font-size: 1.45rem; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .game-header, .question-header { padding: 16px; }
+      .controls .btn { flex: 1 1 calc(50% - 6px); min-width: 0; }
+      .question-main { padding: 16px; }
+      .answer-display { font-size: 1.3rem; padding: 20px; min-height: 120px; }
+      .questions-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+      .points { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="app"></div>
+</div>
+
+<div class="overlay" id="imageOverlay" aria-hidden="true">
+  <img id="overlayImage" src="" alt="تكبير صورة السؤال">
+</div>
+
+<script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+  const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+  const DEFAULT_SCORES = { right: 0, left: 0 };
+  const STORAGE_GAME = 'globalGameState';
+  const STORAGE_STATE = 'sports1ImageQuizState';
+
+  const questions = [
+  { image: "./sport/السباحة الحرة.png", answer: "السباحة الحرة", question: "ما اسم هذه السباحة؟" },
+  { image: "./sport/مضرب سكواش.png", answer: "مضرب سكواش", question: "ما اسم هذا المضرب؟" },
+  { image: "./sport/ملعب بادل.png", answer: "ملعب بادل", question: "ما اسم هذا الملعب؟" },
+  { image: "./sport/basketball.jpg", answer: " خمسة لاعبين", question: "كم عدد اللاعبين في هذه اللعبة؟" },
+  { image: "./sport/كرة البيسبول.png", answer: "كرة البيسبول", question: "ما اسم هذه الكرة؟" },
+  { image: "./sport/مضرب بادل.png", answer: "مضرب بادل", question: "ما اسم اللعبة لهذا المضرب؟" },
+  { image: "./sport/مضرب تنس أرضي.png", answer: "مضرب تنس أرضي", question: "ما اسم اللعبة لهذا المضرب؟" },
+  { image: "./sport/مضرب تنس طاولة.png", answer: "مضرب تنس طاولة", question: "ما اسم اللعبة لهذا المضرب؟" },
+  { image: "./sport/كرة الغولف.png", answer: "كرة الغولف", question: "ما اسم هذه الكرة؟" },
+  { image: "./sport/american_football.jpg", answer: " أحد عشر لاعبًا", question: "كم عدد اللاعبين في هذه اللعبة؟" },
+  { image: "./sport/handball.jpg", answer: " سبعة لاعبين", question: "كم عدد اللاعبين في هذه اللعبة؟" },
+  { image: "./sport/الكرة الطائرة.png", answer: " سبعة لاعبين", question: "ما اسم هذه الكرة؟" },
+  { image: "./sport/كرات البلياردو.png", answer: "كرات البلياردو", question: "ما اسم هذه الكرات؟" },
+    ];
+
+  function loadGlobalGameState() {
+    try {
+      const saved = UserLocalStorage.getItem(STORAGE_GAME);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+          scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+          turn: parsed.turn === 'left' ? 'left' : 'right'
+        };
+      }
+    } catch (error) {
+      console.warn('Failed to load global state', error);
+    }
+    return { teams: { ...DEFAULT_TEAMS }, scores: { ...DEFAULT_SCORES }, turn: 'right' };
+  }
+
+  function saveGlobalGameState(teams, scores, turn) {
+    const state = { teams, scores, turn };
+    UserLocalStorage.setItem(STORAGE_GAME, JSON.stringify(state));
+  }
+
+  function loadLocalState() {
+    try {
+      const saved = UserLocalStorage.getItem(STORAGE_STATE);
+      if (!saved) return new Set();
+      const parsed = JSON.parse(saved);
+      return new Set(Array.isArray(parsed.answered) ? parsed.answered : []);
+    } catch (error) {
+      console.warn('Failed to load sports1 state', error);
+      return new Set();
+    }
+  }
+
+  function saveLocalState() {
+    UserLocalStorage.setItem(STORAGE_STATE, JSON.stringify({ answered: [...answered] }));
+  }
+
+  let globalState = loadGlobalGameState();
+  let teams = { ...globalState.teams };
+  let scores = { ...globalState.scores };
+  let currentTurn = globalState.turn;
+  let answered = loadLocalState();
+  let activeQuestionIndex = null;
+
+  const app = document.getElementById('app');
+  const overlay = document.getElementById('imageOverlay');
+  const overlayImage = document.getElementById('overlayImage');
+
+  function syncGlobalState() {
+    const latest = loadGlobalGameState();
+    teams = { ...latest.teams };
+    scores = { ...latest.scores };
+    currentTurn = latest.turn;
+  }
+
+  function getTurnName() {
+    return currentTurn === 'right' ? teams.right : teams.left;
+  }
+
+  function updateActiveTeamUI() {
+    const teamCards = document.querySelectorAll('.team-card');
+    teamCards.forEach((card, idx) => {
+      card.classList.remove('active-team');
+      if ((currentTurn === 'right' && idx === 0) || (currentTurn === 'left' && idx === 1)) {
+        card.classList.add('active-team');
+      }
+    });
+  }
+
+  function updateScore(team, delta) {
+    const newScore = Math.max(0, scores[team] + delta);
+    scores[team] = newScore;
+    const current = loadGlobalGameState();
+    saveGlobalGameState(current.teams, scores, currentTurn);
+    renderCurrentView();
+  }
+
+  function renderCurrentView() {
+    if (activeQuestionIndex === null) {
+      renderBoard();
+    } else {
+      renderQuestion(activeQuestionIndex);
+    }
+  }
+
+  function getCardTone(index) {
+    const cardTones = [
+      'linear-gradient(135deg,#66b4ff,#4d9fff)',
+      'linear-gradient(135deg,#f59e0b,#fbbf24)',
+      'linear-gradient(135deg,#1ec7a6,#0fb78f)',
+      'linear-gradient(135deg,#ff6b6b,#ff4d6d)',
+      'linear-gradient(135deg,#a78bfa,#7c3aed)',
+      'linear-gradient(135deg,#f472b6,#ec4899)',
+      'linear-gradient(135deg,#34d399,#10b981)',
+      'linear-gradient(135deg,#fb7185,#e11d48)'
+    ];
+
+    return cardTones[index % cardTones.length];
+  }
+
+  function renderBoard() {
+    activeQuestionIndex = null;
+    syncGlobalState();
+    
+    const totalQuestions = questions.length;
+    const solvedCount = answered.size;
+    const totalPoints = scores.right + scores.left;
+
+    const cardsHtml = questions.map((q, idx) => {
+      const isAnswered = answered.has(idx);
+      const cardTone = getCardTone(idx);
+      return `
+        <div class="question-card ${isAnswered ? 'answered' : ''}" data-index="${idx}">
+          <div class="card-header" style="background: ${cardTone}">
+            <div class="points">100</div>
+            <div class="difficulty">${isAnswered ? '✓ تم الحل' : ''}</div>
+          </div>
+          <div class="card-footer" style="background: ${cardTone}; color: #fff;">
+            <div class="status ${isAnswered ? 'status-solved' : 'status-unsolved'}">
+              ${isAnswered ? '✓ تم الحل' : ` ${idx + 1}`}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    app.innerHTML = `
+      <div class="game-header">
+        <div class="logo-area">
+          <div class="logo-icon"><i class="fas fa-futbol"></i></div>
+          <div class="logo-text">
+            <h1>تحدي الرياضة</h1>
+            <p>تعرف على الصور الرياضية حول العالم</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-soft" id="backToCategoriesBtn" type="button"><i class="fas fa-arrow-right"></i> الرجوع للفئات</button>
+          <button class="btn btn-primary" id="toggleTurnBtn" type="button"><i class="fas fa-exchange-alt"></i> تبديل الدور</button>
+          <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-redo-alt"></i> إعادة تعيين</button>
+        </div>
+      </div>
+
+      ${SharedContestantBar.renderScoreboard({
+        teams: teams,
+        scores: scores,
+        activeTeam: currentTurn,
+        teamOrder: ['right', 'left'],
+        buttonPayloadType: 'delta'
+      })}
+
+
+      <div class="info-bar">
+        <div class="info-item"><i class="fas fa-users"></i> الدور الحالي: <span class="info-badge">${getTurnName()}</span></div>
+        <div class="info-item"><i class="fas fa-question-circle"></i> إجمالي الأسئلة: <span class="info-badge">${totalQuestions}</span></div>
+        <div class="info-item"><i class="fas fa-check-circle"></i> تم الحل: <span class="info-badge">${solvedCount}</span></div>
+        <div class="info-item"><i class="fas fa-star"></i> إجمالي النقاط: <span class="info-badge">${totalPoints}</span></div>
+      </div>
+
+      <div class="questions-grid">
+        ${cardsHtml}
+      </div>
+    `;
+
+    // ربط الأحداث
+    document.querySelectorAll('.score-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const team = btn.dataset.team;
+        const delta = parseInt(btn.dataset.delta);
+        updateScore(team, delta);
+      });
+    });
+
+    document.querySelectorAll('.question-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = parseInt(card.dataset.index);
+        renderQuestion(idx);
+      });
+    });
+
+    document.getElementById('toggleTurnBtn')?.addEventListener('click', () => {
+      currentTurn = currentTurn === 'right' ? 'left' : 'right';
+      saveGlobalGameState(teams, scores, currentTurn);
+      renderCurrentView();
+    });
+
+    document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+
+    document.getElementById('resetGameBtn')?.addEventListener('click', () => {
+      if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+        answered.clear();
+        saveLocalState();
+        scores = { right: 0, left: 0 };
+        currentTurn = 'right';
+        saveGlobalGameState(teams, scores, currentTurn);
+        renderBoard();
+      }
+    });
+
+    updateActiveTeamUI();
+  }
+
+  function renderQuestion(index) {
+    activeQuestionIndex = index;
+    syncGlobalState();
+    const question = questions[index];
+    const isAnswered = answered.has(index);
+    let answerShown = isAnswered;
+    const answerPlaceholder = 'اضغط على زر إظهار الإجابة';
+
+    app.innerHTML = `
+      <div class="question-container">
+        <div class="question-header">
+          <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-image"></i></div>
+            <div class="logo-text">
+              <h2>تحدي الرياضة</h2>
+              <p>السؤال ${index + 1}</p>
+            </div>
+          </div>
+          <button class="btn" id="backToBoardBtn" type="button"><i class="fas fa-arrow-right"></i> العودة للوحة</button>
+        </div>
+
+        <div class="question-main">
+          <div class="question-info">
+            <div class="meta-row">
+              <span class="meta-chip">الصورة رقم: ${index + 1}</span>
+              <span class="meta-chip">المجال: رياضة</span>
+            </div>
+            <h3 class="question-label">${question.question}</h3>
+            <p class="question-subtitle">اضغط على الصورة لتكبيرها وعرضها بشكل أوضح.</p>
+            <div class="image-wrap">
+              <img id="sportImg" src="${question.image}" alt="صورة السؤال الرياضي">
+               
+            </div>
+          </div>
+
+          <aside class="answer-panel">
+            <h3><i class="fas fa-lightbulb"></i> الإجابة الصحيحة</h3>
+            <div class="answer-display" id="answerDisplay">${answerShown ? question.answer : answerPlaceholder}</div>
+            <div class="answer-actions">
+              <button class="btn btn-light" id="revealAnswerBtn" type="button"><i class="fas fa-eye"></i> ${answerShown ? 'إخفاء الإجابة' : 'إظهار الإجابة'}</button>
+              <button class="btn btn-success" id="markAsAnsweredBtn" type="button">${isAnswered ? '<i class="fas fa-undo-alt"></i> التراجع عن تعليم السؤال' : '<i class="fas fa-check"></i> تعليم السؤال كمجاب'}</button>
+            </div>
+            <div class="answered-state">
+              <i class="fas fa-users"></i>
+              ${isAnswered ? `✓ تم تعليم هذا السؤال` : `الدور الحالي: <strong>${getTurnName()}</strong>`}
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    const backBtn = document.getElementById('backToBoardBtn');
+    const revealBtn = document.getElementById('revealAnswerBtn');
+    const markBtn = document.getElementById('markAsAnsweredBtn');
+    const sportImg = document.getElementById('sportImg');
+
+    backBtn?.addEventListener('click', () => {
+      renderBoard();
+    });
+
+    revealBtn?.addEventListener('click', () => {
+      answerShown = !answerShown;
+      const answerDisplay = document.getElementById('answerDisplay');
+      answerDisplay.textContent = answerShown ? question.answer : answerPlaceholder;
+      revealBtn.innerHTML = answerShown ? '<i class="fas fa-eye-slash"></i> إخفاء الإجابة' : '<i class="fas fa-eye"></i> إظهار الإجابة';
+    });
+
+    markBtn?.addEventListener('click', () => {
+      if (answered.has(index)) {
+        answered.delete(index);
+      } else {
+        answered.add(index);
+      }
+      saveLocalState();
+      renderQuestion(index);
+    });
+
+    sportImg?.addEventListener('error', () => {
+      if (sportImg.src !== 'https://via.placeholder.com/900x520?text=Image+Not+Found') {
+        sportImg.src = 'https://via.placeholder.com/900x520?text=Image+Not+Found';
+      }
+    });
+
+    sportImg?.addEventListener('click', () => {
+      overlayImage.src = sportImg.src;
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+    });
+
+    updateActiveTeamUI();
+  }
+
+  overlay.addEventListener('click', () => {
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlayImage.src = '';
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && overlay.classList.contains('active')) {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      overlayImage.src = '';
+    }
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_GAME) {
+      syncGlobalState();
+      renderCurrentView();
+    }
+    if (event.key === STORAGE_STATE) {
+      answered = loadLocalState();
+      renderCurrentView();
+    }
+  });
+
+  renderBoard();
+</script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

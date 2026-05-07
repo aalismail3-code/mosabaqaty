@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>تحدي اعرف الكلمة</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-primary: #0a0e27;
+      --bg-secondary: #13183f;
+      --surface-light: rgba(255, 255, 255, 0.95);
+      --text-primary: #ffffff;
+      --accent-gold: #ffd700;
+      --accent-blue: #4d9fff;
+      --accent-green: #16bf8a;
+      --accent-red: #ef4444;
+      --shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --text-dark: #1a1a1a;
+      --muted: #5f6c8c;
+      --radius-2xl: 24px;
+      --radius-xl: 24px;
+      --radius-md: 16px;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", system-ui, sans-serif;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      color: var(--text-primary);
+      padding: 20px;
+    }
+
+    .app-shell { max-width: 1600px; margin: 0 auto; }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    button:active { transform: translateY(0); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* أنماط من air.html */
+    .game-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-2xl);
+      padding: 20px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--accent-gold), #ff9933);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #1a1a1a;
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1, .logo-text h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .logo-text p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      backdrop-filter: blur(5px);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      box-shadow: 0 4px 12px rgba(77, 159, 255, 0.3);
+    }
+    .btn-soft { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .btn-light { background: linear-gradient(135deg, var(--accent-gold), #e6b800); color: #1a1a1a; }
+    .btn-success { background: linear-gradient(135deg, var(--accent-green), #0e9f6e); color: #fff; }
+    .btn-danger { background: linear-gradient(135deg, var(--accent-red), #b91c1c); color: #fff; }
+    .btn-secondary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
+
+    .info-bar {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .info-badge {
+      background: var(--accent-gold);
+      color: #1a1a1a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .question-card {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    .question-card:hover { transform: translateY(-8px); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25); }
+    .question-card.answered { opacity: 0.7; filter: grayscale(0.3); }
+
+    .card-header {
+      position: relative;
+      padding: 28px 16px;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .card-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./خلفية/كلمة.png') center/cover no-repeat;
+      opacity: 0.58;
+      pointer-events: none;
+    }
+
+    .card-header > *,
+    .card-footer > * {
+      position: relative;
+      z-index: 1;
+    }
+    .points { font-size: 2.2rem; font-weight: 900; }
+    .difficulty { font-size: 0.8rem; margin-top: 6px; opacity: 0.9; }
+
+    .card-footer {
+      padding: 12px;
+      text-align: center;
+      background: #fff;
+      color: #333;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .status {
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+    .status-solved { background: var(--accent-green); color: #fff; }
+    .status-unsolved { background: var(--accent-blue); color: #fff; }
+
+    /* واجهة اللعبة */
+    .game-container {
+      background: var(--surface-light);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      color: var(--text-dark);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .group-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+      padding: 15px 20px;
+      background: #f8f9fa;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .question-counter {
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .progress-viewed-mark {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background: #16bf8a;
+      color: #fff;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 24px;
+      font-size: 14px;
+      margin-right: 8px;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .progress-viewed-mark.show { opacity: 1; }
+
+    .timer-container {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .timer {
+      font-size: 4rem;
+      font-weight: 900;
+      font-family: monospace;
+      background: linear-gradient(135deg, #1a1f2e, #2d3448);
+      display: inline-block;
+      padding: 20px 45px;
+      border-radius: 60px;
+      color: #4ade80;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .timer.pulse { animation: pulse 0.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+    .btn-start {
+      background: linear-gradient(135deg, var(--accent-green), #1dd39a);
+      color: #fff;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .question {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 30px;
+      color: var(--accent-red);
+    }
+    .letters-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    .letter-box {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 900;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      transition: all .2s;
+    }
+    .letter-box.hidden {
+      opacity: 0;
+      transform: scale(0.8);
+      background: #c7cfde;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .answer-container {
+      margin-top: 25px;
+      padding: 20px;
+      background: #edf2ff;
+      border-radius: 25px;
+      text-align: center;
+      display: none;
+    }
+    .answer-container.show { display: block; }
+    .answer-title { font-weight: 800; margin-bottom: 10px; color: var(--muted); }
+    .answer { font-size: 1.5rem; font-weight: 900; color: var(--accent-green); }
+
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(12, 16, 29, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all .2s;
+    }
+    .popup-overlay.active { opacity: 1; visibility: visible; }
+    .popup-card {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 24px;
+      padding: 35px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      position: relative;
+      color: var(--text-dark);
+    }
+    .close-popup {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--accent-red);
+      color: #fff;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+    }
+    .popup-answer { font-size: 2rem; font-weight: 900; color: var(--accent-blue); margin-top: 15px; }
+    .timeout-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(12, 16, 29, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all .2s;
+    }
+    .timeout-popup.show { opacity: 1; visibility: visible; }
+    .timeout-content {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 24px;
+      padding: 35px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      color: var(--text-dark);
+    }
+
+    footer { text-align: center; padding: 20px; color: var(--muted); background: rgba(0,0,0,0.2); border-radius: 20px; margin-top: 20px; }
+
+    @media (max-width: 840px) {
+      .logo-text h1, .logo-text h2 { font-size: 1.45rem; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .game-header { padding: 16px; }
+      .controls .btn { flex: 1 1 calc(50% - 6px); min-width: 0; }
+      .letter-box { width: 55px; height: 55px; font-size: 1.5rem; }
+      .question { font-size: 1.3rem; }
+      .timer { font-size: 2.5rem; padding: 12px 25px; }
+      .game-container { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="app"></div>
+</div>
+
+<script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+// ==================== البيانات ====================
+const quizData = [
+  { question: "مرادف لكلمة ضعيف", letters: ["و","ه","ا","ن"], answer: "واهن" },
+  { question: "حلوى عربية", letters: ["ن","ة","ك","ف","ا"], answer: "كنافة" },
+  { question: "أكلة شامية", letters: ["ل","ف","ا","ف","ل"], answer: "فلافل" },
+  { question: "أكلة خليجية", letters: ["ه","ر","س","ي"], answer: "هريس" },
+  { question: "حيوان", letters: ["ق","ر","ب","ة"], answer: "بقرة" },
+  { question: "فاكهة شتوية", letters: ["ي","ي","ك","و"], answer: "كيوي" },
+  { question: "خضار ورقية", letters: ["ب","ا","ن","خ","س"], answer: "سبانخ" },
+  { question: "سيارة رياضية", letters: ["ر","ي","ر","ف","ي","ا"], answer: "فيراري" },
+  { question: "سيارة أمريكية", letters: ["ش","ي","ر","و","ف","ل","ه"], answer: "شفروليه" },
+  { question: "مشاعر الخوف", letters: ["ل","ع","ب","ا","ر"], answer: "الرعب" },
+  { question: "عبادة في الإسلام", letters: ["د","ل","ء","ع","ا"], answer: "الدعاء" }
+];
+
+// كل سؤال يعتبر مجموعة مستقلة (لكل بطاقة سؤال واحد فقط)
+const groupData = quizData.map((q, idx) => ({ id: idx + 1, questions: [q] }));
+
+// ==================== إدارة الحالة العامة (مطابقة لـ air.html) ====================
+const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+const DEFAULT_SCORES = { right: 0, left: 0 };
+
+function loadGlobalGameState() {
+  try {
+    const saved = UserLocalStorage.getItem('globalGameState');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return {
+        teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+        scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+        turn: parsed.turn === 'left' ? 'left' : 'right'
+      };
+    }
+  } catch(e) { console.warn(e); }
+  return { teams: DEFAULT_TEAMS, scores: DEFAULT_SCORES, turn: 'right' };
+}
+
+function saveGlobalGameState(teams, scores, turn) {
+  const state = { teams, scores, turn };
+  UserLocalStorage.setItem('globalGameState', JSON.stringify(state));
+  window.dispatchEvent(new StorageEvent('storage', { key: UserLocalStorage.getRawKey('globalGameState'), newValue: JSON.stringify(state) }));
+}
+
+function updateGlobalScores(newScores) {
+  const current = loadGlobalGameState();
+  const updatedScores = { ...current.scores, ...newScores };
+  saveGlobalGameState(current.teams, updatedScores, current.turn);
+  return updatedScores;
+}
+
+function updateGlobalTurn(newTurn) {
+  const current = loadGlobalGameState();
+  saveGlobalGameState(current.teams, current.scores, newTurn);
+  return newTurn;
+}
+
+// ==================== إعدادات اللوحة الرئيسية ====================
+const columnsCount = 4;
+const totalGroups = groupData.length;
+const rowsCount = Math.ceil(totalGroups / columnsCount);
+
+function getLevelConfig(index) {
+  const colors = [
+    'linear-gradient(135deg,#1ec7a6,#0fb78f)',
+    'linear-gradient(135deg,#66b4ff,#4d9fff)',
+    'linear-gradient(135deg,#ff6b6b,#ff4d6d)',
+    'linear-gradient(135deg,#b36bff,#7d4dff)'
+  ];
+  const points = [100, 100, 100, 100];
+  const difficulty = ['', '', '', ' '];
+  const time = ['10 ثواني', '20 ثانية', '30 ثانية', '40 ثانية'];
+  const idx = index % 4;
+  return {
+    name: `درجة ${points[idx]}`,
+    points: points[idx],
+    difficulty: difficulty[idx],
+    time: time[idx],
+    color: colors[idx]
+  };
+}
+
+// ==================== الحالة العامة ====================
+let globalState = loadGlobalGameState();
+let teams = { ...globalState.teams };
+let scores = { ...globalState.scores };
+let currentTurn = globalState.turn;
+let answered = new Set(); // المجموعات التي تم حلها
+
+const STORAGE_KEY = 'wordgame-viewed-progress';
+function getViewedSet() {
+  const raw = UserLocalStorage.getItem(STORAGE_KEY);
+  if(!raw) return new Set();
+  try { return new Set(JSON.parse(raw).viewedItems || []); } catch(e){ return new Set(); }
+}
+function saveViewedSet(set) {
+  UserLocalStorage.setItem(STORAGE_KEY, JSON.stringify({ viewedItems: Array.from(set) }));
+}
+function getCurrentQuestionId(groupIdx, qIdx) { return `g${groupIdx}_q${qIdx}`; }
+function markCurrentAsViewed(groupIdx, qIdx) {
+  const set = getViewedSet();
+  const id = getCurrentQuestionId(groupIdx, qIdx);
+  if(!set.has(id)) { set.add(id); saveViewedSet(set); }
+}
+function isCurrentViewed(groupIdx, qIdx) { return getViewedSet().has(getCurrentQuestionId(groupIdx, qIdx)); }
+
+function getTurnName() { return currentTurn === 'right' ? teams.right : teams.left; }
+function getTileKey(groupIdx) { return `group-${groupIdx}`; }
+
+function updateScore(team, delta) {
+  const newScore = Math.max(0, scores[team] + delta);
+  scores[team] = newScore;
+  scores = updateGlobalScores({ [team]: newScore });
+  renderBoard();
+}
+
+function switchTurn() {
+  currentTurn = currentTurn === 'right' ? 'left' : 'right';
+  updateGlobalTurn(currentTurn);
+  renderBoard();
+}
+
+function resetGame() {
+  if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+    answered.clear();
+    UserLocalStorage.removeItem(STORAGE_KEY);
+    scores = { right: 0, left: 0 };
+    currentTurn = 'right';
+    saveGlobalGameState(teams, scores, currentTurn);
+    renderBoard();
+  }
+}
+
+function buildQuestionCards() {
+  let cards = '';
+  for (let i = 0; i < totalGroups; i++) {
+    const level = getLevelConfig(i);
+    const done = answered.has(getTileKey(i));
+    const cardTone = done ? 'linear-gradient(135deg,var(--tile-done),#7f889a)' : level.color;
+    cards += `
+      <div class="question-card ${done ? 'answered' : ''}" data-group="${i}">
+        <div class="card-header" style="background:${cardTone}">
+          <div class="points">${level.points}</div>
+          <div class="difficulty">${done ? '✓ تم الحل' : level.difficulty}</div>
+        </div>
+        <div class="card-footer" style="background:${cardTone};color:#fff;">
+          <div class="status ${done ? 'status-solved' : 'status-unsolved'}">
+            ${done ? '✓ تم الحل' : ` ${i+1}`}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  return cards;
+}
+
+function renderBoard() {
+  app.innerHTML = `
+    <section>
+      <div class="game-header">
+        <div class="logo-area">
+          <div class="logo-icon"><i class="fas fa-font"></i></div>
+          <div class="logo-text">
+            <h1>${'تحدي اعرف الكلمة'}</h1>
+            <p>اكتشف الكلمة من خلال الحروف المتاحة</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-soft" id="backToCategoriesBtn" type="button"><i class="fas fa-arrow-right"></i> الرجوع للفئات</button>
+          <button class="btn btn-primary" id="toggleTurnBtn" type="button"><i class="fas fa-exchange-alt"></i> تبديل الدور</button>
+          <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-redo-alt"></i> إعادة تعيين</button>
+        </div>
+      </div>
+
+      ${SharedContestantBar.renderScoreboard({
+        teams: teams,
+        scores: scores,
+        activeTeam: currentTurn,
+        teamOrder: ['right', 'left'],
+        buttonPayloadType: 'delta'
+      })}
+
+
+      <div class="info-bar">
+        <div class="info-item"><i class="fas fa-users"></i> الدور الحالي: <span class="info-badge">${getTurnName()}</span></div>
+        <div class="info-item"><i class="fas fa-question-circle"></i> إجمالي الأسئلة: <span class="info-badge">${totalGroups}</span></div>
+        <div class="info-item"><i class="fas fa-check-circle"></i> تم الحل: <span class="info-badge">${answered.size}</span></div>
+      </div>
+
+      <div class="questions-grid">
+        ${buildQuestionCards()}
+      </div>
+    </section>
+  `;
+  bindBoardEvents();
+}
+
+function bindBoardEvents() {
+  document.querySelectorAll('.score-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const team = btn.dataset.team;
+      const delta = Number(btn.dataset.delta);
+      updateScore(team, delta);
+    });
+  });
+  document.querySelectorAll('.question-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const groupIdx = Number(card.dataset.group);
+      if (answered.has(getTileKey(groupIdx))) return;
+      startGame(groupIdx);
+    });
+  });
+  document.getElementById('toggleTurnBtn')?.addEventListener('click', switchTurn);
+  document.getElementById('resetGameBtn')?.addEventListener('click', resetGame);
+  document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+    window.location.href = 'index.html';
+  });
+}
+
+// ==================== آليات اللعبة ====================
+let currentGroupIndex = 0;
+let currentQuestionInGroup = 0;
+let timerValue = 15;
+let timerInterval = null;
+let letterHideInterval = null;
+let gameActive = false;
+let timerStarted = false;
+
+function shuffleArray(arr) {
+  for(let i=arr.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function renderLetters(lettersArray) {
+  const container = document.getElementById('lettersContainer');
+  if(!container) return;
+  container.innerHTML = '';
+  const shuffled = shuffleArray([...lettersArray]);
+  shuffled.forEach(letter => {
+    const box = document.createElement('div');
+    box.className = 'letter-box';
+    box.textContent = letter;
+    container.appendChild(box);
+  });
+}
+
+function resetAllLettersVisible() {
+  document.querySelectorAll('.letter-box').forEach(box => box.classList.remove('hidden'));
+}
+
+function startLetterHidingProcess() {
+  if(letterHideInterval) clearInterval(letterHideInterval);
+  let hideIndex = 0;
+  const boxes = Array.from(document.querySelectorAll('.letter-box'));
+  const hideOrder = boxes.map(b => b.textContent);
+  shuffleArray(hideOrder);
+  
+  letterHideInterval = setInterval(() => {
+    if(!gameActive) { clearInterval(letterHideInterval); return; }
+    if(hideIndex >= boxes.length) { clearInterval(letterHideInterval); return; }
+    const targetLetter = hideOrder[hideIndex];
+    const targetBox = boxes.find(b => b.textContent === targetLetter && !b.classList.contains('hidden'));
+    if(targetBox) targetBox.classList.add('hidden');
+    hideIndex++;
+  }, 5000);
+}
+
+function stopAllIntervals() {
+  if(timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  if(letterHideInterval) { clearInterval(letterHideInterval); letterHideInterval = null; }
+}
+
+function updateTimerColor() {
+  const timerEl = document.getElementById('timer');
+  if(!timerEl) return;
+  if(timerValue <= 3) timerEl.style.color = "#f87171";
+  else if(timerValue <= 7) timerEl.style.color = "#facc15";
+  else timerEl.style.color = "#4ade80";
+  if(timerValue <= 3) timerEl.classList.add('pulse');
+  else timerEl.classList.remove('pulse');
+}
+
+function showTimeoutPopup(answer) {
+  const timeoutAnswer = document.getElementById('timeoutAnswer');
+  if(timeoutAnswer) timeoutAnswer.textContent = answer;
+  const popup = document.getElementById('timeoutPopup');
+  if(popup) popup.classList.add('show');
+}
+
+function timeoutOccurred() {
+  if(!gameActive) return;
+  gameActive = false;
+  stopAllIntervals();
+  const currentQ = groupData[currentGroupIndex].questions[currentQuestionInGroup];
+  showTimeoutPopup(currentQ.answer);
+  const startBtn = document.getElementById('startBtn');
+  if(startBtn) startBtn.innerHTML = '<i class="fas fa-play"></i> ابدأ العد';
+  timerStarted = false;
+}
+
+function startTimerCountdown() {
+  if(timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if(!gameActive) return;
+    if(timerValue <= 1) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerValue = 0;
+      const timerEl = document.getElementById('timer');
+      if(timerEl) timerEl.textContent = "0";
+      timeoutOccurred();
+    } else {
+      timerValue--;
+      const timerEl = document.getElementById('timer');
+      if(timerEl) timerEl.textContent = timerValue;
+      updateTimerColor();
+    }
+  }, 1000);
+}
+
+function beginTimerAction() {
+  if(gameActive) {
+    gameActive = false;
+    stopAllIntervals();
+    const startBtn = document.getElementById('startBtn');
+    if(startBtn) startBtn.innerHTML = '<i class="fas fa-play"></i> ابدأ العد';
+    timerStarted = false;
+    return;
+  }
+  stopAllIntervals();
+  resetAllLettersVisible();
+  timerValue = 15;
+  const timerEl = document.getElementById('timer');
+  if(timerEl) timerEl.textContent = "15";
+  updateTimerColor();
+  gameActive = true;
+  timerStarted = true;
+  const startBtn = document.getElementById('startBtn');
+  if(startBtn) startBtn.innerHTML = '<i class="fas fa-pause"></i> إيقاف';
+  markCurrentAsViewed(currentGroupIndex, currentQuestionInGroup);
+  startTimerCountdown();
+  startLetterHidingProcess();
+}
+
+function showAnswerPopup() {
+  if(!timerStarted && !gameActive) {
+    alert("يرجى الضغط على 'ابدأ العد' أولاً");
+    return;
+  }
+  stopAllIntervals();
+  gameActive = false;
+  const currentQ = groupData[currentGroupIndex].questions[currentQuestionInGroup];
+  const popupAnswer = document.getElementById('popupAnswerText');
+  if(popupAnswer) popupAnswer.textContent = currentQ.answer;
+  const popup = document.getElementById('answerPopup');
+  if(popup) popup.classList.add('active');
+  const startBtn = document.getElementById('startBtn');
+  if(startBtn) startBtn.innerHTML = '<i class="fas fa-play"></i> ابدأ العد';
+  timerStarted = false;
+}
+
+function completeGroup() {
+  if(answered.has(getTileKey(currentGroupIndex))) return;
+  const level = getLevelConfig(currentGroupIndex);
+  answered.add(getTileKey(currentGroupIndex));
+  const scoringTeam = currentTurn;
+  scores[scoringTeam] = Math.max(0, scores[scoringTeam] + level.points);
+  currentTurn = currentTurn === 'right' ? 'left' : 'right';
+  saveGlobalGameState(teams, scores, currentTurn);
+  renderBoard();
+}
+
+function loadQuestion() {
+  stopAllIntervals();
+  gameActive = false;
+  timerStarted = false;
+  const currentQ = groupData[currentGroupIndex].questions[currentQuestionInGroup];
+  const questionEl = document.getElementById('question');
+  if(questionEl) questionEl.textContent = currentQ.question;
+  const correctAnswerSpan = document.getElementById('correctAnswer');
+  if(correctAnswerSpan) correctAnswerSpan.textContent = currentQ.answer;
+  renderLetters(currentQ.letters);
+  timerValue = 15;
+  const timerEl = document.getElementById('timer');
+  if(timerEl) timerEl.textContent = "15";
+  updateTimerColor();
+  const answerContainer = document.getElementById('answerContainer');
+  if(answerContainer) answerContainer.classList.remove('show');
+  const timeoutPopup = document.getElementById('timeoutPopup');
+  if(timeoutPopup) timeoutPopup.classList.remove('show');
+  const startBtn = document.getElementById('startBtn');
+  if(startBtn) startBtn.innerHTML = '<i class="fas fa-play"></i> ابدأ العد';
+  const answerPopup = document.getElementById('answerPopup');
+  if(answerPopup) answerPopup.classList.remove('active');
+  
+  const currentGroupSpan = document.getElementById('currentGroup');
+  const totalGroupsSpan = document.getElementById('totalGroups');
+  const viewedMarkSpan = document.getElementById('viewedMark');
+  if(currentGroupSpan) currentGroupSpan.textContent = currentGroupIndex + 1;
+  if(totalGroupsSpan) totalGroupsSpan.textContent = groupData.length;
+  if(viewedMarkSpan) {
+    if(isCurrentViewed(currentGroupIndex, currentQuestionInGroup)) viewedMarkSpan.classList.add('show');
+    else viewedMarkSpan.classList.remove('show');
+  }
+}
+
+function startGame(groupIdx) {
+  if(answered.has(getTileKey(groupIdx))) return;
+  currentGroupIndex = groupIdx;
+  currentQuestionInGroup = 0;
+  
+  app.innerHTML = `
+    <section>
+      <div class="game-header">
+        <div class="logo-area">
+          <div class="logo-icon"><i class="fas fa-lightbulb"></i></div>
+          <div class="logo-text">
+            <h2>${'تحدي اعرف الكلمة'}</h2>
+            <p>المجموعة ${groupIdx + 1}</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-soft" id="backToBoardBtn" type="button"><i class="fas fa-arrow-right"></i> العودة للوحة</button>
+          <button class="btn btn-success" id="completeGroupBtn" type="button"><i class="fas fa-check-double"></i> إنهاء المجموعة + احتساب النقاط</button>
+        </div>
+      </div>
+      <div class="game-container">
+        <div class="group-info">
+          <div class="group-label"><i class="fas fa-layer-group"></i> المجموعة: <span id="currentGroup">${groupIdx+1}</span>/<span id="totalGroups">${groupData.length}</span></div>
+          <div class="question-counter"><i class="fas fa-question-circle"></i> السؤال: 1/1 <span class="progress-viewed-mark" id="viewedMark">✓</span></div>
+        </div>
+        <div class="timer-container">
+          <div class="timer" id="timer">15</div>
+          <button class="btn-start" id="startBtn"><i class="fas fa-play"></i> ابدأ العد</button>
+        </div>
+        <div class="question-container">
+          <div class="question" id="question"></div>
+          <div class="letters-container" id="lettersContainer"></div>
+          <div class="controls">
+            <button class="btn btn-secondary" id="showAnswerBtn"><i class="fas fa-eye"></i> إظهار الإجابة</button>
+          </div>
+          <div class="answer-container" id="answerContainer">
+            <div class="answer-title">الإجابة الصحيحة:</div>
+            <div class="answer" id="correctAnswer"></div>
+          </div>
+        </div>
+      </div>
+      <footer><p>جميع الحقوق محفوظة © 2026</p></footer>
+    </section>
+  `;
+  
+  // إنشاء Popups إذا لم تكن موجودة
+  if(!document.getElementById('answerPopup')) {
+    const answerPopupDiv = document.createElement('div');
+    answerPopupDiv.id = 'answerPopup';
+    answerPopupDiv.className = 'popup-overlay';
+    answerPopupDiv.innerHTML = '<div class="popup-card"><button class="close-popup" id="closeAnswerPopupBtn">&times;</button><div style="font-size:1.5rem; color:#4ade80;">الإجابة الصحيحة</div><div class="popup-answer" id="popupAnswerText"></div></div>';
+    document.body.appendChild(answerPopupDiv);
+  }
+  if(!document.getElementById('timeoutPopup')) {
+    const timeoutPopupDiv = document.createElement('div');
+    timeoutPopupDiv.id = 'timeoutPopup';
+    timeoutPopupDiv.className = 'timeout-popup';
+    timeoutPopupDiv.innerHTML = '<div class="timeout-content"><h2 style="color:#ef4444;">⏰ انتهى الوقت!</h2><p>يمكنك الضغط على "إظهار الإجابة" لمعرفة الحل.</p><div class="answer-title">الإجابة:</div><div class="answer" id="timeoutAnswer">—</div><button class="btn btn-primary" id="closePopupBtn">حسناً</button></div>';
+    document.body.appendChild(timeoutPopupDiv);
+  }
+  
+  // ربط الأحداث
+  document.getElementById('backToBoardBtn')?.addEventListener('click', () => { renderBoard(); });
+  document.getElementById('startBtn')?.addEventListener('click', beginTimerAction);
+  document.getElementById('showAnswerBtn')?.addEventListener('click', showAnswerPopup);
+  document.getElementById('completeGroupBtn')?.addEventListener('click', () => { completeGroup(); });
+  document.getElementById('closePopupBtn')?.addEventListener('click', () => { document.getElementById('timeoutPopup')?.classList.remove('show'); });
+  document.getElementById('closeAnswerPopupBtn')?.addEventListener('click', () => { document.getElementById('answerPopup')?.classList.remove('active'); });
+  document.getElementById('answerPopup')?.addEventListener('click', (e) => { if(e.target === document.getElementById('answerPopup')) document.getElementById('answerPopup')?.classList.remove('active'); });
+  
+  loadQuestion();
+}
+
+renderBoard();
+</script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

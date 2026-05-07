@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>الكلمات المتقاطعة - تحدى نفسك</title>
+  <style>
+    :root {
+      --bg-primary: #0a0e27;
+      --bg-secondary: #13183f;
+      --surface-light: rgba(255, 255, 255, 0.95);
+      --text-primary: #ffffff;
+      --accent-gold: #ffd700;
+      --accent-blue: #4d9fff;
+      --accent-green: #16bf8a;
+      --accent-red: #ef4444;
+      --shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --text: #1a1a1a;
+      --muted: #5f6c8c;
+      --radius-2xl: 24px;
+      --radius-xl: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      padding: 20px;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      filter: none;
+    }
+
+    .app-shell {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .game-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-2xl);
+      padding: 20px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--accent-gold), #ff9933);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #1a1a1a;
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1,
+    .logo-text h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .logo-text p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin: 4px 0 0;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      backdrop-filter: blur(5px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      box-shadow: 0 4px 12px rgba(77, 159, 255, 0.3);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .btn-light {
+      background: linear-gradient(135deg, var(--accent-gold), #e6b800);
+      color: #1a1a1a;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--accent-green), #0e9f6e);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, var(--accent-red), #b91c1c);
+      color: #fff;
+    }
+
+    .info-bar {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #fff;
+    }
+
+    .info-item {
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .info-badge {
+      background: var(--accent-gold);
+      color: #1a1a1a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .question-card {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .question-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .question-card.answered {
+      opacity: 0.7;
+      filter: grayscale(0.3);
+    }
+
+    .card-header {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 16px;
+      text-align: center;
+      color: #fff;
+    }
+
+        .card-header::after{
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('./خلفية/متقاطعة.png') center/cover no-repeat;
+      opacity: 1.18;
+      pointer-events: none;
+    }
+    .card-footer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('./خلفية/متقاطعة.png') center/cover no-repeat;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .card-header > *,
+    .card-footer > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .points {
+      font-size: 2.2rem;
+      font-weight: 900;
+    }
+
+    .difficulty {
+      font-size: 0.8rem;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+
+    .card-footer {
+      position: relative;
+      overflow: hidden;
+      padding: 12px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .status {
+      font-size: 1.6rem;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .status-solved {
+      background: var(--accent-green);
+      color: #fff;
+    }
+
+    .status-unsolved {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .question-container {
+      background: var(--surface-light);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .question-header {
+      background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .question-main {
+      display: grid;
+      grid-template-columns: 1.15fr 420px;
+      gap: 24px;
+      padding: 32px;
+    }
+
+    .question-info {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .meta-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(77, 159, 255, 0.12);
+      color: #30446f;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid rgba(77, 159, 255, 0.18);
+    }
+
+    .question-label {
+      margin-bottom: 0.5em;
+      font-size: 1.5rem;
+      color: var(--accent-red);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .question-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .status-banner {
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(77, 159, 255, 0.12), rgba(239, 68, 68, 0.08));
+      border: 1px solid rgba(77, 159, 255, 0.16);
+    }
+
+    .status-primary {
+      color: var(--accent-red);
+      font-size: 1.45rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .status-secondary {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .clue-card {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+    }
+
+    .clue-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .clue-text {
+      font-size: 1.5rem;
+      line-height: 1.9;
+      font-weight: 900;
+      color: #1f2a44;
+      text-align: center;
+    }
+
+    .letters-grid {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      direction: rtl;
+    }
+
+    .letter-cell {
+      width: 70px;
+      height: 70px;
+      background: #fff;
+      border: 3px solid var(--accent-blue);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #1a1a1a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: var(--transition);
+    }
+
+    .letter-cell.correct {
+      background: var(--accent-green);
+      color: #fff;
+      border-color: var(--accent-green);
+    }
+
+    .letter-cell.wrong {
+      background: var(--accent-red);
+      color: #fff;
+      border-color: var(--accent-red);
+      animation: shake 0.35s;
+    }
+
+    .keyboard-section {
+      margin-top: 24px;
+    }
+
+    .keyboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .key {
+      min-width: 52px;
+      height: 52px;
+      padding: 0 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2d3448, #434b64);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .key.wide {
+      min-width: 96px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .stat-value {
+      color: #30446f;
+      font-size: 1.6rem;
+      font-weight: 900;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .answer-panel {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+    }
+
+    .answer-panel h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .answer-display {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 48px 24px;
+      margin: 24px 0;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      word-break: break-word;
+      line-height: 1.8;
+    }
+
+    .answer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .answer-actions .btn {
+      width: 100%;
+    }
+
+    .footer-actions {
+      margin-top: 20px;
+    }
+
+    .answered-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .board-note {
+      margin-top: 16px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 16, 29, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: min(420px, 100%);
+      background: #fff;
+      color: #1a1a1a;
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-card h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #1f2a44;
+      margin-bottom: 12px;
+    }
+
+    .modal-card p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #4b5a7a;
+    }
+
+    .modal-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @media (max-width: 1180px) {
+      .question-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 840px) {
+      body {
+        padding: 12px;
+      }
+
+      .logo-text h1,
+      .logo-text h2 {
+        font-size: 1.45rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+
+      .game-header,
+      .question-header {
+        padding: 16px;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      .controls .btn {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 0;
+      }
+
+      .logo-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        font-size: 24px;
+      }
+
+      .logo-text h1,
+      .logo-text h2 {
+        font-size: 1.22rem;
+      }
+
+      .info-bar {
+        padding: 12px 14px;
+        border-radius: 16px;
+      }
+
+      .questions-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+
+      .points {
+        font-size: 1.5rem;
+      }
+
+      .question-main {
+        padding: 16px;
+      }
+
+      .question-info,
+      .answer-panel {
+        padding: 16px;
+        border-radius: 22px;
+      }
+
+      .meta-row {
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .meta-chip {
+        padding: 6px 9px;
+        font-size: 0.68rem;
+      }
+
+      .question-label {
+        font-size: 1.2rem;
+      }
+
+      .question-subtitle {
+        font-size: 0.9rem;
+      }
+
+      .status-primary {
+        font-size: 1.15rem;
+      }
+
+      .clue-text {
+        font-size: 1.15rem;
+      }
+
+      .letters-grid {
+        gap: 8px;
+      }
+
+      .letter-cell {
+        width: 52px;
+        height: 52px;
+        font-size: 1.2rem;
+        border-radius: 14px;
+      }
+
+      .keyboard {
+        gap: 6px;
+      }
+
+      .key {
+        min-width: 44px;
+        height: 44px;
+        font-size: 0.95rem;
+        padding: 0 8px;
+      }
+
+      .key.wide {
+        min-width: 82px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .answer-display {
+        min-height: 180px;
+        padding: 20px 16px;
+        border-radius: 16px;
+        font-size: 1.45rem;
+      }
+
+      .btn {
+        min-height: 44px;
+        padding: 11px 14px;
+        font-size: 0.9rem;
+        border-radius: 14px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .controls .btn {
+        flex: 1 1 100%;
+      }
+
+      .letter-cell {
+        width: 46px;
+        height: 46px;
+        font-size: 1.05rem;
+      }
+
+      .key {
+        min-width: 40px;
+        height: 40px;
+        font-size: 0.88rem;
+      }
+
+      .key.wide {
+        min-width: 74px;
+      }
+
+      .answer-display {
+        font-size: 1.15rem;
+        min-height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app"></div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-card">
+      <h3 id="modalTitle">تم</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modalCloseBtn" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+    const groupsData = [
+      { id: 1, name: 'كلمات أساسية', clue: 'كلمة تستخدم لشيء ضروري وهام', answer: 'عاجل', color: 'linear-gradient(135deg,#14b8a6,#0d9488)' },
+      { id: 2, name: 'مفاهيم متنوعة', clue: 'ترتيب وضبط للأمور', answer: 'نظام', color: 'linear-gradient(135deg,#0ea5e9,#0284c7)' },
+      { id: 3, name: 'قيم وأهداف', clue: 'شيء ثمين نقيس به الزمن', answer: 'وقت', color: 'linear-gradient(135deg,#ec4899,#db2777)' },
+      { id: 4, name: 'أدوات يومية', clue: 'يُستخدم لفتح الأقفال', answer: 'مفتاح', color: 'linear-gradient(135deg,#f59e0b,#d97706)' },
+      { id: 5, name: 'تقنية واتصالات', clue: 'للتواصل عن بعد', answer: 'هاتف', color: 'linear-gradient(135deg,#8b5cf6,#7c3aed)' },
+      { id: 6, name: 'مهن ومجالات', clue: 'شخص يعالج المرضى', answer: 'طبيب', color: 'linear-gradient(135deg,#10b981,#059669)' },
+      { id: 7, name: 'جغرافيا وطبيعة', clue: 'مساحة واسعة من الأرض المنبسطة', answer: 'سهل', color: 'linear-gradient(135deg,#f97316,#ea580c)' },
+      { id: 8, name: 'أماكن ومبانٍ', clue: 'مكان للتعلم والدراسة', answer: 'مدرسة', color: 'linear-gradient(135deg,#6366f1,#4f46e5)' },
+    ];
+
+    const arabicKeys = ['ض', 'ص', 'ث', 'ق', 'ف', 'غ', 'ع', 'ه', 'خ', 'ح', 'ج', 'ش', 'س', 'ي', 'ب', 'ل', 'ا', 'ت', 'ن', 'م', 'ك', 'ط', 'ئ', 'ء', 'ؤ', 'ر', 'لا', 'ى', 'ة', 'و', 'ز', 'ظ', 'ذ', 'أ', 'إ', 'آ', 'د'];
+    const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+    const DEFAULT_SCORES = { right: 0, left: 0 };
+    const CROSSWORD_PROGRESS_KEY = 'crosswordGameState';
+    const CROSSWORD_PROGRESS_LEGACY_KEY = 'crossword_solved_progress';
+    const columnsCount = 4;
+    const totalGroups = groupsData.length;
+    const maxLetterAttempts = 3;
+
+    function loadGlobalGameState() {
+      try {
+        const saved = UserLocalStorage.getItem('globalGameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+            scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+            turn: parsed.turn === 'left' ? 'left' : 'right'
+          };
+        }
+      } catch (e) {
+        console.warn('Failed to load global state', e);
+      }
+      return { teams: DEFAULT_TEAMS, scores: DEFAULT_SCORES, turn: 'right' };
+    }
+
+    function saveGlobalGameState(teamsValue, scoresValue, turnValue) {
+      const state = { teams: teamsValue, scores: scoresValue, turn: turnValue };
+      UserLocalStorage.setItem('globalGameState', JSON.stringify(state));
+      window.dispatchEvent(new StorageEvent('storage', { key: UserLocalStorage.getRawKey('globalGameState'), newValue: JSON.stringify(state) }));
+    }
+
+    function updateGlobalScores(newScores) {
+      const current = loadGlobalGameState();
+      const updatedScores = { ...current.scores, ...newScores };
+      saveGlobalGameState(current.teams, updatedScores, current.turn);
+      return updatedScores;
+    }
+
+    function updateGlobalTurn(newTurn) {
+      const current = loadGlobalGameState();
+      saveGlobalGameState(current.teams, current.scores, newTurn);
+      return newTurn;
+    }
+
+    function getLevelConfig(index) {
+      const rowIndex = Math.floor(index / columnsCount);
+      if (rowIndex === 0) {
+        return { name: 'درجة 100', points: 100, difficulty: 'سهل', time: '3 محاولات', color: 'linear-gradient(135deg,#1ec7a6,#0fb78f)' };
+      }
+      if (rowIndex === 1) {
+        return { name: 'درجة 300', points: 300, difficulty: 'متوسط', time: '3 محاولات', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)' };
+      }
+      if (rowIndex === 2) {
+        return { name: 'درجة 400', points: 400, difficulty: 'صعب', time: '3 محاولات', color: 'linear-gradient(135deg,#ff6b6b,#ff4d6d)' };
+      }
+      return { name: 'درجة 500', points: 500, difficulty: 'صعب جداً', time: '3 محاولات', color: 'linear-gradient(135deg,#b36bff,#7d4dff)' };
+    }
+
+    function getTileKey(index) {
+      return `crossword-${index}`;
+    }
+
+    function getIndexFromTileKey(tileKey) {
+      const prefix = 'crossword-';
+      if (!tileKey.startsWith(prefix)) {
+        return -1;
+      }
+      return Number(tileKey.slice(prefix.length));
+    }
+
+    function loadCrosswordProgress() {
+      try {
+        const saved = UserLocalStorage.getItem(CROSSWORD_PROGRESS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            return { answered: new Set(parsed), questionMeta: {} };
+          }
+          return {
+            answered: new Set(Array.isArray(parsed.answeredQuestions) ? parsed.answeredQuestions : []),
+            questionMeta: parsed.questionMeta && typeof parsed.questionMeta === 'object' && !Array.isArray(parsed.questionMeta)
+              ? parsed.questionMeta
+              : {}
+          };
+        }
+
+        const legacyRaw = UserLocalStorage.getItem(CROSSWORD_PROGRESS_LEGACY_KEY);
+        if (legacyRaw) {
+          const legacyMap = JSON.parse(legacyRaw);
+          const answeredQuestions = new Set();
+          groupsData.forEach((group, index) => {
+            if (legacyMap && legacyMap[group.id]) {
+              answeredQuestions.add(getTileKey(index));
+            }
+          });
+          return { answered: answeredQuestions, questionMeta: {} };
+        }
+      } catch (e) {
+        console.warn('Failed to load crossword state', e);
+      }
+      return { answered: new Set(), questionMeta: {} };
+    }
+
+    function saveCrosswordProgress() {
+      const answeredQuestions = Array.from(answered);
+      const questionMeta = answeredQuestions.reduce((result, questionKey) => {
+        if (answeredMeta[questionKey]) {
+          result[questionKey] = answeredMeta[questionKey];
+        }
+        return result;
+      }, {});
+
+      const legacySolvedMap = answeredQuestions.reduce((result, questionKey) => {
+        const index = getIndexFromTileKey(questionKey);
+        const group = groupsData[index];
+        if (group) {
+          result[group.id] = true;
+        }
+        return result;
+      }, {});
+
+      UserLocalStorage.setItem(CROSSWORD_PROGRESS_KEY, JSON.stringify({ answeredQuestions, questionMeta }));
+      UserLocalStorage.setItem(CROSSWORD_PROGRESS_LEGACY_KEY, JSON.stringify(legacySolvedMap));
+    }
+
+    function getEmptyAnswerState(answer) {
+      return answer.split('').map((char) => (char === ' ' ? ' ' : ''));
+    }
+
+    function getStatsSummary() {
+      const completed = answered.size;
+      return {
+        total: totalGroups,
+        completed,
+        rate: totalGroups ? Math.round((completed / totalGroups) * 100) : 0
+      };
+    }
+
+    let globalState = loadGlobalGameState();
+    let teams = { ...globalState.teams };
+    let scores = { ...globalState.scores };
+    let currentTurn = globalState.turn;
+    let crosswordProgress = loadCrosswordProgress();
+    let answered = crosswordProgress.answered;
+    let answeredMeta = crosswordProgress.questionMeta;
+    let preserveQuestionView = false;
+    let currentGroupIndex = 0;
+    let currentAnswer = '';
+    let userAnswer = [];
+    let wrongLetterAttempts = 0;
+    let isAnswerVisible = false;
+
+    const app = document.getElementById('app');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    function isPuzzleOpen() {
+      return Boolean(app.querySelector('.question-container'));
+    }
+
+    function getTurnName() {
+      return currentTurn === 'right' ? teams.right : teams.left;
+    }
+
+    function switchTurn() {
+      currentTurn = currentTurn === 'right' ? 'left' : 'right';
+      updateGlobalTurn(currentTurn);
+      renderBoard();
+    }
+
+    function updateScore(team, delta) {
+      const newScore = Math.max(0, scores[team] + delta);
+      scores[team] = newScore;
+      scores = updateGlobalScores({ [team]: newScore });
+      renderBoard();
+    }
+
+    function initializePuzzleState(groupIdx) {
+      currentGroupIndex = groupIdx;
+      currentAnswer = groupsData[groupIdx].answer;
+      wrongLetterAttempts = 0;
+      const solved = answered.has(getTileKey(groupIdx));
+
+      if (solved) {
+        userAnswer = currentAnswer.split('');
+        isAnswerVisible = true;
+      } else {
+        userAnswer = getEmptyAnswerState(currentAnswer);
+        isAnswerVisible = false;
+      }
+    }
+
+    function getAnsweredFooterContent(meta) {
+      if (!meta) {
+        return `الدور الحالي: <strong>${getTurnName()}</strong>`;
+      }
+
+      const teamName = meta.team === 'left' ? teams.left : teams.right;
+      if (meta.reason === 'failed') {
+        return `تم استهلاك هذا اللغز بدون نقاط. الفريق الذي لعب: <strong>${teamName}</strong>`;
+      }
+
+      return `الفريق المجيب: <strong>${teamName}</strong> • النقاط المحتسبة: <strong>${meta.points}</strong>`;
+    }
+
+    function getPuzzleStatus() {
+      const key = getTileKey(currentGroupIndex);
+      const meta = answeredMeta[key] || null;
+
+      if (answered.has(key)) {
+        if (meta && meta.reason === 'failed') {
+          return {
+            primary: 'انتهت محاولات هذا اللغز',
+            secondary: 'يمكنك التراجع وفتح اللغز من جديد إذا أردت.'
+          };
+        }
+
+        return {
+          primary: '✓ تم حل اللغز',
+          secondary: 'يمكنك إعادة فتحه والتراجع عن التعليم متى احتجت.'
+        };
+      }
+
+      if (isAnswerVisible) {
+        return {
+          primary: 'الإجابة معروضة',
+          secondary: 'لن تُحتسب نقاط حتى تقوم بتعليم السؤال كمجاب.'
+        };
+      }
+
+      return {
+        primary: 'تعرف على الكلمة',
+        secondary: `المتبقي من المحاولات الخاطئة: ${Math.max(0, maxLetterAttempts - wrongLetterAttempts)} من ${maxLetterAttempts}`
+      };
+    }
+
+    function updateStatus(primary, secondary) {
+      const statusPrimary = document.getElementById('statusPrimary');
+      const statusSecondary = document.getElementById('statusSecondary');
+
+      if (statusPrimary) {
+        statusPrimary.textContent = primary;
+      }
+      if (statusSecondary) {
+        statusSecondary.textContent = secondary;
+      }
+    }
+
+    function buildQuestionCards() {
+      return groupsData.map((group, index) => {
+        const level = getLevelConfig(index);
+        const tileColor = group.color || level.color;
+        const key = getTileKey(index);
+        const done = answered.has(key);
+        const meta = answeredMeta[key] || null;
+        const statusText = done
+          ? meta && meta.reason === 'failed'
+            ? '✓ انتهى'
+            : '✓ تم الحل'
+          : ` ${index + 1}`;
+
+        return `
+          <div class="question-card ${done ? 'answered' : ''}" data-index="${index}">
+            <div class="card-header" style="background:${done ? 'linear-gradient(135deg,var(--tile-done),#7f889a)' : tileColor}">
+              <div class="points">${level.points}</div>
+            </div>
+            <div class="card-footer" style="background:${done ? 'linear-gradient(135deg,var(--tile-done),#7f889a)' : tileColor};color:#fff;">
+              <div class="status ${done ? 'status-solved' : 'status-unsolved'}">${statusText}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBoard() {
+      app.innerHTML = `
+        <section>
+          <div class="game-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-font"></i></div>
+              <div class="logo-text">
+                <h1>الكلمات المتقاطعة</h1>
+                <p>اكتشف الكلمة من خلال التلميح، واستخدم لوحة المفاتيح العربية مع نفس منطق التعليم والتراجع مثل air.</p>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="btn btn-soft" id="backToCategoriesBtn" type="button"><i class="fas fa-arrow-right"></i> الرجوع للفئات</button>
+              <button class="btn btn-primary" id="toggleTurnBtn" type="button"><i class="fas fa-exchange-alt"></i> تبديل الدور</button>
+              <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-redo-alt"></i> إعادة تعيين</button>
+            </div>
+          </div>
+
+          ${SharedContestantBar.renderScoreboard({
+            teams: teams,
+            scores: scores,
+            activeTeam: currentTurn,
+            teamOrder: ['right', 'left'],
+            buttonPayloadType: 'delta'
+          })}
+
+
+          <div class="info-bar">
+            <div class="info-item">
+              <i class="fas fa-users"></i>
+              الدور الحالي: <span class="info-badge">${getTurnName()}</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-question-circle"></i>
+              إجمالي الألغاز: <span class="info-badge">${totalGroups}</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-check-circle"></i>
+              تم الحل: <span class="info-badge">${answered.size}</span>
+            </div>
+          </div>
+
+          <div class="questions-grid">
+            ${buildQuestionCards()}
+          </div>
+          <div class="board-note">يمكن فتح أي لغز مرة أخرى حتى بعد تعليمه كمجاب أو انتهاء محاولاته.</div>
+        </section>
+      `;
+
+      bindBoardEvents();
+    }
+
+    function bindBoardEvents() {
+      app.querySelectorAll('.score-btn').forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+          const { team, delta } = event.currentTarget.dataset;
+          updateScore(team, Number(delta));
+        });
+      });
+
+      app.querySelectorAll('.question-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const index = Number(card.dataset.index);
+          renderPuzzle(index);
+        });
+      });
+
+      document.getElementById('toggleTurnBtn')?.addEventListener('click', switchTurn);
+      document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+      document.getElementById('resetGameBtn')?.addEventListener('click', resetGame);
+    }
+
+    function resetGame() {
+      if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الألغاز المحلولة والنقاط والدور الحالي.')) {
+        answered.clear();
+        answeredMeta = {};
+        scores = { right: 0, left: 0 };
+        currentTurn = 'right';
+        saveCrosswordProgress();
+        saveGlobalGameState(teams, scores, currentTurn);
+        renderBoard();
+      }
+    }
+
+    function renderPuzzle(groupIdx, preserveState = false) {
+      if (!preserveState || groupIdx !== currentGroupIndex) {
+        initializePuzzleState(groupIdx);
+      }
+
+      const group = groupsData[currentGroupIndex];
+      const level = getLevelConfig(currentGroupIndex);
+      const key = getTileKey(currentGroupIndex);
+      const wasAnswered = answered.has(key);
+      const meta = answeredMeta[key] || null;
+      const stats = getStatsSummary();
+      const status = getPuzzleStatus();
+      const answerText = wasAnswered || isAnswerVisible ? currentAnswer : 'اضغط على زر إظهار الإجابة';
+      const revealLabel = wasAnswered
+        ? '<i class="fas fa-eye"></i> الإجابة معروضة'
+        : isAnswerVisible
+          ? '<i class="fas fa-eye-slash"></i> إخفاء الإجابة'
+          : '<i class="fas fa-eye"></i> إظهار الإجابة';
+      const markLabel = wasAnswered
+        ? '<i class="fas fa-undo-alt"></i> التراجع عن تعليم السؤال كمجاب'
+        : '<i class="fas fa-check"></i> تعليم السؤال كمجاب + احتساب النقاط';
+
+      app.innerHTML = `
+        <section class="question-container">
+          <div class="question-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-font"></i></div>
+              <div class="logo-text">
+                <h2>الكلمات المتقاطعة</h2>
+                <p>اللغز ${currentGroupIndex + 1} • ${level.name} • ${level.difficulty}</p>
+              </div>
+            </div>
+            <button class="btn" id="backToBoardBtn" type="button"><i class="fas fa-arrow-right"></i> العودة للوحة</button>
+          </div>
+
+          <div class="question-main">
+            <div class="question-info">
+              <div class="meta-row">
+                <span class="meta-chip">النقاط: ${level.points}</span>
+                <span class="meta-chip">الصعوبة: ${level.difficulty}</span>
+                <span class="meta-chip">عدد الحروف: ${currentAnswer.length}</span>
+                <span class="meta-chip">التقدم: ${currentGroupIndex + 1}/${totalGroups}</span>
+              </div>
+              <h3 class="question-label">اكتشف الكلمة المطلوبة</h3>
+              <p class="question-subtitle">استخدم لوحة المفاتيح العربية في الأسفل أو لوحة المفاتيح الفعلية. عند اكتمال الكلمة الصحيحة سيتم احتساب النقاط تلقائياً.</p>
+
+              <div class="status-banner">
+                <div class="status-primary" id="statusPrimary">${status.primary}</div>
+                <div class="status-secondary" id="statusSecondary">${status.secondary}</div>
+              </div>
+
+              <div class="clue-card">
+                <div class="clue-label">التلميح</div>
+                <div class="clue-text">${group.clue}</div>
+                <div class="letters-grid" id="lettersGrid"></div>
+              </div>
+
+              <div class="keyboard-section">
+                <div class="keyboard" id="keyboard"></div>
+              </div>
+
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-value">${stats.total}</div>
+                  <div class="stat-label">إجمالي الألغاز</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value">${stats.completed}</div>
+                  <div class="stat-label">ألغاز مكتملة</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value">${stats.rate}%</div>
+                  <div class="stat-label">نسبة الإنجاز</div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="answer-panel">
+              <h3><i class="fas fa-lightbulb"></i> الإجابة الصحيحة</h3>
+              <div class="answer-display" id="answerDisplay">${answerText}</div>
+              <div class="answer-actions">
+                <button class="btn btn-light" id="revealAnswerBtn" type="button">${revealLabel}</button>
+                <button class="btn btn-success" id="markAsAnsweredBtn" type="button">${markLabel}</button>
+                <button class="btn btn-danger" id="resetPuzzleBtn" type="button"><i class="fas fa-rotate-left"></i> إعادة تعيين هذا اللغز</button>
+              </div>
+              <div class="footer-actions">
+                <div class="answered-state" id="answeredState">${getAnsweredFooterContent(meta)}</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+
+      renderLettersGrid();
+      renderKeyboard();
+      bindPuzzleEvents();
+    }
+
+    function bindPuzzleEvents() {
+      document.getElementById('backToBoardBtn')?.addEventListener('click', () => {
+        const latestGlobal = loadGlobalGameState();
+        teams = { ...latestGlobal.teams };
+        scores = { ...latestGlobal.scores };
+        currentTurn = latestGlobal.turn;
+        renderBoard();
+      });
+
+      document.getElementById('revealAnswerBtn')?.addEventListener('click', toggleAnswer);
+      document.getElementById('markAsAnsweredBtn')?.addEventListener('click', markCurrentAsAnswered);
+      document.getElementById('resetPuzzleBtn')?.addEventListener('click', resetCurrentPuzzle);
+    }
+
+    function renderLettersGrid() {
+      const lettersGrid = document.getElementById('lettersGrid');
+      if (!lettersGrid) {
+        return;
+      }
+
+      lettersGrid.innerHTML = '';
+      const showAsCorrect = answered.has(getTileKey(currentGroupIndex)) || isAnswerVisible;
+
+      for (let index = 0; index < currentAnswer.length; index += 1) {
+        const cell = document.createElement('div');
+        cell.className = 'letter-cell';
+        cell.textContent = userAnswer[index] || '';
+        if (showAsCorrect) {
+          cell.classList.add('correct');
+        }
+        lettersGrid.appendChild(cell);
+      }
+    }
+
+    function renderKeyboard() {
+      const keyboard = document.getElementById('keyboard');
+      if (!keyboard) {
+        return;
+      }
+
+      keyboard.innerHTML = '';
+
+      arabicKeys.forEach((keyValue) => {
+        const keyButton = document.createElement('button');
+        keyButton.type = 'button';
+        keyButton.className = 'key';
+        keyButton.textContent = keyValue;
+        keyButton.addEventListener('click', () => pressKey(keyValue));
+        keyboard.appendChild(keyButton);
+      });
+
+      const spaceKey = document.createElement('button');
+      spaceKey.type = 'button';
+      spaceKey.className = 'key wide';
+      spaceKey.textContent = 'مسافة';
+      spaceKey.addEventListener('click', () => pressKey(' '));
+      keyboard.appendChild(spaceKey);
+
+      const backspaceKey = document.createElement('button');
+      backspaceKey.type = 'button';
+      backspaceKey.className = 'key wide';
+      backspaceKey.textContent = '⌫';
+      backspaceKey.addEventListener('click', backspace);
+      keyboard.appendChild(backspaceKey);
+    }
+
+    function showCellsWrongTemporary() {
+      const cells = document.querySelectorAll('.letter-cell');
+      cells.forEach((cell) => cell.classList.add('wrong'));
+      window.setTimeout(() => {
+        cells.forEach((cell) => cell.classList.remove('wrong'));
+      }, 500);
+    }
+
+    function toggleAnswer() {
+      const key = getTileKey(currentGroupIndex);
+      const meta = answeredMeta[key] || null;
+
+      if (answered.has(key)) {
+        updateStatus(
+          meta && meta.reason === 'failed' ? 'هذا اللغز منتهٍ بالفعل' : 'هذا اللغز محلول بالفعل',
+          'استخدم زر التراجع إذا أردت إعادة فتحه.'
+        );
+        return;
+      }
+
+      if (isAnswerVisible) {
+        isAnswerVisible = false;
+        userAnswer = getEmptyAnswerState(currentAnswer);
+        renderPuzzle(currentGroupIndex, true);
+        updateStatus('أعد المحاولة', `المتبقي من المحاولات الخاطئة: ${Math.max(0, maxLetterAttempts - wrongLetterAttempts)} من ${maxLetterAttempts}`);
+        return;
+      }
+
+      isAnswerVisible = true;
+      userAnswer = currentAnswer.split('');
+      renderPuzzle(currentGroupIndex, true);
+      updateStatus('الإجابة معروضة', 'لن تُحتسب نقاط حتى تقوم بتعليم السؤال كمجاب.');
+    }
+
+    function applyAnsweredState(pointsAwarded, reason) {
+      const key = getTileKey(currentGroupIndex);
+      if (answered.has(key)) {
+        return;
+      }
+
+      const team = currentTurn;
+      answered.add(key);
+      answeredMeta[key] = {
+        team,
+        points: pointsAwarded,
+        boardPoints: getLevelConfig(currentGroupIndex).points,
+        reason
+      };
+
+      if (pointsAwarded > 0) {
+        scores[team] = Math.max(0, scores[team] + pointsAwarded);
+      }
+
+      currentTurn = currentTurn === 'right' ? 'left' : 'right';
+      isAnswerVisible = true;
+      userAnswer = currentAnswer.split('');
+      saveCrosswordProgress();
+
+      preserveQuestionView = true;
+      try {
+        saveGlobalGameState(teams, scores, currentTurn);
+      } finally {
+        preserveQuestionView = false;
+      }
+
+      renderPuzzle(currentGroupIndex, true);
+    }
+
+    function undoCurrentAnswered(showMessage = true) {
+      const key = getTileKey(currentGroupIndex);
+      if (!answered.has(key)) {
+        return;
+      }
+
+      const meta = answeredMeta[key] || null;
+      const restoreTeam = meta && (meta.team === 'left' || meta.team === 'right')
+        ? meta.team
+        : currentTurn === 'right'
+          ? 'left'
+          : 'right';
+
+      if (meta && typeof meta.points === 'number' && meta.points > 0) {
+        scores[restoreTeam] = Math.max(0, scores[restoreTeam] - meta.points);
+      }
+
+      answered.delete(key);
+      delete answeredMeta[key];
+      currentTurn = restoreTeam;
+      wrongLetterAttempts = 0;
+      isAnswerVisible = false;
+      userAnswer = getEmptyAnswerState(currentAnswer);
+      saveCrosswordProgress();
+
+      preserveQuestionView = true;
+      try {
+        saveGlobalGameState(teams, scores, currentTurn);
+      } finally {
+        preserveQuestionView = false;
+      }
+
+      renderPuzzle(currentGroupIndex, true);
+
+      if (showMessage) {
+        showModal('تم التراجع', 'تمت إعادة فتح هذا اللغز وإرجاع الدور والنقاط المرتبطة به.');
+      }
+    }
+
+    function markCurrentAsAnswered() {
+      const key = getTileKey(currentGroupIndex);
+      const group = groupsData[currentGroupIndex];
+      const level = getLevelConfig(currentGroupIndex);
+
+      if (answered.has(key)) {
+        undoCurrentAnswered();
+        return;
+      }
+
+      applyAnsweredState(level.points, isAnswerVisible ? 'manual-after-reveal' : 'manual');
+      showModal('تم التعليم', `تم اعتماد اللغز "${group.name}" للفريق ${teams[currentTurn === 'right' ? 'left' : 'right']} مع احتساب ${level.points} نقطة.`);
+    }
+
+    function completePuzzleBySolving() {
+      const group = groupsData[currentGroupIndex];
+      const level = getLevelConfig(currentGroupIndex);
+      applyAnsweredState(level.points, 'solved');
+      showModal('أحسنت', `تم حل اللغز "${group.name}" بنجاح وإضافة ${level.points} نقطة.`);
+    }
+
+    function consumePuzzleWithoutPoints() {
+      const group = groupsData[currentGroupIndex];
+      applyAnsweredState(0, 'failed');
+      showModal('انتهت المحاولات', `الإجابة الصحيحة لهذا اللغز هي "${group.answer}". تم إنهاء اللغز بدون احتساب نقاط.`);
+    }
+
+    function pressKey(keyValue) {
+      const key = getTileKey(currentGroupIndex);
+
+      if (answered.has(key)) {
+        updateStatus('هذا اللغز مكتمل بالفعل', 'استخدم زر التراجع إذا أردت إعادة فتحه.');
+        return;
+      }
+
+      if (isAnswerVisible) {
+        updateStatus('الإجابة ظاهرة الآن', 'أخفِ الإجابة أولاً حتى تتمكن من المحاولة.');
+        return;
+      }
+
+      let placed = false;
+      for (let index = 0; index < currentAnswer.length; index += 1) {
+        if (userAnswer[index] === '' && currentAnswer[index] === keyValue) {
+          userAnswer[index] = keyValue;
+          placed = true;
+          break;
+        }
+      }
+
+      if (placed) {
+        renderLettersGrid();
+        if (!userAnswer.includes('')) {
+          completePuzzleBySolving();
+        } else {
+          updateStatus('إجابة صحيحة', 'أكمل باقي الحروف حتى تكتمل الكلمة.');
+        }
+        return;
+      }
+
+      wrongLetterAttempts += 1;
+      showCellsWrongTemporary();
+
+      const remainingAttempts = Math.max(0, maxLetterAttempts - wrongLetterAttempts);
+      if (remainingAttempts === 0) {
+        updateStatus('انتهت المحاولات', `الإجابة الصحيحة هي: ${currentAnswer}`);
+        consumePuzzleWithoutPoints();
+      } else {
+        updateStatus('حرف خاطئ', `المتبقي من المحاولات الخاطئة: ${remainingAttempts} من ${maxLetterAttempts}`);
+      }
+    }
+
+    function backspace() {
+      const key = getTileKey(currentGroupIndex);
+      if (answered.has(key) || isAnswerVisible) {
+        return;
+      }
+
+      for (let index = userAnswer.length - 1; index >= 0; index -= 1) {
+        if (userAnswer[index] !== '' && userAnswer[index] !== ' ') {
+          userAnswer[index] = '';
+          renderLettersGrid();
+          updateStatus('تم حذف آخر حرف', `المتبقي من المحاولات الخاطئة: ${Math.max(0, maxLetterAttempts - wrongLetterAttempts)} من ${maxLetterAttempts}`);
+          break;
+        }
+      }
+    }
+
+    function resetCurrentPuzzle() {
+      const group = groupsData[currentGroupIndex];
+      const key = getTileKey(currentGroupIndex);
+
+      if (!confirm(`هل تريد إعادة تهيئة اللغز "${group.name}"؟`)) {
+        return;
+      }
+
+      if (answered.has(key)) {
+        undoCurrentAnswered(false);
+        showModal('تمت إعادة التهيئة', `تم فتح اللغز "${group.name}" من جديد.`);
+        return;
+      }
+
+      wrongLetterAttempts = 0;
+      isAnswerVisible = false;
+      userAnswer = getEmptyAnswerState(currentAnswer);
+      renderPuzzle(currentGroupIndex, true);
+      updateStatus('تمت إعادة التهيئة', 'يمكنك المحاولة من جديد من البداية.');
+    }
+
+    function showModal(title, message) {
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modalBackdrop.classList.add('active');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('active');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (event) => {
+      if (event.target === modalBackdrop) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!isPuzzleOpen()) {
+        return;
+      }
+
+      if (modalBackdrop.classList.contains('active')) {
+        if (event.key === 'Escape') {
+          closeModal();
+        }
+        return;
+      }
+
+      if (event.key === 'Backspace') {
+        event.preventDefault();
+        backspace();
+        return;
+      }
+
+      if (event.key === ' ') {
+        event.preventDefault();
+        pressKey(' ');
+        return;
+      }
+
+      if (arabicKeys.includes(event.key)) {
+        pressKey(event.key);
+      }
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === UserLocalStorage.getRawKey('globalGameState')) {
+        const newGlobal = loadGlobalGameState();
+        teams = { ...newGlobal.teams };
+        scores = { ...newGlobal.scores };
+        currentTurn = newGlobal.turn;
+
+        if (preserveQuestionView) {
+          return;
+        }
+
+        if (isPuzzleOpen()) {
+          renderPuzzle(currentGroupIndex, true);
+        } else {
+          renderBoard();
+        }
+      }
+
+      if (event.key === CROSSWORD_PROGRESS_KEY || event.key === CROSSWORD_PROGRESS_LEGACY_KEY) {
+        crosswordProgress = loadCrosswordProgress();
+        answered = crosswordProgress.answered;
+        answeredMeta = crosswordProgress.questionMeta;
+
+        if (isPuzzleOpen()) {
+          renderPuzzle(currentGroupIndex);
+        } else {
+          renderBoard();
+        }
+      }
+    });
+
+    renderBoard();
+  </script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

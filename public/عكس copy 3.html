@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>مسابقة عكس الكلمات  الإنجليزية</title>
+  <style>
+
+    :root {
+      --bg-primary: #0a0e27;
+      --bg-secondary: #13183f;
+      --surface-light: rgba(255, 255, 255, 0.95);
+      --text-primary: #ffffff;
+      --accent-gold: #ffd700;
+      --accent-blue: #4d9fff;
+      --accent-green: #16bf8a;
+      --accent-red: #ef4444;
+      --tile-done: #7f889a;
+      --shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --text: #1a1a1a;
+      --muted: #5f6c8c;
+      --radius-2xl: 24px;
+      --radius-xl: 24px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      padding: 20px;
+    }
+
+    button { font-family: inherit; border: none; cursor: pointer; transition: var(--transition); }
+    button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    button:active { transform: translateY(0); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; filter: none; }
+
+    .app-shell { max-width: 1600px; margin: 0 auto; }
+    .board-shell, .question-shell { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+
+    .topbar {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-2xl);
+      padding: 20px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .logo-badge {
+      width: 56px; height: 56px; border-radius: 20px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent-gold), #ff9933);
+      color: #1a1a1a; font-size: 28px;
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+      flex-shrink: 0;
+    }
+    .brand-text h1, .brand-text h2 { font-size: 1.8rem; font-weight: 900; margin: 0; line-height: 1.2; color:#fff; }
+    .brand-text p { font-size: 0.85rem; opacity: 0.8; margin: 4px 0 0; color:rgba(255,255,255,.8); }
+
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+    .btn {
+      min-height: 48px; padding: 12px 24px; border-radius: 16px;
+      font-size: 0.9rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      white-space: nowrap; background: rgba(255,255,255,.1); color: #fff;
+      backdrop-filter: blur(5px);
+    }
+    .btn-primary, .btn-secondary { background: linear-gradient(135deg, var(--accent-blue), #3d7ed4); box-shadow: 0 4px 12px rgba(77,159,255,.3); }
+    .btn-soft { background: rgba(255,255,255,.1); color:#fff; }
+    .btn-light { background: linear-gradient(135deg, var(--accent-gold), #e6b800); color:#1a1a1a; }
+    .btn-success { background: linear-gradient(135deg, var(--accent-green), #0e9f6e); color:#fff; }
+    .btn-danger { background: linear-gradient(135deg, var(--accent-red), #b91c1c); color:#fff; }
+
+    .turn-indicator { background: rgba(0,0,0,.3); border-radius:20px; padding:16px 24px; margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; color:#fff; }
+    .turn-indicator strong { font-size:1rem; display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-weight:700; }
+    .turn-badge { background: var(--accent-gold); color:#1a1a1a; padding:6px 16px; border-radius:999px; font-weight:900; }
+
+    .board-content { padding: 0; }
+    .questions-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:20px; }
+
+    .question-card {
+      background:linear-gradient(135deg,#ffffff,#f8f9fa); border-radius:20px; overflow:hidden; cursor:pointer;
+      transition:var(--transition); box-shadow:0 8px 20px rgba(0,0,0,.15);
+    }
+    .question-card:hover { transform: translateY(-8px); box-shadow:0 16px 30px rgba(0,0,0,.25); }
+    .question-card.answered { opacity:.7; filter:grayscale(.3); }
+
+    .card-header {
+      padding:28px 16px; text-align:center; color:#fff; position:relative; overflow:hidden;
+    }
+    .card-header::after {
+      content:""; position:absolute; inset:0;
+      background:url('./خلفية/عكس.png') center/cover no-repeat;
+      opacity:.55; pointer-events:none;
+    }
+    .card-header > *, .card-footer > * { position:relative; z-index:1; }
+    .card-title { font-size:.88rem; font-weight:800; opacity:.95; margin-bottom:10px; }
+    .points { font-size:2.2rem; font-weight:900; }
+    .difficulty { font-size:.8rem; margin-top:6px; opacity:.9; }
+    .card-footer { padding:12px; text-align:center; background:#fff; color:#333; position:relative; overflow:hidden; border-top:1px solid rgba(255,255,255,.12); }
+    .status { font-size:1.3rem; font-weight:900; padding:6px 12px; border-radius:20px; display:inline-block; }
+    .status-solved { background:var(--accent-green); color:#fff; }
+    .status-unsolved { background:var(--accent-blue); color:#fff; }
+    .board-note { margin-top:16px; color:rgba(255,255,255,.75); font-size:.95rem; font-weight:700; text-align:center; }
+
+    .question-content {
+      background: var(--surface-light); border-radius: var(--radius-2xl); overflow:hidden; color: var(--text);
+      box-shadow: var(--shadow); display:grid; grid-template-columns: 1fr 400px; gap:24px; padding:32px;
+    }
+    .question-panel { background:#f8f9fa; border-radius:20px; padding:24px; border:1px solid rgba(0,0,0,.06); box-shadow:0 8px 20px rgba(0,0,0,.08); }
+    .answer-panel { background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); color:#fff; border-radius:20px; padding:24px; box-shadow:0 8px 20px rgba(0,0,0,.08); max-width:700px; margin-left:auto; margin-right:auto; width:100%; }
+    .meta-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; justify-content:center; }
+    .meta-chip { padding:8px 12px; border-radius:999px; background:rgba(77,159,255,.12); color:#30446f; font-size:.78rem; font-weight:800; border:1px solid rgba(77,159,255,.18); }
+    .question-subtitle { color:var(--accent-red); font-size:1.5rem; font-weight:900; text-align:center; margin-bottom:18px; }
+    .image-wrap { position:relative; overflow:hidden; border-radius:20px; background:#fff; border:1px solid rgba(0,0,0,.08); box-shadow:0 4px 12px rgba(0,0,0,.08); min-height:260px; display:flex; align-items:center; justify-content:center; }
+    .text-display { font-size:2.35rem; font-weight:900; color:var(--text); text-align:center; padding:30px 20px; direction:ltr; line-height:1.45; }
+    .answer-panel h3 { font-size:1.25rem; font-weight:900; margin-bottom:12px; text-align:right; }
+    .answer-box { background:rgba(255,255,255,.2); border-radius:16px; padding:48px 24px; margin:24px 0; text-align:center; font-size:2rem; font-weight:700; min-height:220px; display:flex; align-items:center; justify-content:center; word-break:break-word; }
+    .answer-placeholder,.answer-text { width:100%; display:block; text-align:center; line-height:1.6; word-break:break-word; color:#fff; }
+    .answer-placeholder { font-size:1.1rem; font-weight:700; opacity:.9; }
+    .answer-text { font-size:2rem; font-weight:900; }
+    .answer-actions { display:flex; flex-direction:column; gap:12px; margin-top:20px; }
+    .answer-actions .btn { width:100%; }
+    .footer-actions { margin-top:20px; }
+    .answered-state { display:flex; align-items:center; justify-content:center; gap:10px; padding:12px; border-radius:12px; background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.18); color:#fff; font-weight:800; text-align:center; line-height:1.8; }
+
+    @media (max-width:1080px){ .question-content{grid-template-columns:1fr;} }
+    @media (max-width:840px){ body{padding:12px;} .brand-text h1,.brand-text h2{font-size:1.45rem;} }
+    @media (max-width:640px){
+      .topbar{padding:16px;} .toolbar{width:100%;} .toolbar .btn{flex:1 1 calc(50% - 6px);min-width:0;} .logo-badge{width:52px;height:52px;border-radius:16px;font-size:24px;}
+      .brand-text h1,.brand-text h2{font-size:1.22rem;}
+      .questions-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;} .points{font-size:1.5rem;} .turn-indicator{padding:12px 14px;border-radius:16px;} .question-content{padding:16px;border-radius:22px;} .question-panel,.answer-panel{padding:16px;border-radius:22px;} .meta-chip{padding:6px 9px;font-size:.68rem;} .question-subtitle{font-size:1.2rem;} .text-display{font-size:1.55rem;padding:20px 15px;} .answer-box{font-size:1.35rem;min-height:160px;padding:20px 16px;} .btn{min-height:44px;padding:11px 14px;font-size:.9rem;border-radius:14px;}
+    }
+    @media (max-width:420px){ .toolbar .btn{flex:1 1 100%;} .answer-text{font-size:1.15rem;} .text-display{font-size:1.3rem;} }
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app"></div>
+  </div>
+
+  <script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+    // ==================== START: Global State Sync Helpers ====================
+    const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+    const DEFAULT_SCORES = { right: 0, left: 0 };
+
+    function loadGlobalGameState() {
+      try {
+        const saved = UserLocalStorage.getItem('globalGameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+            scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+            turn: parsed.turn === 'left' ? 'left' : 'right'
+          };
+        }
+      } catch(e) { console.warn("Failed to load global state", e); }
+      return { teams: DEFAULT_TEAMS, scores: DEFAULT_SCORES, turn: 'right' };
+    }
+
+    function saveGlobalGameState(teams, scores, turn) {
+      const state = { teams, scores, turn };
+      UserLocalStorage.setItem('globalGameState', JSON.stringify(state));
+      window.dispatchEvent(new StorageEvent('storage', { key: UserLocalStorage.getRawKey('globalGameState'), newValue: JSON.stringify(state) }));
+    }
+
+    function updateGlobalScores(newScores) {
+      const current = loadGlobalGameState();
+      const updatedScores = { ...current.scores, ...newScores };
+      saveGlobalGameState(current.teams, updatedScores, current.turn);
+      return updatedScores;
+    }
+
+    function updateGlobalTurn(newTurn) {
+      const current = loadGlobalGameState();
+      saveGlobalGameState(current.teams, current.scores, newTurn);
+      return newTurn;
+    }
+    // ==================== END: Global State Sync Helpers ====================
+
+    // بيانات الاختصارات
+    const numbersData = [
+
+
+
+
+
+
+        { question: 'Build يبني', answer: 'Demolish يهدم' },
+    { question: 'Appear يظهر', answer: 'Disappear يختفي' },
+    { question: 'Love يحب', answer: 'Hate يكره' },
+    { question: 'Like يعجب', answer: 'Dislike لا يعجب' },
+    { question: 'Agree يوافق', answer: 'Disagree يعترض' },
+    { question: 'Accept يقبل', answer: 'Refuse يرفض' },
+    { question: 'Allow يسمح', answer: 'Forbid يمنع' },
+    { question: 'Remember يتذكر', answer: 'Forget ينسى' },
+    { question: 'Attack يهاجم', answer: 'Defend يدافع' },
+    { question: 'Offense هجوم', answer: 'Defense دفاع' },
+    { question: 'War حرب', answer: 'Peace سلام' },
+    { question: 'Friend صديق', answer: 'Enemy عدو' },
+    { question: 'Myth خرافة', answer: 'Fact حقيقة' },
+    { question: 'Confident واثق', answer: 'Insecure غير واثق' },
+
+
+
+
+
+    ];
+
+    const totalQuestions = numbersData.length;
+
+    function getLevelConfig(index) {
+      if (index % 4 === 0) {
+        return { name: 'درجة 100', points: 100, difficulty: '', time: '10 ثواني', color: 'linear-gradient(135deg,#1ec7a6,#0fb78f)' };
+      } else if (index % 4 === 1) {
+        return { name: 'درجة 300', points: 100, difficulty: '', time: '20 ثانية', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)' };
+      } else if (index % 4 === 2) {
+        return { name: 'درجة 400', points: 100, difficulty: '', time: '30 ثانية', color: 'linear-gradient(135deg,#ff6b6b,#ff4d6d)' };
+      } else {
+        return { name: 'درجة 500', points: 100, difficulty: '', time: '40 ثانية', color: 'linear-gradient(135deg,#b36bff,#7d4dff)' };
+      }
+    }
+
+    const category = {
+      id: 1,
+      title: 'مسابقة عكس الكلمات  الانجليزية',
+      desc: 'ما هو عكس هذه الكلمة الانجليزية؟'
+    };
+
+    function getQuestionData(index) {
+      const item = numbersData[index];
+      if (!item) {
+        return null;
+      }
+      return {
+        text: item.question,
+        answer: item.answer
+      };
+    }
+
+    // Load global state
+    let globalState = loadGlobalGameState();
+    let teams = { ...globalState.teams };
+    let scores = { ...globalState.scores };
+    let currentTurn = globalState.turn;
+    let answered = new Set();
+
+    const app = document.getElementById('app');
+
+function resetGame() {
+  if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+    answered.clear();
+    scores = { right: 0, left: 0 };
+    currentTurn = 'right';
+    saveGlobalGameState(teams, scores, currentTurn);
+    renderBoard();
+  }
+}
+
+    function getTurnName() {
+      return currentTurn === 'right' ? teams.right : teams.left;
+    }
+
+    function switchTurn() {
+      currentTurn = currentTurn === 'right' ? 'left' : 'right';
+      updateGlobalTurn(currentTurn);
+      renderBoard();
+    }
+
+    function getTileKey(index) {
+      return `lang-${index}`;
+    }
+
+    function updateScore(team, operation) {
+      const delta = 100;
+      let newScore = scores[team];
+      if (operation === 'plus') {
+        newScore += delta;
+      } else {
+        newScore = Math.max(0, newScore - delta);
+      }
+      scores[team] = newScore;
+      updateGlobalScores({ [team]: newScore });
+      renderBoard();
+    }
+
+    function buildQuestionCards() {
+      return numbersData.map((item, index) => {
+        const level = getLevelConfig(index);
+        const done = answered.has(getTileKey(index));
+        const cardTone = done ? 'linear-gradient(135deg,var(--tile-done),#7f889a)' : level.color;
+
+        return `
+          <div class="question-card ${done ? 'answered' : ''}" data-index="${index}">
+            <div class="card-header" style="background:${cardTone}">
+              <div class="points">${level.points}</div>
+              <div class="difficulty">${done ? '✓ تم عرض السؤال' : level.difficulty}</div>
+            </div>
+            <div class="card-footer" style="background:${cardTone};color:#fff;">
+              <div class="status ${done ? 'status-solved' : 'status-unsolved'}">
+                ${done ? '✓ تم العرض' : ` ${index + 1}`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBoard() {
+      app.innerHTML = `
+        <section class="board-shell">
+          <div class="topbar">
+            <div class="brand-group">
+              <div class="logo-badge">📡</div>
+              <div class="brand-text">
+                <h1>${category.title}</h1>
+                <p>${category.desc}</p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-soft" id="backToCategoriesBtn" type="button"><i class="fas fa-arrow-right"></i> الرجوع للفئات</button>
+              <button class="btn btn-primary" id="toggleTurnBtn" type="button"><i class="fas fa-exchange-alt"></i> تبديل الدور</button>
+                        <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-rotate-left"></i> إعادة تعيين الكل</button>
+            </div>
+          </div>
+          ${SharedContestantBar.renderScoreboard({
+            teams: teams,
+            scores: scores,
+            activeTeam: currentTurn,
+            teamOrder: ['right', 'left'],
+            buttonPayloadType: 'op'
+          })}
+
+          <div class="turn-indicator">
+            <strong>الدور الحالي على: <span class="turn-badge">${getTurnName()}</span></strong>
+            <strong>عدد الأسئلة: <span class="turn-badge">${totalQuestions}</span></strong>
+          </div>
+          <div class="board-content">
+            <div class="questions-grid">
+              ${buildQuestionCards()}
+            </div>
+            <div class="board-note">اختر أي مربع لمعرفة معنى الاختصار</div>
+          </div>
+        </section>
+      `;
+      bindBoardEvents();
+    }
+
+    function bindBoardEvents() {
+      app.querySelectorAll('.score-btn').forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+          const { team, op } = event.currentTarget.dataset;
+          updateScore(team, op);
+        });
+      });
+
+      app.querySelectorAll('.question-card').forEach((card) => {
+        card.addEventListener('click', (event) => {
+          const index = Number(event.currentTarget.dataset.index);
+          renderQuestion(index);
+        });
+      });
+
+      document.getElementById('toggleTurnBtn')?.addEventListener('click', switchTurn);
+
+      document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+
+      document.getElementById('resetGameBtn')?.addEventListener('click', () => {
+        resetGame();
+      });
+    }
+
+    function renderQuestion(index) {
+      const level = getLevelConfig(index);
+      const qData = getQuestionData(index);
+      if (!qData) { renderBoard(); return; }
+      const key = getTileKey(index);
+      const wasAnswered = answered.has(key);
+      
+      app.innerHTML = `
+        <section class="question-shell">
+          <div class="topbar">
+            <div class="brand-group">
+              <div class="logo-badge">📡</div>
+              <div class="brand-text">
+                <h2>${category.title} • السؤال ${index + 1}</h2>
+                <p>${level.name} • ${level.difficulty}</p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-soft" id="backToBoardBtn" type="button">العودة للوحة</button>
+            </div>
+          </div>
+          <div class="question-content">
+            <div class="question-panel">
+              <div class="meta-row">
+                <span class="meta-chip">📋 السؤال: ${index + 1}</span>
+                <span class="meta-chip">⚡ الصعوبة: ${level.difficulty}</span>
+                <span class="meta-chip">🏆 النقاط: ${level.points}</span>
+                <span class="meta-chip">⏱️ الوقت: ${level.time}</span>
+              </div>
+              <div class="question-subtitle">ما هو معنى هذا الاختصار؟</div>
+              <div class="image-wrap">
+                <div class="text-display" dir="ltr">
+                   ${qData.text}
+                </div>
+              </div>
+            </div>
+            <aside class="answer-panel">
+              <h3>📖 الإجابة</h3>
+              <div class="answer-box">
+                <div id="answerDisplay" class="${wasAnswered ? 'answer-text' : 'answer-placeholder'}">
+                  ${wasAnswered ? formatAnswer(qData.answer) : '✨ اضغط على زر إظهار الإجابة ✨'}
+                </div>
+              </div>
+              <div class="answer-actions">
+                <button class="btn btn-secondary" id="revealAnswerBtn" type="button">🔍 إظهار الإجابة</button>
+                <button class="btn btn-light" id="markAsAnsweredBtn" type="button">${wasAnswered ? '✅ تم تعليم السؤال' : '📌 تعليم السؤال كمجاب'}</button>
+              </div>
+              <div class="footer-actions">
+                <div class="answered-state">
+                  🎯 الدور الحالي: <strong>${getTurnName()}</strong><br>
+                  📋 حالة السؤال: <strong>${wasAnswered ? '✓ تم عرضه' : '✨ جديد'}</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+      
+      const backToBoardBtn = document.getElementById('backToBoardBtn');
+      const revealAnswerBtn = document.getElementById('revealAnswerBtn');
+      const markAsAnsweredBtn = document.getElementById('markAsAnsweredBtn');
+      
+      backToBoardBtn?.addEventListener('click', () => {
+        const latestGlobal = loadGlobalGameState();
+        teams = { ...latestGlobal.teams };
+        scores = { ...latestGlobal.scores };
+        currentTurn = latestGlobal.turn;
+        renderBoard();
+      });
+      
+      let answerShown = wasAnswered;
+      if (wasAnswered) {
+        const answerDisplay = document.getElementById('answerDisplay');
+        if (answerDisplay) {
+          answerDisplay.innerHTML = formatAnswer(qData.answer);
+          answerDisplay.className = 'answer-text';
+        }
+      }
+      
+      revealAnswerBtn?.addEventListener('click', () => {
+        const answerDisplay = document.getElementById('answerDisplay');
+        if (answerShown) {
+          answerDisplay.textContent = '✨ اضغط على زر إظهار الإجابة ✨';
+          answerDisplay.className = 'answer-placeholder';
+          answerShown = false;
+        } else {
+          answerDisplay.innerHTML = formatAnswer(qData.answer);
+          answerDisplay.className = 'answer-text';
+          answerShown = true;
+        }
+      });
+          // دالة لفصل الإنجليزي عن العربي في الإجابة
+          function formatAnswer(answer) {
+            // يفترض أن الإجابة دائماً بهذا الشكل: انجليزي (عربي)
+            const match = answer.match(/^([^\(]+)\s*\(([^\)]+)\)$/);
+            if (match) {
+              return `<span style="display:block;font-size:2.2rem;font-weight:900;">${match[1].trim()}</span><span style="display:block;font-size:1.2rem;color:#1a4b6d;margin-top:8px;">${match[2].trim()}</span>`;
+            }
+            return answer;
+          }
+      
+      markAsAnsweredBtn?.addEventListener('click', (event) => {
+        if (answered.has(key)) {
+          answered.delete(key);
+          event.currentTarget.textContent = '📌 تعليم السؤال كمجاب';
+          if (answerShown) {
+            const answerDisplay = document.getElementById('answerDisplay');
+            answerDisplay.textContent = '✨ اضغط على زر إظهار الإجابة ✨';
+            answerDisplay.className = 'answer-placeholder';
+            answerShown = false;
+          }
+        } else {
+          answered.add(key);
+          event.currentTarget.textContent = '✅ تم تعليم السؤال';
+        }
+      });
+      
+      if (answered.has(key)) {
+        markAsAnsweredBtn.textContent = '✅ تم تعليم السؤال';
+      } else {
+        markAsAnsweredBtn.textContent = '📌 تعليم السؤال كمجاب';
+      }
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === UserLocalStorage.getRawKey('globalGameState')) {
+        const newGlobal = loadGlobalGameState();
+        teams = { ...newGlobal.teams };
+        scores = { ...newGlobal.scores };
+        currentTurn = newGlobal.turn;
+        renderBoard();
+      }
+    });
+
+    renderBoard();
+  </script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

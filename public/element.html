@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>تحدي العناصر الكيميائية</title>
+  <style>
+    :root {
+      --bg-primary: #0a0e27;
+      --bg-secondary: #13183f;
+      --surface-light: rgba(255, 255, 255, 0.96);
+      --text-primary: #ffffff;
+      --text: #172033;
+      --muted: #5f6c8c;
+      --accent-gold: #ffd700;
+      --accent-blue: #4d9fff;
+      --accent-green: #16bf8a;
+      --accent-red: #ef4444;
+      --line: rgba(41, 58, 104, 0.12);
+      --shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius-2xl: 24px;
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      padding: 20px;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      filter: none;
+    }
+
+    .app-shell {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .game-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-2xl);
+      padding: 20px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--accent-gold), #ff9933);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #1a1a1a;
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1,
+    .logo-text h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .logo-text p {
+      font-size: 0.85rem;
+      opacity: 0.82;
+      margin: 4px 0 0;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      backdrop-filter: blur(5px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(77, 159, 255, 0.28);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .btn-light {
+      background: linear-gradient(135deg, var(--accent-gold), #e6b800);
+      color: #1a1a1a;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--accent-green), #0e9f6e);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, var(--accent-red), #b91c1c);
+      color: #fff;
+    }
+
+    .info-bar {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #fff;
+    }
+
+    .info-item {
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .info-badge {
+      background: var(--accent-gold);
+      color: #1a1a1a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .question-card {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .question-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .question-card.answered {
+      opacity: 0.72;
+      filter: grayscale(0.22);
+    }
+
+    .card-header {
+      padding: 24px 16px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+        .card-header::after{
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('./خلفية/كيمياء.png') center/cover no-repeat;
+      opacity: 1.18;
+      pointer-events: none;
+    }
+    .card-footer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('./خلفية/كيمياء.png') center/cover no-repeat;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .card-header > *,
+    .card-footer > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .element-symbol {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 10px;
+      direction: ltr;
+    }
+
+    .points {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #e60909;
+    }
+
+    .difficulty {
+      font-size: 0.8rem;
+      margin-top: 6px;
+      opacity: 0.92;
+    }
+
+    .card-footer {
+      padding: 14px;
+      background: #fff;
+      color: #333;
+      display: grid;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .card-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #23324f;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .status {
+      font-size: 1.5rem;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      justify-self: center;
+    }
+
+    .status-solved {
+      background: var(--accent-green);
+      color: #fff;
+    }
+
+    .status-unsolved {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .question-container {
+      background: var(--surface-light);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .question-header {
+      background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .question-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.85fr);
+      gap: 24px;
+      padding: 32px;
+    }
+
+    .question-panel {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .meta-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(77, 159, 255, 0.12);
+      color: #30446f;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid rgba(77, 159, 255, 0.18);
+    }
+
+    .question-label {
+      margin-bottom: 10px;
+      font-size: 1.55rem;
+      color: var(--accent-red);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .question-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .symbol-wrap {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ffffff, #f5f8ff);
+      border: 1px solid rgba(77, 159, 255, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+    }
+
+    .symbol-text {
+      width: 100%;
+      text-align: center;
+      font-size: 6rem;
+      line-height: 1;
+      font-weight: 900;
+      color: #1c2a46;
+      direction: ltr;
+    }
+
+    .answer-panel {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      width: 100%;
+    }
+
+    .answer-panel h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .answer-display {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 32px 20px;
+      margin: 24px 0;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-word;
+      line-height: 1.8;
+    }
+
+    .answer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .answer-actions .btn {
+      width: 100%;
+    }
+
+    .footer-actions {
+      margin-top: 20px;
+    }
+
+    .answered-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 1080px) {
+      .question-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 840px) {
+      body {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+
+      .game-header,
+      .question-header {
+        padding: 16px;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      .controls .btn {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 0;
+      }
+
+      .logo-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+      }
+
+      .logo-text h1,
+      .logo-text h2 {
+        font-size: 1.28rem;
+      }
+
+      .info-bar {
+        padding: 12px 14px;
+      }
+
+      .questions-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+
+      .question-main,
+      .question-panel,
+      .answer-panel {
+        padding: 16px;
+      }
+
+      .symbol-wrap {
+        min-height: 220px;
+        padding: 22px 16px;
+      }
+
+      .symbol-text {
+        font-size: 3.8rem;
+      }
+
+      .answer-display {
+        min-height: 160px;
+        font-size: 1.35rem;
+        padding: 20px 16px;
+      }
+
+      .btn {
+        min-height: 44px;
+        padding: 11px 14px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .controls .btn {
+        flex: 1 1 100%;
+      }
+
+      .answer-display {
+        font-size: 1.1rem;
+      }
+
+      .symbol-text {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app"></div>
+  </div>
+
+  <script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+    const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+    const DEFAULT_SCORES = { right: 0, left: 0 };
+    const ELEMENT_PROGRESS_KEY = 'elementGameState';
+    const ELEMENT_PROGRESS_LEGACY_KEY = 'elementAnswered';
+
+    const elementsData = [
+      { symbol: 'H', answer: 'الهيدروجين - Hydrogen' },
+      { symbol: 'P', answer: 'الفسفور - Phosphorus' },
+
+      { symbol: 'O', answer: 'الأوكسجين - Oxygen' },
+      { symbol: 'Na', answer: 'الصوديوم - Sodium' },
+
+      { symbol: 'C', answer: 'الكربون - Carbon' },
+      { symbol: 'K', answer: 'البوتاسيوم - Potassium' },
+
+      { symbol: 'N', answer: 'النيتروجين - Nitrogen' },
+      { symbol: 'S', answer: 'الكبريت - Sulfur' },
+
+
+
+      { symbol: 'Cl', answer: 'الكلور - Chlorine' },
+      { symbol: 'Br', answer: 'البروم - Bromine' },
+
+
+
+      { symbol: 'Ca', answer: 'الكالسيوم - Calcium' },
+      { symbol: 'Cu', answer: 'النحاس - Copper' },
+
+
+
+      { symbol: 'He', answer: 'الهيليوم - Helium' },
+            { symbol: 'Au', answer: 'الذهب - Gold' },
+
+
+      { symbol: 'F', answer: 'الفلور - Fluorine' },
+      { symbol: 'Ag', answer: 'الفضة - Silver' },
+
+
+
+      { symbol: 'Fe', answer: 'الحديد - Iron' },
+            { symbol: 'U', answer: 'اليورانيوم - Uranium' },
+
+
+    ];
+
+    function getLevelConfig(index) {
+      if (index % 4 === 0) {
+        return { name: 'درجة 100', points: 100, difficulty: '', time: '10 ثواني', color: 'linear-gradient(135deg,#1ec7a6,#0fb78f)' };
+      }
+      if (index % 4 === 1) {
+        return { name: 'درجة 300', points: 200, difficulty: '', time: '20 ثانية', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)' };
+      }
+      if (index % 4 === 2) {
+        return { name: 'درجة 400', points:100, difficulty: '', time: '30 ثانية', color: 'linear-gradient(135deg,#ff6b6b,#ff4d6d)' };
+      }
+      return { name: 'درجة 500', points: 200, difficulty: '', time: '40 ثانية', color: 'linear-gradient(135deg,#b36bff,#7d4dff)' };
+    }
+
+    function getTileKey(index) {
+      return `element-${index}`;
+    }
+
+    function loadGlobalGameState() {
+      try {
+        const saved = UserLocalStorage.getItem('globalGameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+            scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+            turn: parsed.turn === 'left' ? 'left' : 'right'
+          };
+        }
+      } catch (e) {
+        console.warn('Failed to load global state', e);
+      }
+      return { teams: DEFAULT_TEAMS, scores: DEFAULT_SCORES, turn: 'right' };
+    }
+
+    function saveGlobalGameState(teamsValue, scoresValue, turnValue) {
+      const state = { teams: teamsValue, scores: scoresValue, turn: turnValue };
+      UserLocalStorage.setItem('globalGameState', JSON.stringify(state));
+      window.dispatchEvent(new StorageEvent('storage', { key: UserLocalStorage.getRawKey('globalGameState'), newValue: JSON.stringify(state) }));
+    }
+
+    function updateGlobalScores(newScores) {
+      const current = loadGlobalGameState();
+      const updatedScores = { ...current.scores, ...newScores };
+      saveGlobalGameState(current.teams, updatedScores, current.turn);
+      return updatedScores;
+    }
+
+    function updateGlobalTurn(newTurn) {
+      const current = loadGlobalGameState();
+      saveGlobalGameState(current.teams, current.scores, newTurn);
+      return newTurn;
+    }
+
+    function loadElementProgress() {
+      try {
+        const saved = UserLocalStorage.getItem(ELEMENT_PROGRESS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            return { answered: new Set(parsed), questionMeta: {} };
+          }
+          return {
+            answered: new Set(Array.isArray(parsed.answeredQuestions) ? parsed.answeredQuestions : []),
+            questionMeta: parsed.questionMeta && typeof parsed.questionMeta === 'object' && !Array.isArray(parsed.questionMeta)
+              ? parsed.questionMeta
+              : {}
+          };
+        }
+
+        const legacy = UserLocalStorage.getItem(ELEMENT_PROGRESS_LEGACY_KEY);
+        if (legacy) {
+          return { answered: new Set(JSON.parse(legacy)), questionMeta: {} };
+        }
+      } catch (e) {
+        console.warn('Failed to load element progress', e);
+      }
+      return { answered: new Set(), questionMeta: {} };
+    }
+
+    function saveElementProgress() {
+      const answeredQuestions = Array.from(answered);
+      const questionMeta = answeredQuestions.reduce((result, questionKey) => {
+        if (answeredMeta[questionKey]) {
+          result[questionKey] = answeredMeta[questionKey];
+        }
+        return result;
+      }, {});
+
+      UserLocalStorage.setItem(ELEMENT_PROGRESS_KEY, JSON.stringify({ answeredQuestions, questionMeta }));
+      UserLocalStorage.setItem(ELEMENT_PROGRESS_LEGACY_KEY, JSON.stringify(answeredQuestions));
+    }
+
+    let globalState = loadGlobalGameState();
+    let teams = { ...globalState.teams };
+    let scores = { ...globalState.scores };
+    let currentTurn = globalState.turn;
+    let progressState = loadElementProgress();
+    let answered = progressState.answered;
+    let answeredMeta = progressState.questionMeta;
+    let currentQuestionIndex = null;
+    let preserveQuestionView = false;
+
+    const app = document.getElementById('app');
+
+    function getTurnName() {
+      return currentTurn === 'right' ? teams.right : teams.left;
+    }
+
+    function renderCurrentView() {
+      if (Number.isInteger(currentQuestionIndex)) {
+        renderQuestion(currentQuestionIndex);
+        return;
+      }
+      renderBoard();
+    }
+
+    function updateScore(team, delta) {
+      const newScore = Math.max(0, scores[team] + delta);
+      scores[team] = newScore;
+      scores = updateGlobalScores({ [team]: newScore });
+      renderCurrentView();
+    }
+
+    function switchTurn() {
+      currentTurn = currentTurn === 'right' ? 'left' : 'right';
+      currentTurn = updateGlobalTurn(currentTurn);
+      renderCurrentView();
+    }
+
+    function buildQuestionCards() {
+      return elementsData.map((item, index) => {
+        const level = getLevelConfig(index);
+        const done = answered.has(getTileKey(index));
+        const cardTone = done ? 'linear-gradient(135deg,var(--tile-done),#7f889a)' : level.color;
+        return `
+          <div class="question-card ${done ? 'answered' : ''}" data-index="${index}">
+            <div class="card-header" style="background:${cardTone}">
+              <div class="points">${level.points}</div>
+              <div class="difficulty">${done ? '✓ تم الحل' : level.difficulty}</div>
+            </div>
+            <div class="card-footer" style="background:${cardTone};color:#fff;">
+              <div class="status ${done ? 'status-solved' : 'status-unsolved'}">${done ? '✓ تم الحل' : ` ${index + 1}`}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBoard() {
+      currentQuestionIndex = null;
+
+      app.innerHTML = `
+        <section>
+          <div class="game-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-atom"></i></div>
+              <div class="logo-text">
+                <h1>تحدي العناصر الكيميائية</h1>
+                <p>اعرف اسم العنصر من رمزه الكيميائي، مع حفظ التقدّم وإمكانية التراجع عن السؤال المحسوب.</p>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="btn btn-soft" id="backToCategoriesBtn" type="button"><i class="fas fa-arrow-right"></i> الرجوع للفئات</button>
+              <button class="btn btn-primary" id="toggleTurnBtn" type="button"><i class="fas fa-exchange-alt"></i> تبديل الدور</button>
+              <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-redo-alt"></i> إعادة تعيين</button>
+            </div>
+          </div>
+
+          ${SharedContestantBar.renderScoreboard({
+            teams: teams,
+            scores: scores,
+            activeTeam: currentTurn,
+            teamOrder: ['right', 'left'],
+            buttonPayloadType: 'delta'
+          })}
+
+
+          <div class="info-bar">
+            <div class="info-item"><i class="fas fa-users"></i> الدور الحالي: <span class="info-badge">${getTurnName()}</span></div>
+            <div class="info-item"><i class="fas fa-flask"></i> إجمالي العناصر: <span class="info-badge">${elementsData.length}</span></div>
+            <div class="info-item"><i class="fas fa-check-circle"></i> تم الحل: <span class="info-badge">${answered.size}</span></div>
+          </div>
+
+          <div class="questions-grid">
+            ${buildQuestionCards()}
+          </div>
+        </section>
+      `;
+
+      bindBoardEvents();
+    }
+
+    function bindBoardEvents() {
+      app.querySelectorAll('.score-btn').forEach((button) => {
+        button.addEventListener('click', (event) => {
+          const { team, delta } = event.currentTarget.dataset;
+          updateScore(team, Number(delta));
+        });
+      });
+
+      app.querySelectorAll('.question-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          renderQuestion(Number(card.dataset.index));
+        });
+      });
+
+      document.getElementById('toggleTurnBtn')?.addEventListener('click', switchTurn);
+      document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+      document.getElementById('resetGameBtn')?.addEventListener('click', resetGame);
+    }
+
+    function resetGame() {
+      if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+        answered.clear();
+        answeredMeta = {};
+        saveElementProgress();
+        scores = { right: 0, left: 0 };
+        currentTurn = 'right';
+        saveGlobalGameState(teams, scores, currentTurn);
+        renderBoard();
+      }
+    }
+
+    function renderQuestion(questionIndex) {
+      currentQuestionIndex = questionIndex;
+
+      const item = elementsData[questionIndex];
+      const level = getLevelConfig(questionIndex);
+      const key = getTileKey(questionIndex);
+      const wasAnswered = answered.has(key);
+      const answerMeta = answeredMeta[key] || null;
+      const answeredTeam = answerMeta && (answerMeta.team === 'right' || answerMeta.team === 'left')
+        ? answerMeta.team
+        : null;
+      const answeredTeamName = answeredTeam ? teams[answeredTeam] : '';
+
+      app.innerHTML = `
+        <section class="question-container">
+          <div class="question-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-vial"></i></div>
+              <div class="logo-text">
+                <h2>تحدي العناصر الكيميائية</h2>
+                <p>السؤال ${questionIndex + 1} • ${level.name} • ${level.difficulty}</p>
+              </div>
+            </div>
+            <button class="btn" id="backToBoardBtn" type="button"><i class="fas fa-arrow-right"></i> العودة للوحة</button>
+          </div>
+
+          <div class="question-main">
+            <div class="question-panel">
+              <div class="meta-row">
+                <span class="meta-chip">النقاط: ${level.points}</span>
+                <span class="meta-chip">الصعوبة: ${level.difficulty}</span>
+                <span class="meta-chip">الوقت: ${level.time}</span>
+                <span class="meta-chip">النوع: عنصر كيميائي</span>
+              </div>
+              <h3 class="question-label">ما اسم هذا العنصر الكيميائي؟</h3>
+              <p class="question-subtitle">اقرأ الرمز جيدًا، ثم حدّد الاسم العربي والإنجليزي المرتبط به.</p>
+              <div class="symbol-wrap">
+                <div class="symbol-text">${item.symbol}</div>
+              </div>
+            </div>
+
+            <aside class="answer-panel">
+              <h3><i class="fas fa-lightbulb"></i> الإجابة الصحيحة</h3>
+              <div class="answer-display" id="answerDisplay">${wasAnswered ? item.answer : 'اضغط على زر إظهار الإجابة'}</div>
+              <div class="answer-actions">
+                <button class="btn btn-light" id="revealAnswerBtn" type="button"><i class="fas fa-eye"></i> إظهار الإجابة</button>
+                <button class="btn ${wasAnswered ? 'btn-success' : 'btn-primary'}" id="markAsAnsweredBtn" type="button">${wasAnswered ? '<i class="fas fa-undo-alt"></i> التراجع عن تعليم السؤال كمجاب' : '<i class="fas fa-check"></i> تعليم السؤال كمجاب + احتساب النقاط'}</button>
+              </div>
+              <div class="footer-actions">
+                <div class="answered-state">
+                  ${wasAnswered ? `الفريق المجيب: <strong>${answeredTeamName || 'تم تسجيل الإجابة'}</strong>` : `الدور الحالي: <strong>${getTurnName()}</strong>`}
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+
+      const backToBoardBtn = document.getElementById('backToBoardBtn');
+      const revealAnswerBtn = document.getElementById('revealAnswerBtn');
+      const markAsAnsweredBtn = document.getElementById('markAsAnsweredBtn');
+      const answerDisplay = document.getElementById('answerDisplay');
+      let answerShown = wasAnswered;
+
+      backToBoardBtn?.addEventListener('click', () => {
+        const latestGlobal = loadGlobalGameState();
+        teams = { ...latestGlobal.teams };
+        scores = { ...latestGlobal.scores };
+        currentTurn = latestGlobal.turn;
+        renderBoard();
+      });
+
+      revealAnswerBtn?.addEventListener('click', () => {
+        if (!answerDisplay) {
+          return;
+        }
+
+        if (answerShown) {
+          answerDisplay.textContent = 'اضغط على زر إظهار الإجابة';
+          answerShown = false;
+        } else {
+          answerDisplay.textContent = item.answer;
+          answerShown = true;
+        }
+      });
+
+      markAsAnsweredBtn?.addEventListener('click', () => {
+        if (answered.has(key)) {
+          const recordedTeam = answeredMeta[key] && (answeredMeta[key].team === 'right' || answeredMeta[key].team === 'left')
+            ? answeredMeta[key].team
+            : currentTurn === 'right'
+              ? 'left'
+              : 'right';
+          const recordedPoints = Number.isFinite(answeredMeta[key]?.points) ? answeredMeta[key].points : level.points;
+
+          answered.delete(key);
+          delete answeredMeta[key];
+          scores[recordedTeam] = Math.max(0, scores[recordedTeam] - recordedPoints);
+          currentTurn = recordedTeam;
+        } else {
+          const scoredTeam = currentTurn;
+          answered.add(key);
+          answeredMeta[key] = { team: scoredTeam, points: level.points };
+          scores[scoredTeam] = Math.max(0, scores[scoredTeam] + level.points);
+          currentTurn = scoredTeam === 'right' ? 'left' : 'right';
+        }
+
+        saveElementProgress();
+
+        preserveQuestionView = true;
+        try {
+          saveGlobalGameState(teams, scores, currentTurn);
+        } finally {
+          preserveQuestionView = false;
+        }
+
+        renderQuestion(questionIndex);
+      });
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === UserLocalStorage.getRawKey('globalGameState')) {
+        const newGlobal = loadGlobalGameState();
+        teams = { ...newGlobal.teams };
+        scores = { ...newGlobal.scores };
+        currentTurn = newGlobal.turn;
+
+        if (preserveQuestionView) {
+          return;
+        }
+
+        renderCurrentView();
+      }
+
+      if (event.key === ELEMENT_PROGRESS_KEY || event.key === ELEMENT_PROGRESS_LEGACY_KEY) {
+        progressState = loadElementProgress();
+        answered = progressState.answered;
+        answeredMeta = progressState.questionMeta;
+        renderCurrentView();
+      }
+    });
+
+    renderBoard();
+  </script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

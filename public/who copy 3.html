@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>تحدي المشاهير - من هي الشخصية؟</title>
+  <style>
+    :root {
+      --bg-primary: #0a0e27;
+      --bg-secondary: #13183f;
+      --surface-light: rgba(255, 255, 255, 0.95);
+      --text-primary: #ffffff;
+      --accent-gold: #ffd700;
+      --accent-blue: #4d9fff;
+      --accent-green: #16bf8a;
+      --accent-red: #ef4444;
+      --accent-purple: #764ba2;
+      --shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --text: #1a1a1a;
+      --muted: #5f6c8c;
+      --radius-2xl: 24px;
+      --radius-xl: 24px;
+      --radius-md: 16px;
+      --tile-done: #6b7280;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-primary);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 215, 0, 0.10), transparent 24%),
+        radial-gradient(circle at 90% 12%, rgba(77, 159, 255, 0.16), transparent 24%),
+        radial-gradient(circle at 50% 100%, rgba(118, 75, 162, 0.18), transparent 30%),
+        linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      padding: 20px;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    button:active { transform: translateY(0); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; filter: none; }
+
+    .app-shell { max-width: 1600px; margin: 0 auto; }
+
+    .game-header {
+      background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius-2xl);
+      padding: 20px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: var(--shadow);
+    }
+
+    .logo-area { display: flex; align-items: center; gap: 16px; min-width: 0; }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--accent-gold), #ff9933);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #1a1a1a;
+      box-shadow: 0 8px 20px rgba(255,215,0,0.30);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1,
+    .logo-text h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .logo-text p { font-size: 0.85rem; opacity: 0.8; margin: 4px 0 0; font-weight: 700; }
+
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      background: rgba(255,255,255,0.10);
+      color: #fff;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    .btn-primary { background: linear-gradient(135deg, var(--accent-blue), #3d7ed4); box-shadow: 0 4px 12px rgba(77,159,255,0.30); }
+    .btn-soft { background: rgba(255,255,255,0.10); color: #fff; }
+    .btn-light { background: linear-gradient(135deg, var(--accent-gold), #e6b800); color: #1a1a1a; }
+    .btn-success { background: linear-gradient(135deg, var(--accent-green), #0e9f6e); color: #fff; }
+    .btn-danger { background: linear-gradient(135deg, var(--accent-red), #b91c1c); color: #fff; }
+
+    .info-bar {
+      background: rgba(0,0,0,0.30);
+      border-radius: 20px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .info-item {
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 800;
+    }
+
+    .info-badge {
+      background: var(--accent-gold);
+      color: #1a1a1a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .board-wrap {
+      background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius-2xl);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .question-card {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .question-card:hover { transform: translateY(-8px); box-shadow: 0 16px 30px rgba(0,0,0,0.25); }
+    .question-card.answered { opacity: 0.72; filter: grayscale(0.25); }
+
+    .card-header {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 16px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .card-header::after{
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('./background/من هو.png') center/cover no-repeat;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .card-header > *, .card-footer > * { position: relative; z-index: 1; }
+
+    .points { font-size: 2.2rem; font-weight: 900; }
+    .difficulty { font-size: 0.8rem; margin-top: 6px; opacity: 0.94; font-weight: 800; }
+
+    .card-footer {
+      position: relative;
+      overflow: hidden;
+      padding: 12px;
+      text-align: center;
+      background: #fff;
+      color: #333;
+    }
+
+    .status {
+      font-size: 1.15rem;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .status-solved { background: var(--accent-green); color: #fff; }
+    .status-unsolved { background: var(--accent-blue); color: #fff; }
+
+    .question-container {
+      background: var(--surface-light);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .question-header {
+      background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .question-main {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 24px;
+      padding: 32px;
+    }
+
+    .question-info {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+
+    .meta-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(77,159,255,0.12);
+      color: #30446f;
+      font-size: 0.78rem;
+      font-weight: 900;
+      border: 1px solid rgba(77,159,255,0.18);
+    }
+
+    .question-label {
+      margin-bottom: 0.5em;
+      font-size: 1.5rem;
+      color: var(--accent-red);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .question-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .image-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-wrap img {
+      width: 100%;
+      max-height: 420px;
+      min-height: 260px;
+      object-fit: contain;
+      background: #edf2ff;
+      cursor: zoom-in;
+      padding: 12px;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(24,32,51,0.76);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .answer-panel {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+    }
+
+    .answer-panel h3 { font-size: 1.25rem; font-weight: 900; margin-bottom: 12px; }
+
+    .answer-display {
+      background: rgba(255,255,255,0.20);
+      border-radius: 16px;
+      padding: 28px 18px;
+      margin: 18px 0;
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 900;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      word-break: break-word;
+      line-height: 1.8;
+    }
+
+    .answer-image-box {
+      background: rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .answer-image-box.active { display: block; }
+    .answer-image-box img { width: 100%; max-height: 260px; object-fit: contain; border-radius: 12px; background: #fff; padding: 8px; }
+
+    .answer-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .answer-actions .btn { width: 100%; }
+    .footer-actions { margin-top: 20px; }
+
+    .answered-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.20);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      font-weight: 900;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(12,16,29,0.90);
+      z-index: 9999;
+      cursor: zoom-out;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .overlay.active { opacity: 1; pointer-events: auto; }
+
+    .overlay img {
+      max-width: min(1100px, 96vw);
+      max-height: 90vh;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.34);
+      padding: 10px;
+    }
+
+    @media (max-width: 1080px) { .question-main { grid-template-columns: 1fr; } }
+
+    @media (max-width: 840px) {
+      body { padding: 12px; }
+      .logo-text h1, .logo-text h2 { font-size: 1.45rem; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .game-header, .question-header { padding: 16px; }
+      .controls { width: 100%; }
+      .controls .btn { flex: 1 1 calc(50% - 6px); min-width: 0; }
+      .logo-icon { width: 52px; height: 52px; border-radius: 16px; font-size: 24px; }
+      .logo-text h1, .logo-text h2 { font-size: 1.22rem; }
+      .info-bar { padding: 12px 14px; border-radius: 16px; }
+      .questions-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+      .points { font-size: 1.5rem; }
+      .question-main { padding: 16px; }
+      .question-info, .answer-panel { padding: 16px; border-radius: 22px; }
+      .meta-row { gap: 6px; margin-bottom: 12px; }
+      .meta-chip { padding: 6px 9px; font-size: 0.68rem; }
+      .question-label { font-size: 1.2rem; }
+      .question-subtitle { font-size: 0.9rem; }
+      .image-wrap { min-height: 200px; border-radius: 20px; }
+      .image-wrap img { min-height: 200px; max-height: 300px; padding: 8px; }
+      .zoom-hint { font-size: 0.7rem; padding: 7px 10px; left: 10px; bottom: 10px; }
+      .answer-display { min-height: 130px; padding: 20px 16px; border-radius: 16px; font-size: 1.25rem; }
+      .btn { min-height: 44px; padding: 11px 14px; font-size: 0.9rem; border-radius: 14px; }
+      .overlay { padding: 12px; }
+      .overlay img { border-radius: 18px; }
+    }
+
+    @media (max-width: 420px) {
+      .controls .btn { flex: 1 1 100%; }
+      .answer-display { font-size: 1.05rem; min-height: 120px; }
+    }
+  </style>
+
+
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app"></div>
+  </div>
+
+  <div class="overlay" id="imageOverlay" aria-hidden="true">
+    <img id="overlayImage" src="" alt="تكبير صورة السؤال">
+  </div>
+
+  <script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+    const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+    const DEFAULT_SCORES = { right: 0, left: 0 };
+    const WHO_PROGRESS_KEY = 'whoCarsGameState';
+    const WHO_PROGRESS_LEGACY_KEY = 'whoAnswered';
+    const FALLBACK_IMAGE = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520"><rect width="900" height="520" rx="28" fill="#eef2ff"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#334155" font-family="Arial" font-size="42">Image Not Found</text></svg>');
+
+    function loadGlobalGameState() {
+      try {
+        const saved = UserLocalStorage.getItem('globalGameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+            scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+            turn: parsed.turn === 'left' ? 'left' : 'right'
+          };
+        }
+      } catch (e) {
+        console.warn('Failed to load global state', e);
+      }
+      return { teams: DEFAULT_TEAMS, scores: DEFAULT_SCORES, turn: 'right' };
+    }
+
+    function saveGlobalGameState(teams, scores, turn) {
+      const state = { teams, scores, turn };
+      UserLocalStorage.setItem('globalGameState', JSON.stringify(state));
+      window.dispatchEvent(new StorageEvent('storage', { key: UserLocalStorage.getRawKey('globalGameState'), newValue: JSON.stringify(state) }));
+    }
+
+    function updateGlobalScores(newScores) {
+      const current = loadGlobalGameState();
+      const updatedScores = { ...current.scores, ...newScores };
+      saveGlobalGameState(current.teams, updatedScores, current.turn);
+      return updatedScores;
+    }
+
+    function updateGlobalTurn(newTurn) {
+      const current = loadGlobalGameState();
+      saveGlobalGameState(current.teams, current.scores, newTurn);
+      return newTurn;
+    }
+
+    function loadWhoProgress() {
+      try {
+        const saved = UserLocalStorage.getItem(WHO_PROGRESS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            return { answered: new Set(parsed), questionMeta: {} };
+          }
+          return {
+            answered: new Set(Array.isArray(parsed.answeredQuestions) ? parsed.answeredQuestions : []),
+            questionMeta: parsed.questionMeta && typeof parsed.questionMeta === 'object' && !Array.isArray(parsed.questionMeta)
+              ? parsed.questionMeta
+              : {}
+          };
+        }
+
+        const legacy = UserLocalStorage.getItem(WHO_PROGRESS_LEGACY_KEY);
+        if (legacy) {
+          return { answered: new Set(JSON.parse(legacy)), questionMeta: {} };
+        }
+      } catch (e) {
+        console.warn('Failed to load who progress', e);
+      }
+      return { answered: new Set(), questionMeta: {} };
+    }
+
+    function saveWhoProgress() {
+      const answeredQuestions = Array.from(answered);
+      const questionMeta = answeredQuestions.reduce((result, questionKey) => {
+        if (answeredMeta[questionKey]) {
+          result[questionKey] = answeredMeta[questionKey];
+        }
+        return result;
+      }, {});
+
+      UserLocalStorage.setItem(WHO_PROGRESS_KEY, JSON.stringify({ answeredQuestions, questionMeta }));
+      UserLocalStorage.setItem(WHO_PROGRESS_LEGACY_KEY, JSON.stringify(answeredQuestions));
+    }
+
+    const quistionFiles = [
+      'عبدالمجيد عبدالله.png',
+      'نانسي عجرم.png',
+      'نجيب محفوظ.png',
+      'نيكولاس كيج.png',
+      'هند صبري.png',
+      'هنيدي.png',
+      'هيفاء وهبي.png',
+      'ياسمين صبري.png',
+      'ياسمين عبدالعزيز.png',
+      'يونس شلبي وعبدالفتاح السيسي.png'
+    ];
+
+    const totalQuestions = quistionFiles.length;
+
+    function getLevelConfig(index) {
+      if (index % 4 === 0) {
+        return { name: 'درجة 100', points: 100, difficulty: '', time: '10 ثواني', color: 'linear-gradient(135deg,#1ec7a6,#0fb78f)' };
+      }
+      if (index % 4 === 1) {
+        return { name: 'درجة 300', points: 100, difficulty: '', time: '20 ثانية', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)' };
+      }
+      if (index % 4 === 2) {
+        return { name: 'درجة 400', points: 100, difficulty: '', time: '30 ثانية', color: 'linear-gradient(135deg,#ff6b6b,#ff4d6d)' };
+      }
+      return { name: 'درجة 500', points: 100, difficulty: '', time: '40 ثانية', color: 'linear-gradient(135deg,#b36bff,#7d4dff)' };
+    }
+
+    function fileNameToAnswer(fileName) {
+      return fileName.replace(/\.(png|jpg|jpeg|webp)$/i, '').trim();
+    }
+
+    function getTileKey(idx) {
+      return `who-cars-${idx}`;
+    }
+
+    function getQuestionData(idx) {
+      const file = quistionFiles[idx];
+      const answerName = fileNameToAnswer(file);
+      return {
+        text: 'من هي هذه الشخصية؟',
+        img: `./who/quistion/${file}`,
+        answerImg: `./who/answer/${file}`,
+        answer: answerName
+      };
+    }
+
+    let globalState = loadGlobalGameState();
+    let teams = { ...globalState.teams };
+    let scores = { ...globalState.scores };
+    let currentTurn = globalState.turn;
+    let whoProgress = loadWhoProgress();
+    let answered = whoProgress.answered;
+    let answeredMeta = whoProgress.questionMeta;
+    let preserveQuestionView = false;
+
+    const app = document.getElementById('app');
+    const overlay = document.getElementById('imageOverlay');
+    const overlayImage = document.getElementById('overlayImage');
+
+    function getTurnName() {
+      return currentTurn === 'right' ? teams.right : teams.left;
+    }
+
+    function switchTurn() {
+      currentTurn = currentTurn === 'right' ? 'left' : 'right';
+      updateGlobalTurn(currentTurn);
+      renderBoard();
+    }
+
+    function updateScore(team, delta) {
+      const newScore = Math.max(0, scores[team] + delta);
+      scores[team] = newScore;
+      scores = updateGlobalScores({ [team]: newScore });
+      renderBoard();
+    }
+
+    function buildQuestionCards() {
+      return quistionFiles.map((file, idx) => {
+        const level = getLevelConfig(idx);
+        const done = answered.has(getTileKey(idx));
+        return `
+          <div class="question-card ${done ? 'answered' : ''}" data-index="${idx}">
+            <div class="card-header" style="background:${done ? 'linear-gradient(135deg,var(--tile-done),#4b5563)' : level.color}">
+              <div class="points">${level.points}</div>
+              <div class="difficulty">${done ? '✓ تم الحل' : level.difficulty}</div>
+            </div>
+            <div class="card-footer">
+              <div class="status ${done ? 'status-solved' : 'status-unsolved'}">
+                ${done ? '✓ تم الحل' : ` ${idx + 1}`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBoard() {
+      app.innerHTML = `
+        <section>
+          <div class="game-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-car-side"></i></div>
+              <div class="logo-text">
+                <h1>تحدي المشاهير - من هي الشخصية؟</h1>
+                <p>شاهد صورة المشهور ثم اكتشف من هي الشخصية. نفس ثيم وآلية صفحة air.</p>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="btn btn-soft" id="backToCategoriesBtn" type="button"><i class="fas fa-arrow-right"></i> الرجوع للفئات</button>
+              <button class="btn btn-primary" id="toggleTurnBtn" type="button"><i class="fas fa-exchange-alt"></i> تبديل الدور</button>
+              <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-redo-alt"></i> إعادة تعيين</button>
+            </div>
+          </div>
+
+          ${SharedContestantBar.renderScoreboard({
+            teams: teams,
+            scores: scores,
+            activeTeam: currentTurn,
+            teamOrder: ['right', 'left'],
+            buttonPayloadType: 'delta'
+          })}
+
+
+          <div class="info-bar">
+            <div class="info-item">
+              <i class="fas fa-users"></i>
+              الدور الحالي: <span class="info-badge">${getTurnName()}</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-question-circle"></i>
+              إجمالي الأسئلة: <span class="info-badge">${totalQuestions}</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-check-circle"></i>
+              تم الحل: <span class="info-badge">${answered.size}</span>
+            </div>
+          </div>
+
+          <div class="board-wrap">
+            <div class="questions-grid">
+              ${buildQuestionCards()}
+            </div>
+          </div>
+        </section>
+      `;
+      bindBoardEvents();
+    }
+
+    function bindBoardEvents() {
+      app.querySelectorAll('.score-btn').forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+          const { team, delta } = event.currentTarget.dataset;
+          updateScore(team, Number(delta));
+        });
+      });
+
+      app.querySelectorAll('.question-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.dataset.index);
+          renderQuestion(idx);
+        });
+      });
+
+      document.getElementById('toggleTurnBtn')?.addEventListener('click', switchTurn);
+      document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+      document.getElementById('resetGameBtn')?.addEventListener('click', resetGame);
+    }
+
+    function resetGame() {
+      if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+        answered.clear();
+        answeredMeta = {};
+        scores = { right: 0, left: 0 };
+        currentTurn = 'right';
+        saveWhoProgress();
+        saveGlobalGameState(teams, scores, currentTurn);
+        renderBoard();
+      }
+    }
+
+    function renderQuestion(qIdx) {
+      const level = getLevelConfig(qIdx);
+      const qData = getQuestionData(qIdx);
+      const key = getTileKey(qIdx);
+      const wasAnswered = answered.has(key);
+      const answerMeta = answeredMeta[key] || null;
+      const answeredTeam = answerMeta && (answerMeta.team === 'right' || answerMeta.team === 'left')
+        ? answerMeta.team
+        : null;
+      const answeredTeamName = answeredTeam ? teams[answeredTeam] : '';
+      let imageMode = 'question';
+
+      app.innerHTML = `
+        <section class="question-container">
+          <div class="question-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-user"></i></div>
+              <div class="logo-text">
+                <h2>تحدي المشاهير - من هي الشخصية؟</h2>
+                <p>السؤال ${qIdx + 1} • ${level.name} • ${level.difficulty}</p>
+              </div>
+            </div>
+            <button class="btn" id="backToBoardBtn" type="button"><i class="fas fa-arrow-right"></i> العودة للوحة</button>
+          </div>
+
+          <div class="question-main">
+            <div class="question-info">
+              <div class="meta-row">
+                <span class="meta-chip">النقاط: ${level.points}</span>
+                <span class="meta-chip">الصعوبة: ${level.difficulty}</span>
+                <span class="meta-chip">الوقت: ${level.time}</span>
+                <span class="meta-chip">رقم السؤال: ${qIdx + 1}</span>
+              </div>
+              <h3 class="question-label">${qData.text}</h3>
+              <p class="question-subtitle">اضغط على الصورة لتكبيرها. وعند إظهار الإجابة تظهر صورة الشخصية الصحيحة.</p>
+              <div class="image-wrap">
+                <img id="whoImg" src="${qData.img}" alt="صورة السؤال">
+                 
+              </div>
+            </div>
+
+            <aside class="answer-panel">
+              <h3><i class="fas fa-lightbulb"></i> الإجابة الصحيحة</h3>
+              <div class="answer-display" id="answerDisplay">${wasAnswered ? qData.answer : 'اضغط على زر إظهار الإجابة'}</div>
+              <div class="answer-image-box ${wasAnswered ? 'active' : ''}" id="answerImageBox">
+                <img id="answerImg" src="${qData.answerImg}" alt="صورة الإجابة">
+              </div>
+              <div class="answer-actions">
+                <button class="btn btn-light" id="revealAnswerBtn" type="button"><i class="fas fa-eye"></i> إظهار / إخفاء الإجابة</button>
+                <button class="btn btn-success" id="markAsAnsweredBtn" type="button">
+                  ${wasAnswered ? '<i class="fas fa-undo-alt"></i> التراجع عن تعليم السؤال كمجاب' : '<i class="fas fa-check"></i> تعليم السؤال كمجاب + احتساب النقاط'}
+                </button>
+              </div>
+              <div class="footer-actions">
+                <div class="answered-state">
+                  ${wasAnswered && answeredTeamName
+                    ? `تم احتساب السؤال لـ ${answeredTeamName} • ${level.points} نقطة`
+                    : `الدور الحالي: ${getTurnName()}`}
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+
+      const backToBoardBtn = document.getElementById('backToBoardBtn');
+      const revealAnswerBtn = document.getElementById('revealAnswerBtn');
+      const markAsAnsweredBtn = document.getElementById('markAsAnsweredBtn');
+      const answerDisplay = document.getElementById('answerDisplay');
+      const answerImageBox = document.getElementById('answerImageBox');
+      const whoImg = document.getElementById('whoImg');
+      const answerImg = document.getElementById('answerImg');
+
+      backToBoardBtn?.addEventListener('click', () => {
+        const latestGlobal = loadGlobalGameState();
+        teams = { ...latestGlobal.teams };
+        scores = { ...latestGlobal.scores };
+        currentTurn = latestGlobal.turn;
+        renderBoard();
+      });
+
+      whoImg?.addEventListener('error', () => {
+        if (whoImg.src !== FALLBACK_IMAGE) {
+          whoImg.src = FALLBACK_IMAGE;
+        }
+      });
+
+      answerImg?.addEventListener('error', () => {
+        if (answerImg.src !== FALLBACK_IMAGE) {
+          answerImg.src = FALLBACK_IMAGE;
+        }
+      });
+
+      whoImg?.addEventListener('click', () => {
+        overlayImage.src = whoImg.currentSrc || whoImg.src;
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+      });
+
+      let answerShown = wasAnswered;
+
+      revealAnswerBtn?.addEventListener('click', () => {
+        answerShown = !answerShown;
+        if (answerShown) {
+          answerDisplay.textContent = qData.answer;
+          answerImageBox.classList.add('active');
+          whoImg.src = qData.answerImg;
+          imageMode = 'answer';
+        } else {
+          answerDisplay.textContent = 'اضغط على زر إظهار الإجابة';
+          answerImageBox.classList.remove('active');
+          whoImg.src = qData.img;
+          imageMode = 'question';
+        }
+      });
+
+      markAsAnsweredBtn?.addEventListener('click', () => {
+        if (answered.has(key)) {
+          const recordedTeam = answeredMeta[key] && (answeredMeta[key].team === 'right' || answeredMeta[key].team === 'left')
+            ? answeredMeta[key].team
+            : currentTurn === 'right'
+              ? 'left'
+              : 'right';
+
+          answered.delete(key);
+          delete answeredMeta[key];
+          scores[recordedTeam] = Math.max(0, scores[recordedTeam] - level.points);
+          currentTurn = recordedTeam;
+        } else {
+          const scoredTeam = currentTurn;
+          answered.add(key);
+          answeredMeta[key] = { team: scoredTeam, points: level.points };
+          scores[scoredTeam] = Math.max(0, scores[scoredTeam] + level.points);
+          currentTurn = currentTurn === 'right' ? 'left' : 'right';
+        }
+
+        saveWhoProgress();
+
+        preserveQuestionView = true;
+        try {
+          saveGlobalGameState(teams, scores, currentTurn);
+        } finally {
+          preserveQuestionView = false;
+        }
+
+        renderQuestion(qIdx);
+      });
+    }
+
+    overlay.addEventListener('click', () => {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      overlayImage.src = '';
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && overlay.classList.contains('active')) {
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+        overlayImage.src = '';
+      }
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === UserLocalStorage.getRawKey('globalGameState')) {
+        const newGlobal = loadGlobalGameState();
+        teams = { ...newGlobal.teams };
+        scores = { ...newGlobal.scores };
+        currentTurn = newGlobal.turn;
+        if (preserveQuestionView) {
+          return;
+        }
+        renderBoard();
+      }
+
+      if (event.key === WHO_PROGRESS_KEY || event.key === WHO_PROGRESS_LEGACY_KEY) {
+        whoProgress = loadWhoProgress();
+        answered = whoProgress.answered;
+        answeredMeta = whoProgress.questionMeta;
+        if (!preserveQuestionView) {
+          renderBoard();
+        }
+      }
+    });
+
+    renderBoard();
+  </script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

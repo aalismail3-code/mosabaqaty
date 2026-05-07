@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>تحدي المشاهير</title>
+  <style>
+    :root {
+      --bg-primary: #0a0e27;
+      --bg-secondary: #13183f;
+      --surface-light: rgba(255, 255, 255, 0.96);
+      --text-primary: #ffffff;
+      --text: #172033;
+      --muted: #5f6c8c;
+      --accent-gold: #ffd700;
+      --accent-blue: #4d9fff;
+      --accent-green: #16bf8a;
+      --accent-red: #ef4444;
+      --line: rgba(41, 58, 104, 0.12);
+      --shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius-2xl: 24px;
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      padding: 20px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      filter: none;
+    }
+
+    .app-shell {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .game-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-2xl);
+      padding: 20px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--accent-gold), #ff9933);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #1a1a1a;
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1,
+    .logo-text h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .logo-text p {
+      font-size: 0.85rem;
+      opacity: 0.82;
+      margin: 4px 0 0;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      backdrop-filter: blur(5px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(77, 159, 255, 0.28);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .btn-light {
+      background: linear-gradient(135deg, var(--accent-gold), #e6b800);
+      color: #1a1a1a;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--accent-green), #0e9f6e);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, var(--accent-red), #b91c1c);
+      color: #fff;
+    }
+
+    .info-bar {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #fff;
+    }
+
+    .info-item {
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .info-badge {
+      background: var(--accent-gold);
+      color: #1a1a1a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 20px;
+    }
+
+    .question-card {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .question-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .question-card.answered {
+      opacity: 0.72;
+      filter: grayscale(0.22);
+    }
+
+    .card-preview {
+      position: relative;
+      background: #eef4ff;
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-preview::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('./خلفية/من هو.png') center/cover no-repeat;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .card-preview img {
+      display: none;
+    }
+
+    .card-points {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      min-width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      z-index: 1;
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(4px);
+    }
+
+    .card-footer {
+      position: relative;
+      overflow: hidden;
+      padding: 14px;
+      background: linear-gradient(135deg, #30446f, #1c2b48);
+      color: #fff;
+      display: grid;
+      gap: 10px;
+    }
+
+    .card-footer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.04));
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .card-footer > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.8;
+      text-align: center;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .status {
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      justify-self: center;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px);
+    }
+
+    .status-solved {
+      background: rgba(255, 255, 255, 0.28);
+      color: #fff;
+    }
+
+    .status-unsolved {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .question-container {
+      background: var(--surface-light);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .question-header {
+      background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .question-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.85fr);
+      gap: 24px;
+      padding: 32px;
+    }
+
+    .question-panel {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .meta-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(77, 159, 255, 0.12);
+      color: #30446f;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid rgba(77, 159, 255, 0.18);
+    }
+
+    .question-label {
+      margin-bottom: 10px;
+      font-size: 1.55rem;
+      color: var(--accent-red);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .question-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .image-wrap {
+      position: relative;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #ffffff, #f5f8ff);
+      border: 1px solid rgba(77, 159, 255, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .image-wrap img {
+      width: 100%;
+      max-height: 520px;
+      min-height: 320px;
+      object-fit: contain;
+      background: #eef4ff;
+      cursor: zoom-in;
+      padding: 12px;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(24, 32, 51, 0.76);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .answer-panel {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      width: 100%;
+    }
+
+    .answer-panel h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .answer-display {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 32px 20px;
+      margin: 24px 0;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-word;
+      line-height: 1.8;
+    }
+
+    .answer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .answer-actions .btn {
+      width: 100%;
+    }
+
+    .footer-actions {
+      margin-top: 20px;
+    }
+
+    .answered-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(12, 16, 29, 0.9);
+      z-index: 9999;
+      cursor: zoom-out;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .overlay img {
+      max-width: min(1100px, 96vw);
+      max-height: 90vh;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.34);
+      padding: 10px;
+    }
+
+    @media (max-width: 1080px) {
+      .question-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 840px) {
+      body {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+
+      .game-header,
+      .question-header {
+        padding: 16px;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      .controls .btn {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 0;
+      }
+
+      .logo-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+      }
+
+      .logo-text h1,
+      .logo-text h2 {
+        font-size: 1.28rem;
+      }
+
+      .info-bar {
+        padding: 12px 14px;
+      }
+
+      .questions-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+
+      .question-main,
+      .question-panel,
+      .answer-panel {
+        padding: 16px;
+      }
+
+      .image-wrap {
+        min-height: 220px;
+      }
+
+      .image-wrap img {
+        min-height: 220px;
+        max-height: 320px;
+      }
+
+      .answer-display {
+        min-height: 160px;
+        font-size: 1.2rem;
+        padding: 20px 16px;
+      }
+
+      .btn {
+        min-height: 44px;
+        padding: 11px 14px;
+        font-size: 0.9rem;
+      }
+
+      .overlay {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .controls .btn {
+        flex: 1 1 100%;
+      }
+
+      .answer-display {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app"></div>
+  </div>
+
+  <div class="overlay" id="imageOverlay" aria-hidden="true">
+    <img id="overlayImage" src="" alt="تكبير صورة السؤال">
+  </div>
+
+  <script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+    const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+    const DEFAULT_SCORES = { right: 0, left: 0 };
+    const FAMOUS_PROGRESS_KEY = 'famousGameState';
+    const FAMOUS_PROGRESS_LEGACY_KEY = 'famousAnswered';
+    const FAMOUS_FALLBACK_IMAGE = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520"><rect width="900" height="520" rx="28" fill="#eef2ff"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#334155" font-family="Arial" font-size="42">Famous Image</text></svg>');
+
+    const famousFiles = [
+      'Breaking Bad.png','abdul.png','adelf.png','adelt.png','ali.png','amina.png','aqad.png','assaf.png','awad.png','awni.png','baj.png','bat.png','baty.png','bel.png','belal.png','bet.png','brn.png','dar.png','efasy.png','elbert.png','ezz.png','faed.png','fat.png','fathi.png','ghandi.png','ghl.png','hary.png','jaf.png','jawa.png','jef.png','jop.png','kaka.png','kes.png','lala.png','lesly.png','loai.png','maher.png','majdi.png','majed.png','majedq.png','man.png','mel.png','moza.png','najar.png','najeeb.png','omar.png','opera.png','qar.png','ran.png','reha.png','rev.png','rob.png','rom.png','salehk.png','shaker.png','shoq.png','sola.png','sraj.png','swah.png','tron.png','waleeds.png','yaser.png','zo.png'
+    ];
+
+    // يمكنك تعديل النقاط لكل شخصية من هنا مباشرة.
+    const allItems = [
+      { file: 'bet.png', answer: 'بيت سامبراس. أسطورة التنس الأمريكية', points: 200 },
+      { file: 'ezz.png', answer: 'عز الدين القسام، عالم مسلم وداعية وقائد مجاهد', points: 300 },
+      { file: 'efasy.png', answer: 'مشاري بن راشد العفاسي - إمام وخطيب في وزارة الأوقاف الكويتية', points: 100 },
+      { file: 'elbert.png', answer: 'ألبرت أينشتاين. فيزيائي نظري ألماني المولد', points: 100 },
+      { file: 'brn.png', answer: 'برنارد أرنو - رجل أعمال فرنسي ومؤسس ورئيس مجلس إدارة شركة LVMH', points: 200 },
+      { file: 'faed.png', answer: 'محمد الفايد. ملياردير ورجل أعمال مصري', points: 100 },
+      { file: 'fat.png', answer: 'عبد الله الفطيم. ملياردير إماراتي مؤسس مجموعة الفطيم', points: 400 },
+      { file: 'fathi.png', answer: 'أحمد حسن فتيحي. رجل أعمال وصائغ مجوهرات سعودي', points: 300 },
+      { file: 'ghl.png', answer: 'غالب كامل. إعلامي سعودي راحل من مؤسسي الإذاعة والتلفزيون السعودي', points: 100 },
+      { file: 'hary.png', answer: 'الأمير هاري - الابن الأصغر للملك تشارلز الثالث والأميرة ديانا', points: 100 },
+      { file: 'ghandi.png', answer: 'المهاتما غاندي، الزعيم الروحي والسياسي البارز في استقلال الهند', points: 100 },
+      { file: 'kes.png', answer: 'هنري كيسنجر، رجل دولة ودبلوماسي أمريكي', points: 300 },
+      { file: 'jawa.png', answer: 'محمد مهدي الجواهري، شاعر عراقي بارز', points: 300 },
+      { file: 'jef.png', answer: 'جيف بيزوس، مؤسس شركة أمازون', points: 200 },
+      { file: 'jop.png', answer: 'ستيف جوبز - رجل أعمال ومخترع أمريكي', points: 100 },
+    ];
+
+    function loadGlobalGameState() {
+      try {
+        const saved = UserLocalStorage.getItem('globalGameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+            scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+            turn: parsed.turn === 'left' ? 'left' : 'right'
+          };
+        }
+      } catch (e) {
+        console.warn('Failed to load global state', e);
+      }
+      return { teams: DEFAULT_TEAMS, scores: DEFAULT_SCORES, turn: 'right' };
+    }
+
+    function saveGlobalGameState(teamsValue, scoresValue, turnValue) {
+      const state = { teams: teamsValue, scores: scoresValue, turn: turnValue };
+      UserLocalStorage.setItem('globalGameState', JSON.stringify(state));
+      window.dispatchEvent(new StorageEvent('storage', { key: UserLocalStorage.getRawKey('globalGameState'), newValue: JSON.stringify(state) }));
+    }
+
+    function updateGlobalScores(newScores) {
+      const current = loadGlobalGameState();
+      const updatedScores = { ...current.scores, ...newScores };
+      saveGlobalGameState(current.teams, updatedScores, current.turn);
+      return updatedScores;
+    }
+
+    function updateGlobalTurn(newTurn) {
+      const current = loadGlobalGameState();
+      saveGlobalGameState(current.teams, current.scores, newTurn);
+      return newTurn;
+    }
+
+    function loadFamousProgress() {
+      try {
+        const saved = UserLocalStorage.getItem(FAMOUS_PROGRESS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            return { answered: new Set(parsed), questionMeta: {} };
+          }
+          return {
+            answered: new Set(Array.isArray(parsed.answeredQuestions) ? parsed.answeredQuestions : []),
+            questionMeta: parsed.questionMeta && typeof parsed.questionMeta === 'object' && !Array.isArray(parsed.questionMeta)
+              ? parsed.questionMeta
+              : {}
+          };
+        }
+
+        const legacy = UserLocalStorage.getItem(FAMOUS_PROGRESS_LEGACY_KEY);
+        if (legacy) {
+          return { answered: new Set(JSON.parse(legacy)), questionMeta: {} };
+        }
+      } catch (e) {
+        console.warn('Failed to load famous progress', e);
+      }
+      return { answered: new Set(), questionMeta: {} };
+    }
+
+    function saveFamousProgress() {
+      const answeredQuestions = Array.from(answered);
+      const questionMeta = answeredQuestions.reduce((result, questionKey) => {
+        if (answeredMeta[questionKey]) {
+          result[questionKey] = answeredMeta[questionKey];
+        }
+        return result;
+      }, {});
+
+      UserLocalStorage.setItem(FAMOUS_PROGRESS_KEY, JSON.stringify({ answeredQuestions, questionMeta }));
+      UserLocalStorage.setItem(FAMOUS_PROGRESS_LEGACY_KEY, JSON.stringify(answeredQuestions));
+    }
+
+    function getLevelConfig(points) {
+      const p = Number(points) || 100;
+      if (p <= 100) return { name: `درجة ${p}`, points: p, difficulty: 'سهل', time: '10 ثواني', color: 'linear-gradient(135deg,#1ec7a6,#0fb78f)' };
+      if (p <= 200) return { name: `درجة ${p}`, points: p, difficulty: 'سهل متوسط', time: '15 ثانية', color: 'linear-gradient(135deg,#f6c343,#ffad1f)' };
+      if (p <= 300) return { name: `درجة ${p}`, points: p, difficulty: 'متوسط', time: '20 ثانية', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)' };
+      if (p <= 400) return { name: `درجة ${p}`, points: p, difficulty: 'صعب', time: '30 ثانية', color: 'linear-gradient(135deg,#ff6b6b,#ff4d6d)' };
+      return { name: `درجة ${p}`, points: p, difficulty: 'صعب جداً', time: '40 ثانية', color: 'linear-gradient(135deg,#b36bff,#7d4dff)' };
+    }
+
+    function fileNameToAnswer(fileName) {
+      return fileName.replace(/\.(png|jpg|jpeg|webp)$/i, '').trim();
+    }
+
+    const famousQuestions = allItems.map((item) => ({
+      file: item.file,
+      image: `./famous/${item.file}`,
+      answer: item.answer,
+      level: getLevelConfig(item.points)
+    }));
+
+    function getTileKey(index) {
+      return `famous-${index}`;
+    }
+
+    let globalState = loadGlobalGameState();
+    let teams = { ...globalState.teams };
+    let scores = { ...globalState.scores };
+    let currentTurn = globalState.turn;
+    let progressState = loadFamousProgress();
+    let answered = progressState.answered;
+    let answeredMeta = progressState.questionMeta;
+    let currentQuestionIndex = null;
+    let preserveQuestionView = false;
+
+    const app = document.getElementById('app');
+    const overlay = document.getElementById('imageOverlay');
+    const overlayImage = document.getElementById('overlayImage');
+
+    function getTurnName() {
+      return currentTurn === 'right' ? teams.right : teams.left;
+    }
+
+    function renderCurrentView() {
+      if (Number.isInteger(currentQuestionIndex)) {
+        renderQuestion(currentQuestionIndex);
+        return;
+      }
+      renderBoard();
+    }
+
+    function updateScore(team, delta) {
+      const newScore = Math.max(0, scores[team] + delta);
+      scores[team] = newScore;
+      scores = updateGlobalScores({ [team]: newScore });
+      renderCurrentView();
+    }
+
+    function switchTurn() {
+      currentTurn = currentTurn === 'right' ? 'left' : 'right';
+      currentTurn = updateGlobalTurn(currentTurn);
+      renderCurrentView();
+    }
+
+    function buildQuestionCards() {
+      return famousQuestions.map((question, index) => {
+        const done = answered.has(getTileKey(index));
+        return `
+          <div class="question-card ${done ? 'answered' : ''}" data-index="${index}">
+            <div class="card-preview" style="border-top: 5px solid ${question.level.color.replace('linear-gradient(135deg,', '').split(',')[0].trim()}">
+              <img src="${question.image}" alt="صورة مشهور" loading="lazy" onerror="this.src='${FAMOUS_FALLBACK_IMAGE}'">
+              <div class="card-points" style="background:${question.level.color}">${question.level.points}</div>
+            </div>
+            <div class="card-footer" style="background:${question.level.color}">
+              <div class="status ${done ? 'status-solved' : 'status-unsolved'}">${done ? '✓ تم الحل' : `${index + 1}`}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBoard() {
+      currentQuestionIndex = null;
+
+      app.innerHTML = `
+        <section>
+          <div class="game-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-star"></i></div>
+              <div class="logo-text">
+                <h1>تحدي المشاهير</h1>
+                <p>تعرّف على الشخصية من صورتها، مع حفظ التقدّم وإمكانية التراجع عن السؤال المحسوب.</p>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="btn btn-soft" id="backToCategoriesBtn" type="button"><i class="fas fa-arrow-right"></i> الرجوع للفئات</button>
+              <button class="btn btn-primary" id="toggleTurnBtn" type="button"><i class="fas fa-exchange-alt"></i> تبديل الدور</button>
+              <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-redo-alt"></i> إعادة تعيين</button>
+            </div>
+          </div>
+
+          ${SharedContestantBar.renderScoreboard({
+            teams: teams,
+            scores: scores,
+            activeTeam: currentTurn,
+            teamOrder: ['right', 'left'],
+            buttonPayloadType: 'delta'
+          })}
+
+
+          <div class="info-bar">
+            <div class="info-item"><i class="fas fa-users"></i> الدور الحالي: <span class="info-badge">${getTurnName()}</span></div>
+            <div class="info-item"><i class="fas fa-image"></i> إجمالي الصور: <span class="info-badge">${famousQuestions.length}</span></div>
+            <div class="info-item"><i class="fas fa-check-circle"></i> تم الحل: <span class="info-badge">${answered.size}</span></div>
+          </div>
+
+          <div class="questions-grid">
+            ${buildQuestionCards()}
+          </div>
+        </section>
+      `;
+
+      bindBoardEvents();
+    }
+
+    function bindBoardEvents() {
+      app.querySelectorAll('.score-btn').forEach((button) => {
+        button.addEventListener('click', (event) => {
+          const { team, delta } = event.currentTarget.dataset;
+          updateScore(team, Number(delta));
+        });
+      });
+
+      app.querySelectorAll('.question-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          renderQuestion(Number(card.dataset.index));
+        });
+      });
+
+      document.getElementById('toggleTurnBtn')?.addEventListener('click', switchTurn);
+      document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+      document.getElementById('resetGameBtn')?.addEventListener('click', resetGame);
+    }
+
+    function resetGame() {
+      if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+        answered.clear();
+        answeredMeta = {};
+        saveFamousProgress();
+        scores = { right: 0, left: 0 };
+        currentTurn = 'right';
+        saveGlobalGameState(teams, scores, currentTurn);
+        renderBoard();
+      }
+    }
+
+    function renderQuestion(questionIndex) {
+      currentQuestionIndex = questionIndex;
+
+      const question = famousQuestions[questionIndex];
+      const key = getTileKey(questionIndex);
+      const wasAnswered = answered.has(key);
+      const answerMeta = answeredMeta[key] || null;
+      const answeredTeam = answerMeta && (answerMeta.team === 'right' || answerMeta.team === 'left')
+        ? answerMeta.team
+        : null;
+      const answeredTeamName = answeredTeam ? teams[answeredTeam] : '';
+
+      app.innerHTML = `
+        <section class="question-container">
+          <div class="question-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-camera-retro"></i></div>
+              <div class="logo-text">
+                <h2>تحدي المشاهير</h2>
+                <p>السؤال ${questionIndex + 1} • ${question.level.name} • ${question.level.difficulty}</p>
+              </div>
+            </div>
+            <button class="btn" id="backToBoardBtn" type="button"><i class="fas fa-arrow-right"></i> العودة للوحة</button>
+          </div>
+
+          <div class="question-main">
+            <div class="question-panel">
+              <div class="meta-row">
+                <span class="meta-chip">النقاط: ${question.level.points}</span>
+                <span class="meta-chip">الصعوبة: ${question.level.difficulty}</span>
+                <span class="meta-chip">الوقت: ${question.level.time}</span>
+                <span class="meta-chip">النوع: صورة شخصية مشهورة</span>
+              </div>
+              <h3 class="question-label">من هذه الشخصية؟</h3>
+              <p class="question-subtitle">اضغط على الصورة لتكبيرها، ثم استخدم إظهار الإجابة أو تعليم السؤال كمجاب حسب مجرى الجولة.</p>
+              <div class="image-wrap">
+                <img id="famousImg" src="${question.image}" alt="صورة مشهور" onerror="this.src='${FAMOUS_FALLBACK_IMAGE}'">
+                 
+              </div>
+            </div>
+
+            <aside class="answer-panel">
+              <h3><i class="fas fa-lightbulb"></i> الإجابة الصحيحة</h3>
+              <div class="answer-display" id="answerDisplay">${wasAnswered ? question.answer : 'اضغط على زر إظهار الإجابة'}</div>
+              <div class="answer-actions">
+                <button class="btn btn-light" id="revealAnswerBtn" type="button"><i class="fas fa-eye"></i> إظهار الإجابة</button>
+                <button class="btn ${wasAnswered ? 'btn-success' : 'btn-primary'}" id="markAsAnsweredBtn" type="button">${wasAnswered ? '<i class="fas fa-undo-alt"></i> التراجع عن تعليم السؤال كمجاب' : '<i class="fas fa-check"></i> تعليم السؤال كمجاب + احتساب النقاط'}</button>
+              </div>
+              <div class="footer-actions">
+                <div class="answered-state">
+                  ${wasAnswered ? `الفريق المجيب: <strong>${answeredTeamName || 'تم تسجيل الإجابة'}</strong>` : `الدور الحالي: <strong>${getTurnName()}</strong>`}
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+
+      const backToBoardBtn = document.getElementById('backToBoardBtn');
+      const revealAnswerBtn = document.getElementById('revealAnswerBtn');
+      const markAsAnsweredBtn = document.getElementById('markAsAnsweredBtn');
+      const answerDisplay = document.getElementById('answerDisplay');
+      const famousImg = document.getElementById('famousImg');
+      let answerShown = wasAnswered;
+
+      backToBoardBtn?.addEventListener('click', () => {
+        const latestGlobal = loadGlobalGameState();
+        teams = { ...latestGlobal.teams };
+        scores = { ...latestGlobal.scores };
+        currentTurn = latestGlobal.turn;
+        renderBoard();
+      });
+
+      famousImg?.addEventListener('click', () => {
+        overlayImage.src = famousImg.currentSrc || famousImg.src;
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+      });
+
+      revealAnswerBtn?.addEventListener('click', () => {
+        if (!answerDisplay) {
+          return;
+        }
+
+        if (answerShown) {
+          answerDisplay.textContent = 'اضغط على زر إظهار الإجابة';
+          answerShown = false;
+        } else {
+          answerDisplay.textContent = question.answer;
+          answerShown = true;
+        }
+      });
+
+      markAsAnsweredBtn?.addEventListener('click', () => {
+        if (answered.has(key)) {
+          const recordedTeam = answeredMeta[key] && (answeredMeta[key].team === 'right' || answeredMeta[key].team === 'left')
+            ? answeredMeta[key].team
+            : currentTurn === 'right'
+              ? 'left'
+              : 'right';
+          const recordedPoints = Number.isFinite(answeredMeta[key]?.points) ? answeredMeta[key].points : question.level.points;
+
+          answered.delete(key);
+          delete answeredMeta[key];
+          scores[recordedTeam] = Math.max(0, scores[recordedTeam] - recordedPoints);
+          currentTurn = recordedTeam;
+        } else {
+          const scoredTeam = currentTurn;
+          answered.add(key);
+          answeredMeta[key] = { team: scoredTeam, points: question.level.points };
+          scores[scoredTeam] = Math.max(0, scores[scoredTeam] + question.level.points);
+          currentTurn = scoredTeam === 'right' ? 'left' : 'right';
+        }
+
+        saveFamousProgress();
+
+        preserveQuestionView = true;
+        try {
+          saveGlobalGameState(teams, scores, currentTurn);
+        } finally {
+          preserveQuestionView = false;
+        }
+
+        renderQuestion(questionIndex);
+      });
+    }
+
+    overlay.addEventListener('click', () => {
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      overlayImage.src = '';
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && overlay.classList.contains('active')) {
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+        overlayImage.src = '';
+      }
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === UserLocalStorage.getRawKey('globalGameState')) {
+        const newGlobal = loadGlobalGameState();
+        teams = { ...newGlobal.teams };
+        scores = { ...newGlobal.scores };
+        currentTurn = newGlobal.turn;
+
+        if (preserveQuestionView) {
+          return;
+        }
+
+        renderCurrentView();
+      }
+
+      if (event.key === FAMOUS_PROGRESS_KEY || event.key === FAMOUS_PROGRESS_LEGACY_KEY) {
+        progressState = loadFamousProgress();
+        answered = progressState.answered;
+        answeredMeta = progressState.questionMeta;
+        renderCurrentView();
+      }
+    });
+
+    renderBoard();
+  </script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

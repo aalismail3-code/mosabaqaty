@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>تحدي الشعر - من القائل؟</title>
+  <style>:root{
+  --bg-primary:#0a0e27;--bg-secondary:#13183f;--surface-light:rgba(255,255,255,.95);--text-primary:#ffffff;
+  --accent-gold:#ffd700;--accent-blue:#4d9fff;--accent-green:#16bf8a;--accent-red:#ef4444;
+  --shadow:0 25px 40px rgba(0,0,0,.25);--transition:all .3s cubic-bezier(.4,0,.2,1);
+  --text:#1a1a1a;--muted:#5f6c8c;--line:rgba(255,255,255,.12);--tile-done:#97a1b4;
+  --radius-2xl:24px;--radius-xl:24px;--radius-lg:20px;--radius-md:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{min-height:100vh;font-family:"Cairo",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text-primary);background:radial-gradient(circle at 12% 12%,rgba(77,159,255,.18),transparent 22%),radial-gradient(circle at 88% 12%,rgba(255,215,0,.13),transparent 20%),linear-gradient(135deg,var(--bg-primary) 0%,var(--bg-secondary) 100%);padding:20px}
+img{display:block;max-width:100%}button{font-family:inherit;border:none;cursor:pointer;transition:var(--transition)}button:hover{transform:translateY(-2px);filter:brightness(1.05)}button:active{transform:translateY(0)}button:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none}
+.app-shell{max-width:1600px;margin:0 auto}
+.game-header,.topbar{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.05));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:var(--radius-2xl);padding:20px 32px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border:1px solid rgba(255,255,255,.1);color:#fff}
+.board-shell,.question-shell{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.logo-area,.brand-group{display:flex;align-items:center;gap:16px;min-width:0;flex:1 1 320px}
+.logo-icon,.logo-badge{width:56px;height:56px;background:linear-gradient(135deg,var(--accent-gold),#ff9933);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#1a1a1a;box-shadow:0 8px 20px rgba(255,215,0,.3);flex-shrink:0}
+.logo-text h1,.logo-text h2,.brand-text h1,.brand-text h2{font-size:1.8rem;font-weight:900;margin:0;line-height:1.2}
+.logo-text p,.brand-text p{font-size:.85rem;opacity:.82;margin:4px 0 0;color:rgba(255,255,255,.82);font-weight:700}
+.controls,.toolbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;align-items:center;flex:1 1 260px}
+.btn{min-height:48px;padding:12px 24px;border-radius:16px;font-size:.9rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;background:rgba(255,255,255,.1);color:#fff;backdrop-filter:blur(5px);box-shadow:none}
+.btn-primary,.btn-secondary{background:linear-gradient(135deg,var(--accent-blue),#3d7ed4);box-shadow:0 4px 12px rgba(77,159,255,.3);color:#fff}
+.btn-soft{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.12)}
+.btn-light{background:linear-gradient(135deg,var(--accent-gold),#e6b800);color:#1a1a1a}
+.btn-success{background:linear-gradient(135deg,var(--accent-green),#0e9f6e);color:#fff}.btn-danger{background:linear-gradient(135deg,var(--accent-red),#b91c1c);color:#fff}
+.info-bar,.turn-indicator{background:rgba(0,0,0,.3);border-radius:20px;padding:16px 24px;margin:0 0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#fff;border:0}
+.info-item,.turn-indicator strong{font-size:1rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}
+.info-badge,.turn-badge{background:var(--accent-gold);color:#1a1a1a;padding:6px 16px;border-radius:999px;font-weight:900;box-shadow:none}
+.board-content{padding:0}.questions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.question-card,.map-card{background:linear-gradient(135deg,#fff,#f8f9fa);border-radius:20px;overflow:hidden;cursor:pointer;transition:var(--transition);box-shadow:0 8px 20px rgba(0,0,0,.15);border:0}
+.question-card:hover,.map-card:hover{transform:translateY(-8px);box-shadow:0 16px 30px rgba(0,0,0,.25)}.question-card.answered,.map-card.completed{opacity:.7;filter:grayscale(.3)}
+.card-header{padding:28px 16px;text-align:center;color:#fff;position:relative;overflow:hidden}.card-header::after{content:"";position:absolute;inset:0;background:url('./خلفية/مقولات.png') center/cover no-repeat;opacity:.28;pointer-events:none}.card-header>*,.card-footer>*{position:relative;z-index:1}.points{font-size:2.2rem;font-weight:900}.difficulty{font-size:.8rem;margin-top:6px;opacity:.9}.card-footer{padding:12px;text-align:center;background:#fff;color:#333;position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.12)}.status{font-size:.75rem;font-weight:900;padding:6px 12px;border-radius:20px;display:inline-block}.status-solved{background:var(--accent-green);color:#fff}.status-unsolved{background:var(--accent-blue);color:#fff}
+.board-grid{overflow:auto;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);padding:12px;backdrop-filter:blur(10px)}
+table{width:100%;min-width:980px;border-collapse:separate;border-spacing:14px 14px}th,td{padding:0}.category-head{overflow:hidden;border-radius:20px;background:#fff;border:1px solid rgba(0,0,0,.06);box-shadow:0 8px 20px rgba(0,0,0,.15)}.category-head img{width:100%;height:110px;object-fit:contain;background:#f8f9fa;padding:10px}.category-head div{padding:12px 10px;text-align:center;font-size:1rem;font-weight:900;color:#1a1a1a;background:#fff}
+.question-tile{width:100%;min-height:76px;border-radius:20px;color:#fff;font-size:1.3rem;font-weight:900;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:10px}.question-tile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0));pointer-events:none}.question-tile small{display:block;margin-top:4px;font-size:.72rem;font-weight:800;opacity:.96}.question-tile.empty{background:linear-gradient(135deg,#d7deec,#c7cfde)!important;color:#667085;box-shadow:none;cursor:default}.board-note{margin-top:16px;text-align:center;color:rgba(255,255,255,.75);font-size:.94rem;font-weight:800;line-height:1.8}
+.question-container,.question-shell{background:var(--surface-light);border-radius:var(--radius-2xl);overflow:hidden;color:var(--text);box-shadow:var(--shadow)}
+.question-header,.question-shell .topbar{background:linear-gradient(135deg,var(--bg-primary),var(--bg-secondary));color:#fff;padding:20px 32px;margin:0;border-radius:0}
+.question-main,.question-content{display:grid;grid-template-columns:1fr 400px;gap:24px;padding:32px}
+.question-info,.question-panel{background:#f8f9fa;border-radius:20px;padding:24px;border:1px solid rgba(0,0,0,.06);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.meta-chip{padding:8px 12px;border-radius:999px;background:rgba(77,159,255,.12);color:#30446f;font-size:.78rem;font-weight:900;border:1px solid rgba(77,159,255,.18)}
+.question-label,.question-title{font-size:1.5rem;color:var(--accent-red);font-weight:900;text-align:center;margin-bottom:.5em}.question-subtitle{color:var(--muted);font-size:1rem;font-weight:800;margin-bottom:18px;text-align:center}
+.quote-question-value,.roman-question-value,.text-display,.image-text-display{font-size:2.45rem;line-height:1.8;margin-top:16px;font-weight:900;letter-spacing:.2px;text-align:center;white-space:pre-line;color:#1a1a1a}
+.image-wrap{position:relative;overflow:hidden;border-radius:20px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 4px 12px rgba(0,0,0,.08);min-height:260px;display:flex;align-items:center;justify-content:center}.image-wrap img{width:100%;max-height:420px;min-height:260px;object-fit:contain;background:#edf2ff;cursor:zoom-in;padding:12px}.zoom-hint{position:absolute;left:14px;bottom:14px;background:rgba(24,32,51,.76);color:#fff;padding:8px 12px;border-radius:999px;font-size:.78rem;font-weight:900}
+.answer-panel{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 20px rgba(0,0,0,.08);max-width:700px;margin-left:auto;margin-right:auto;width:100%}.answer-panel h3{font-size:1.25rem;font-weight:900;margin-bottom:12px}.answer-display,.answer-box{background:rgba(255,255,255,.2);border-radius:16px;padding:48px 24px;margin:24px 0;text-align:center;font-size:2rem;font-weight:800;min-height:220px;display:flex;align-items:center;justify-content:center;transition:all .3s ease;color:#fff;border:0}.answer-placeholder,.answer-text{width:100%;display:block;text-align:center;line-height:1.8;word-break:break-word}.answer-placeholder{color:rgba(255,255,255,.78);font-size:1rem;font-weight:800}.answer-text{color:#fff;font-size:2rem;font-weight:900}.answer-actions{display:flex;flex-direction:column;gap:12px;margin-top:20px}.answer-actions .btn{width:100%}.footer-actions{margin-top:20px}.answered-state{display:block;text-align:center;padding:12px;border-radius:12px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:900;line-height:1.9}
+.overlay{position:fixed;inset:0;padding:24px;display:flex;align-items:center;justify-content:center;background:rgba(12,16,29,.9);z-index:9999;cursor:zoom-out;opacity:0;pointer-events:none;transition:opacity .18s ease}.overlay.active{opacity:1;pointer-events:auto}.overlay img,.overlay-text{max-width:min(1100px,96vw);max-height:90vh;border-radius:24px;background:#fff;box-shadow:0 25px 70px rgba(0,0,0,.34);padding:10px}.overlay-text{font-size:4rem;font-weight:900;color:#1a1a1a;padding:50px 80px;text-align:center}
+@media(max-width:1080px){.question-main,.question-content{grid-template-columns:1fr}}@media(max-width:840px){body{padding:12px}.logo-text h1,.logo-text h2,.brand-text h1,.brand-text h2{font-size:1.45rem}}@media(max-width:640px){body{padding:12px}.game-header,.topbar,.question-header,.question-shell .topbar{padding:16px}.controls,.toolbar{width:100%}.controls .btn,.toolbar .btn{flex:1 1 calc(50% - 6px);min-width:0}.logo-icon,.logo-badge{width:52px;height:52px;border-radius:16px;font-size:24px}.logo-text h1,.logo-text h2,.brand-text h1,.brand-text h2{font-size:1.22rem}.info-bar,.turn-indicator{padding:12px 14px;border-radius:16px}.questions-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.points{font-size:1.5rem}.question-main,.question-content{padding:16px}.question-info,.question-panel,.answer-panel{padding:16px;border-radius:22px}.meta-row{gap:6px;margin-bottom:12px}.meta-chip{padding:6px 9px;font-size:.68rem}.question-label,.question-title{font-size:1.2rem}.quote-question-value,.roman-question-value,.text-display,.image-text-display{font-size:1.45rem;line-height:1.9}.image-wrap{min-height:200px;border-radius:20px}.image-wrap img{min-height:200px;max-height:300px;padding:8px}.answer-display,.answer-box{min-height:180px;padding:20px 16px;border-radius:16px;font-size:1.45rem}.btn{min-height:44px;padding:11px 14px;font-size:.9rem;border-radius:14px}.overlay{padding:12px}.overlay img{border-radius:18px}}@media(max-width:420px){.controls .btn,.toolbar .btn{flex:1 1 100%}.answer-display,.answer-box{font-size:1.15rem;min-height:150px}}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app"></div>
+  </div>
+
+  <script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+    const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+    const DEFAULT_SCORES = { right: 0, left: 0 };
+
+    function loadGlobalGameState() {
+      try {
+        const saved = UserLocalStorage.getItem('globalGameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+            scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+            turn: parsed.turn === 'left' ? 'left' : 'right'
+          };
+        }
+      } catch (e) {
+        console.warn('Failed to load global state', e);
+      }
+      return { teams: DEFAULT_TEAMS, scores: DEFAULT_SCORES, turn: 'right' };
+    }
+
+    function saveGlobalGameState(teams, scores, turn) {
+      const state = { teams, scores, turn };
+      UserLocalStorage.setItem('globalGameState', JSON.stringify(state));
+      window.dispatchEvent(new StorageEvent('storage', { key: UserLocalStorage.getRawKey('globalGameState'), newValue: JSON.stringify(state) }));
+    }
+
+    function updateGlobalScores(newScores) {
+      const current = loadGlobalGameState();
+      const updatedScores = { ...current.scores, ...newScores };
+      saveGlobalGameState(current.teams, updatedScores, current.turn);
+      return updatedScores;
+    }
+
+    function updateGlobalTurn(newTurn) {
+      const current = loadGlobalGameState();
+      saveGlobalGameState(current.teams, current.scores, newTurn);
+      return newTurn;
+    }
+
+    function loadQuotesProgress() {
+      try {
+        const saved = UserLocalStorage.getItem('quotesGameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return new Set(parsed.answeredQuestions || []);
+        }
+      } catch (e) {
+        console.warn('Failed to load quotes state', e);
+      }
+      return new Set();
+    }
+
+    function saveQuotesProgress() {
+      UserLocalStorage.setItem('quotesGameState', JSON.stringify({
+        answeredQuestions: Array.from(answered)
+      }));
+    }
+
+    const groups = [
+      {
+        id: 1,
+        name: 'ابيات شعرية 1',
+        items: [
+          { quote: 'العقل مثل المظلة، لا يعمل إلا إذا كان مفتوحًا', author: 'ألبرت أينشتاين', points: 300, questionText: 'من قائل هذه المقولة عن العقل؟' },
+          { quote: 'النجاح هو الانتقال من فشل إلى فشل دون فقدان الحماس', author: 'وينستون تشرشل', points: 300, questionText: 'من قائل هذه المقولة عن النجاح والفشل؟' },
+          { quote: 'الخيال أهم من المعرفة، فالمعرفة محدودة بينما الخيال يحيط بالعالم', author: 'ألبرت أينشتاين', points: 200, questionText: 'من قائل هذه المقولة عن الخيال والمعرفة؟' },
+          { quote: 'الحكمة ليست في قول الكثير، بل في قول ما هو ضروري', author: 'سقراط', points: 300, questionText: 'من قائل هذه المقولة الفلسفية عن الحكمة؟' },
+          { quote: 'الحرية لا تعني أن تفعل ما تريد، بل أن تفعل ما يجب', author: 'جان جاك روسو', points: 300, questionText: 'من قائل هذه المقولة عن الحرية؟' },
+          { quote: 'الحياة بدون تأمل لا تستحق العيش', author: 'سقراط', points: 300, questionText: 'من قائل هذه المقولة الفلسفية عن التأمل؟' },
+          { quote: 'التعليم هو السلاح الأقوى الذي يمكنك استخدامه لتغيير العالم', author: 'نيلسون مانديلا', points: 300, questionText: 'من قائل هذه المقولة عن التعليم؟' },
+          { quote: 'الحب لا يعرف عمقًا حتى ساعة الفراق', author: 'خليل جبران', points: 300, questionText: 'من قائل هذه المقولة الشعرية عن الحب؟' },
+          { quote: 'أعظم انتصار أن\nتنتصر على نفسك', author: 'أفلاطون', points: 300, questionText: 'من قائل هذه المقولة عن الانتصار على النفس؟' },
+          { quote: 'الشك بداية اليقين', author: 'رينيه ديكارت', points: 400, questionText: 'من قائل هذه المقولة الفلسفية عن الشك؟' },
+          { quote: 'الإنسان لا يولد حرًا، بل يولد عبداً، ويجب أن يكافح ليصبح حرًا', author: 'جان جاك روسو', points: 400, questionText: 'من قائل هذه المقولة عن الحرية والكفاح؟' }
+        ]
+      }
+    ];
+
+    const quotesData = groups.flatMap((group) =>
+      group.items.map((item) => ({
+        question: item.quote,
+        answer: item.author,
+        group: group.name,
+        points: item.points || 100,
+        questionText: item.questionText || 'من هو قائل هذا البيت الشعري؟'
+      }))
+    );
+
+    const DEFAULT_LEVELS = [
+      { points: 100, color: 'linear-gradient(135deg,#1ec7a6,#0fb78f)' },
+      { points: 200, color: 'linear-gradient(135deg,#66b4ff,#4d9fff)' },
+      { points: 300, color: 'linear-gradient(135deg,#f6c343,#ffad1f)' },
+      { points: 400, color: 'linear-gradient(135deg,#ff6b6b,#ff4d6d)' },
+      { points: 500, color: 'linear-gradient(135deg,#b36bff,#7d4dff)' }
+    ];
+
+    function getItemConfig(item) {
+      const points = item.points || 100;
+      const level = DEFAULT_LEVELS.find(l => l.points === points) || DEFAULT_LEVELS[0];
+      return { points, color: level.color };
+    }
+
+    const totalQuestions = quotesData.length;
+
+    const category = {
+      title: 'تحدي الشعر - من القائل؟',
+      desc: 'اقرأ المقولة التاليه ثم اعرف من القائل'
+    };
+
+    let globalState = loadGlobalGameState();
+    let teams = { ...globalState.teams };
+    let scores = { ...globalState.scores };
+    let currentTurn = globalState.turn;
+    let answered = loadQuotesProgress();
+
+    const app = document.getElementById('app');
+
+    function getTurnName() {
+      return currentTurn === 'right' ? teams.right : teams.left;
+    }
+
+    function switchTurn() {
+      currentTurn = currentTurn === 'right' ? 'left' : 'right';
+      updateGlobalTurn(currentTurn);
+      renderBoard();
+    }
+
+    function getTileKey(idx) {
+      return `quote-${idx}`;
+    }
+
+    function updateScore(team, delta) {
+      const newScore = Math.max(0, scores[team] + delta);
+      scores[team] = newScore;
+      scores = updateGlobalScores({ [team]: newScore });
+      renderBoard();
+    }
+
+    function buildQuestionCards() {
+      return quotesData.map((item, idx) => {
+        const cfg = getItemConfig(item);
+        const key = getTileKey(idx);
+        const done = answered.has(key);
+        return `
+          <div class="question-card ${done ? 'answered' : ''}" data-question-index="${idx}">
+            <div class="card-header" style="background:${cfg.color}">
+              <div class="points">${cfg.points}</div>
+              <div class="difficulty">${done ? '✓ تم الحل' : item.group}</div>
+            </div>
+            <div class="card-footer" style="background:${cfg.color};color:#fff;">
+              <div class="status ${done ? 'status-solved' : 'status-unsolved'}">
+                ${done ? '✓ تم الحل' : `${idx + 1}`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBoard() {
+      app.innerHTML = `
+        <section>
+          <div class="game-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-feather-alt"></i></div>
+              <div class="logo-text">
+                <h1>${category.title}</h1>
+                <p>${category.desc}</p>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="btn btn-soft" id="backToCategoriesBtn" type="button"><i class="fas fa-arrow-right"></i> الرجوع للفئات</button>
+              <button class="btn btn-primary" id="toggleTurnBtn" type="button"><i class="fas fa-exchange-alt"></i> تبديل الدور</button>
+              <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-redo-alt"></i> إعادة تعيين</button>
+            </div>
+          </div>
+
+          ${SharedContestantBar.renderScoreboard({
+            teams: teams,
+            scores: scores,
+            activeTeam: currentTurn,
+            teamOrder: ['right', 'left'],
+            buttonPayloadType: 'delta'
+          })}
+
+
+          <div class="info-bar">
+            <div class="info-item">
+              <i class="fas fa-users"></i>
+              الدور الحالي: <span class="info-badge">${getTurnName()}</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-question-circle"></i>
+              إجمالي الأسئلة: <span class="info-badge">${totalQuestions}</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-check-circle"></i>
+              تم الحل: <span class="info-badge">${answered.size}</span>
+            </div>
+          </div>
+
+          <div class="questions-grid">
+            ${buildQuestionCards()}
+          </div>
+        </section>
+      `;
+
+      bindBoardEvents();
+    }
+
+    function bindBoardEvents() {
+      app.querySelectorAll('.score-btn').forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+          const { team, delta } = event.currentTarget.dataset;
+          updateScore(team, Number(delta));
+        });
+      });
+
+      app.querySelectorAll('.question-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.dataset.questionIndex);
+          const key = getTileKey(idx);
+          if (!answered.has(key)) {
+            renderQuestion(idx);
+          }
+        });
+      });
+
+      document.getElementById('toggleTurnBtn')?.addEventListener('click', switchTurn);
+      document.getElementById('resetGameBtn')?.addEventListener('click', resetGame);
+      document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+    }
+
+    function renderQuestion(idx) {
+      const item = quotesData[idx];
+      const cfg = getItemConfig(item);
+      const key = getTileKey(idx);
+      const wasAnswered = answered.has(key);
+
+      app.innerHTML = `
+        <section class="question-container">
+          <div class="question-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-feather-alt"></i></div>
+              <div class="logo-text">
+                <h2>${category.title}</h2>
+                <p>السؤال ${idx + 1} • ${cfg.points} نقطة</p>
+              </div>
+            </div>
+            <button class="btn" id="backToBoardBtn" type="button"><i class="fas fa-arrow-right"></i> العودة للوحة</button>
+          </div>
+
+          <div class="question-main">
+            <div class="question-info">
+              <div class="meta-row">
+                <span class="meta-chip">المجموعة: ${item.group}</span>
+                <span class="meta-chip">السؤال: ${idx + 1}</span>
+                <span class="meta-chip">النقاط: ${cfg.points}</span>
+              </div>
+              <h3 class="question-label">${item.questionText}</h3>
+              <p class="quote-question-value">${item.question}</p>
+            </div>
+
+            <aside class="answer-panel">
+              <h3><i class="fas fa-lightbulb"></i> الإجابة الصحيحة</h3>
+              <div class="answer-display" id="answerDisplay">${wasAnswered ? item.answer : 'اضغط على زر إظهار الإجابة'}</div>
+              <div class="answer-actions">
+                <button class="btn btn-light" id="revealAnswerBtn" type="button"><i class="fas fa-eye"></i> إظهار الإجابة</button>
+                <button class="btn btn-success" id="markAsAnsweredBtn" type="button" ${wasAnswered ? 'disabled' : ''}>${wasAnswered ? '<i class="fas fa-check"></i> ✓ تم الحل' : '<i class="fas fa-check"></i> تعليم السؤال كمجاب + احتساب النقاط'}</button>
+              </div>
+              <div class="footer-actions">
+                <div class="answered-state">
+                  <i class="fas fa-users"></i>
+                  الفريق المجيب: <strong>${getTurnName()}</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+
+      const backToBoardBtn = document.getElementById('backToBoardBtn');
+      const revealAnswerBtn = document.getElementById('revealAnswerBtn');
+      const markAsAnsweredBtn = document.getElementById('markAsAnsweredBtn');
+
+      backToBoardBtn?.addEventListener('click', () => {
+        const latestGlobal = loadGlobalGameState();
+        teams = { ...latestGlobal.teams };
+        scores = { ...latestGlobal.scores };
+        currentTurn = latestGlobal.turn;
+        renderBoard();
+      });
+
+      let answerShown = wasAnswered;
+
+      revealAnswerBtn?.addEventListener('click', () => {
+        const answerDisplay = document.getElementById('answerDisplay');
+        if (!answerDisplay) return;
+        if (answerShown) {
+          answerDisplay.textContent = 'اضغط على زر إظهار الإجابة';
+          answerShown = false;
+        } else {
+          answerDisplay.textContent = item.answer;
+          answerShown = true;
+        }
+      });
+
+      markAsAnsweredBtn?.addEventListener('click', () => {
+        if (answered.has(key)) return;
+        answered.add(key);
+        const scoredTeam = currentTurn;
+        scores[scoredTeam] = Math.max(0, scores[scoredTeam] + cfg.points);
+        currentTurn = currentTurn === 'right' ? 'left' : 'right';
+        saveQuotesProgress();
+        saveGlobalGameState(teams, scores, currentTurn);
+        renderBoard();
+      });
+    }
+
+    function resetGame() {
+      if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+        answered.clear();
+        scores = { right: 0, left: 0 };
+        currentTurn = 'right';
+        saveQuotesProgress();
+        saveGlobalGameState(teams, scores, currentTurn);
+        renderBoard();
+      }
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === UserLocalStorage.getRawKey('globalGameState')) {
+        const newGlobal = loadGlobalGameState();
+        teams = { ...newGlobal.teams };
+        scores = { ...newGlobal.scores };
+        currentTurn = newGlobal.turn;
+        renderBoard();
+      }
+
+      if (event.key === UserLocalStorage.getRawKey('quotesGameState')) {
+        answered = loadQuotesProgress();
+        renderBoard();
+      }
+    });
+
+    renderBoard();
+  </script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

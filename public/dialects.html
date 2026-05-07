@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>تحدي اللهجات العربية</title>
+  <style>
+    :root {
+      --bg-primary: #0a0e27;
+      --bg-secondary: #13183f;
+      --surface-light: rgba(255, 255, 255, 0.96);
+      --text-primary: #ffffff;
+      --text: #172033;
+      --muted: #5f6c8c;
+      --accent-gold: #ffd700;
+      --accent-blue: #4d9fff;
+      --accent-green: #16bf8a;
+      --accent-red: #ef4444;
+      --accent-orange: #ff9f43;
+      --line: rgba(41, 58, 104, 0.12);
+      --shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius-2xl: 24px;
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      padding: 20px;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      filter: none;
+    }
+
+    .app-shell {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .game-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-2xl);
+      padding: 20px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--accent-gold), #ff9933);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #1a1a1a;
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1,
+    .logo-text h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .logo-text p {
+      font-size: 0.85rem;
+      opacity: 0.82;
+      margin: 4px 0 0;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      backdrop-filter: blur(5px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(77, 159, 255, 0.28);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .btn-light {
+      background: linear-gradient(135deg, var(--accent-gold), #e6b800);
+      color: #1a1a1a;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--accent-green), #0e9f6e);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, var(--accent-red), #b91c1c);
+      color: #fff;
+    }
+
+    .info-bar {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #fff;
+    }
+
+    .info-item {
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .info-badge {
+      background: var(--accent-gold);
+      color: #1a1a1a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .level-card {
+      position: relative;
+      border: none;
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      text-align: right;
+      padding: 0;
+      color: var(--text);
+    }
+
+    .level-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('./background/لهجة.png') center/cover no-repeat;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .level-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .level-card.completed {
+      opacity: 0.82;
+    }
+
+    .level-card-top {
+      padding: 20px 18px;
+      color: #fff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .level-card-index {
+      font-size: 0.85rem;
+      font-weight: 800;
+      opacity: 0.95;
+    }
+
+    .level-card-points {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .level-card-body {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .level-card-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .level-card-desc {
+      color: var(--muted);
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1.8;
+    }
+
+    .level-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #fff !important;
+      background: linear-gradient(135deg, #4d9fff, #2563eb) !important;
+    }
+
+    .status-open {
+      background: linear-gradient(135deg, #66b4ff, #4d9fff) !important;
+      color: #fff !important;
+    }
+
+    .status-solved {
+      background: linear-gradient(135deg, #1ec7a6, #0fb78f) !important;
+      color: #fff !important;
+    }
+
+    .question-container {
+      background: var(--surface-light);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .question-header {
+      background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .level-main {
+      padding: 32px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .level-summary {
+      background: linear-gradient(135deg, #ffffff, #f8fbff);
+      border-radius: 22px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .meta-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(77, 159, 255, 0.12);
+      color: #30446f;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid rgba(77, 159, 255, 0.18);
+    }
+
+    .level-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .level-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .dialects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .dialect-card {
+      background: linear-gradient(135deg, #ffffff, #fbfcff);
+      border-radius: 24px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      display: grid;
+      gap: 16px;
+    }
+
+    .dialect-card.solved {
+      border-color: rgba(22, 191, 138, 0.3);
+      box-shadow: 0 14px 30px rgba(22, 191, 138, 0.12);
+    }
+
+    .dialect-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .question-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .dialect-word {
+      font-size: 2rem;
+      font-weight: 900;
+      text-align: center;
+      color: #172033;
+    }
+
+    .dialect-country {
+      color: var(--accent-orange);
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .answer-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .answer-display {
+      background: #eef4ff;
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.8;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #41506f;
+    }
+
+    .answer-display.revealed {
+      background: linear-gradient(135deg, rgba(102, 180, 255, 0.14), rgba(255, 215, 0, 0.12));
+      color: #1c2a46;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-actions .btn {
+      flex: 1 1 240px;
+      justify-content: center;
+    }
+
+    .answered-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #f3f7ff;
+      color: #30446f;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 840px) {
+      body {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+
+      .game-header,
+      .question-header {
+        padding: 16px;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      .controls .btn {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 0;
+      }
+
+      .logo-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+      }
+
+      .logo-text h1,
+      .logo-text h2 {
+        font-size: 1.28rem;
+      }
+
+      .info-bar {
+        padding: 12px 14px;
+      }
+
+      .levels-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+      }
+
+      .level-card-top,
+      .level-card-body,
+      .level-main,
+      .level-summary,
+      .dialect-card {
+        padding: 16px;
+      }
+
+      .dialect-word {
+        font-size: 1.55rem;
+      }
+
+      .answer-display {
+        font-size: 1.2rem;
+        min-height: 110px;
+        padding: 18px 14px;
+      }
+
+      .btn {
+        min-height: 44px;
+        padding: 11px 14px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .controls .btn,
+      .card-actions .btn {
+        flex: 1 1 100%;
+      }
+
+      .answer-display {
+        font-size: 1.05rem;
+      }
+    }
+            .card-header::after{
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('./background/لهجة.png') center/cover no-repeat;
+      opacity: 1.18;
+      pointer-events: none;
+    }
+    .card-footer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('./background/لهجة.png') center/cover no-repeat;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app"></div>
+  </div>
+
+  <script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+    const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+    const DEFAULT_SCORES = { right: 0, left: 0 };
+    const DIALECTS_PROGRESS_KEY = 'dialectsGameState';
+    const DIALECTS_PROGRESS_LEGACY_KEY = 'arabic_words_solved_v4';
+
+    const levelsData = [
+      { id: 0, points: 300, name: '', difficulty: '', color: 'linear-gradient(135deg,#1ec7a6,#0fb78f)', questions: [
+        { word: 'الدوانه', country: 'تشاد', meaning: 'الاناء الذي يصب فيه الماء' },
+        { word: 'فيسع', country: 'اليمن', meaning: 'بسرعة' }
+
+      ] },
+      { id: 1, points: 200, name: '', difficulty: '', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)', questions: [
+        { word: 'برّج', country: 'عمان', meaning: 'ناظر' },
+        { word: 'كي داير', country: 'المغرب', meaning: 'كيف حالك' }
+      ] },
+      { id: 2, points: 100, name: '', difficulty: '', color: 'linear-gradient(135deg,#ff6b6b,#ff4d6d)', questions: [
+        { word: 'هب لي', country: 'اليمن', meaning: 'عطني' },
+        { word: 'دحل', country: 'السعودية', meaning: 'المكان الضيق او الجحر' }
+
+      ] },
+      { id: 3, points: 100, name: '', difficulty: '', color: 'linear-gradient(135deg,#b36bff,#7d4dff)', questions: [
+        { word: 'دغري', country: 'الشام', meaning: 'مستقيم/مباشرة' },
+                { word: 'برشا', country: 'تونس', meaning: 'كثيراً' }
+
+      ] },
+      { id: 4, points: 300, name: '', difficulty: '', color: 'linear-gradient(135deg,#1ec7a6,#0fb78f)', questions: [
+                { word: 'وي', country: 'عمان', meaning: 'ارمي او عطني' },
+        { word: 'كوتشارا', country: 'تونس', meaning: 'ملعقة' }
+
+      ] },
+      { id: 5, points: 100, name: '', difficulty: '', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)', questions: [
+        { word: 'قفشه', country: 'الخليج', meaning: 'ملعقة' },
+                { word: 'بزاف', country: 'المغرب', meaning: 'كثيراً' }
+
+      ] },
+      { id: 6, points: 300, name: '', difficulty: '', color: 'linear-gradient(135deg,#ff6b6b,#ff4d6d)', questions: [
+        { word: 'غاوِي', country: 'عمان', meaning: 'يحب' },
+                { word: 'خاش وري', country: 'الأردن', meaning: 'تفضل تقهوي' }
+
+      ] },
+      { id: 7, points: 100, name: '', difficulty: '', color: 'linear-gradient(135deg,#b36bff,#7d4dff)', questions: [
+        { word: 'إنفهق', country: 'السعودية', meaning: 'ابتعد قليلاً' },
+        { word: 'افحز', country: 'السعودية', meaning: 'اترك مساحة' }
+      ] },
+      { id: 8, points: 100, name: '', difficulty: '', color: 'linear-gradient(135deg,#1ec7a6,#0fb78f)', questions: [
+        { word: 'انقلع', country: 'السعودية', meaning: 'ابتعد' },
+        { word: 'دووك', country: 'السعودية', meaning: 'خذ' }
+      ] },
+      { id: 9, points: 100, name: '', difficulty: '', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)', questions: [
+        { word: 'شحّو', country: 'سوريا', meaning: 'ها هو' },
+        { word: 'شهّل', country: 'سوريا', meaning: 'أسرع' }
+      ] },
+      { id: 10, points: 100, name: '', difficulty: '', color: 'linear-gradient(135deg,#ff6b6b,#ff4d6d)', questions: [
+        { word: 'زلمه', country: 'الأردن', meaning: 'رجل' },
+        { word: 'غور', country: 'مصر', meaning: 'اغرب عن وجهي' }
+      ] },
+      { id: 11, points: 100, name: '', difficulty: '', color: 'linear-gradient(135deg,#b36bff,#7d4dff)', questions: [
+        { word: 'هوايه', country: 'العراق', meaning: 'كثير' },
+                { word: 'هسّه', country: 'العراق', meaning: 'الآن' }
+
+      ] }
+    ];
+
+    const category = {
+      title: 'تحدي اللهجات العربية',
+      desc: 'اكتشف معنى الكلمات العربية بين لهجات مختلفة، مع مستويين داخليين في كل بطاقة.'
+    };
+
+    const totalLevels = levelsData.length;
+    const totalQuestions = levelsData.reduce((sum, level) => sum + level.questions.length, 0);
+
+    function loadGlobalGameState() {
+      try {
+        const saved = UserLocalStorage.getItem('globalGameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+            scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+            turn: parsed.turn === 'left' ? 'left' : 'right'
+          };
+        }
+      } catch (e) {
+        console.warn('Failed to load global state', e);
+      }
+      return { teams: DEFAULT_TEAMS, scores: DEFAULT_SCORES, turn: 'right' };
+    }
+
+    function saveGlobalGameState(teamsValue, scoresValue, turnValue) {
+      UserLocalStorage.setItem('globalGameState', JSON.stringify({
+        teams: teamsValue,
+        scores: scoresValue,
+        turn: turnValue
+      }));
+    }
+
+    function updateGlobalScores(newScores) {
+      const current = loadGlobalGameState();
+      const updatedScores = { ...current.scores, ...newScores };
+      saveGlobalGameState(current.teams, updatedScores, current.turn);
+      return updatedScores;
+    }
+
+    function updateGlobalTurn(newTurn) {
+      const current = loadGlobalGameState();
+      saveGlobalGameState(current.teams, current.scores, newTurn);
+      return newTurn;
+    }
+
+    function loadDialectsProgress() {
+      try {
+        const saved = UserLocalStorage.getItem(DIALECTS_PROGRESS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            return { answered: new Set(parsed), questionMeta: {} };
+          }
+          return {
+            answered: new Set(Array.isArray(parsed.answeredQuestions) ? parsed.answeredQuestions : []),
+            questionMeta: parsed.questionMeta && typeof parsed.questionMeta === 'object' && !Array.isArray(parsed.questionMeta)
+              ? parsed.questionMeta
+              : {}
+          };
+        }
+
+        const legacy = UserLocalStorage.getItem(DIALECTS_PROGRESS_LEGACY_KEY);
+        if (legacy) {
+          return { answered: new Set(JSON.parse(legacy)), questionMeta: {} };
+        }
+      } catch (e) {
+        console.warn('Failed to load dialects progress', e);
+      }
+      return { answered: new Set(), questionMeta: {} };
+    }
+
+    function saveDialectsProgress() {
+      const answeredQuestions = Array.from(answered);
+      const questionMeta = answeredQuestions.reduce((result, questionKey) => {
+        if (answeredMeta[questionKey]) {
+          result[questionKey] = answeredMeta[questionKey];
+        }
+        return result;
+      }, {});
+
+      UserLocalStorage.setItem(DIALECTS_PROGRESS_KEY, JSON.stringify({ answeredQuestions, questionMeta }));
+      UserLocalStorage.setItem(DIALECTS_PROGRESS_LEGACY_KEY, JSON.stringify(answeredQuestions));
+    }
+
+    function getQuestionKey(levelIndex, questionIndex) {
+      return `dialects-${levelIndex}-${questionIndex}`;
+    }
+
+    function getSolvedCount(levelIndex) {
+      return levelsData[levelIndex].questions.reduce((count, _question, questionIndex) => {
+        return count + (answered.has(getQuestionKey(levelIndex, questionIndex)) ? 1 : 0);
+      }, 0);
+    }
+
+    function isLevelComplete(levelIndex) {
+      return getSolvedCount(levelIndex) === levelsData[levelIndex].questions.length;
+    }
+
+    function getCompletedLevelsCount() {
+      return levelsData.reduce((count, _level, levelIndex) => count + (isLevelComplete(levelIndex) ? 1 : 0), 0);
+    }
+
+    let globalState = loadGlobalGameState();
+    let teams = { ...globalState.teams };
+    let scores = { ...globalState.scores };
+    let currentTurn = globalState.turn;
+    let progressState = loadDialectsProgress();
+    let answered = progressState.answered;
+    let answeredMeta = progressState.questionMeta;
+    let currentView = { type: 'board', levelIndex: null };
+
+    const app = document.getElementById('app');
+
+    function getTurnName() {
+      return currentTurn === 'right' ? teams.right : teams.left;
+    }
+
+    function renderCurrentView() {
+      if (currentView.type === 'level' && Number.isInteger(currentView.levelIndex)) {
+        renderLevel(currentView.levelIndex);
+        return;
+      }
+      renderBoard();
+    }
+
+    function updateScore(team, delta) {
+      const newScore = Math.max(0, scores[team] + delta);
+      scores[team] = newScore;
+      scores = updateGlobalScores({ [team]: newScore });
+      renderCurrentView();
+    }
+
+    function switchTurn() {
+      currentTurn = currentTurn === 'right' ? 'left' : 'right';
+      currentTurn = updateGlobalTurn(currentTurn);
+      renderCurrentView();
+    }
+
+    function buildLevelCards() {
+      return levelsData.map((level, levelIndex) => {
+        const solvedCount = getSolvedCount(levelIndex);
+        const completed = solvedCount === level.questions.length;
+        return `
+          <button class="level-card ${completed ? 'completed' : ''}" type="button" data-level="${levelIndex}">
+            <div class="level-card-top" style="background:${level.color}">
+              <div>
+                <div class="level-card-index">${level.questions.length} كلمتين</div>
+              </div>
+              <div class="level-card-points">${level.points}</div>
+            </div>
+            <div class="level-card-body">
+              <div class="level-card-meta">
+                <span class="status-pill ${completed ? 'status-solved' : 'status-open'}">${completed ? 'تم الاجابة' : ` ${levelIndex + 1}`}</span>
+                <span class="status-pill ${solvedCount ? 'status-solved' : 'status-open'}">${solvedCount}/${level.questions.length}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderBoard() {
+      currentView = { type: 'board', levelIndex: null };
+
+      app.innerHTML = `
+        <section>
+          <div class="game-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-language"></i></div>
+              <div class="logo-text">
+                <h1>${category.title}</h1>
+                <p>${category.desc}</p>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="btn btn-soft" id="backToCategoriesBtn" type="button"><i class="fas fa-arrow-right"></i> الرجوع للفئات</button>
+              <button class="btn btn-primary" id="toggleTurnBtn" type="button"><i class="fas fa-exchange-alt"></i> تبديل الدور</button>
+              <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-redo-alt"></i> إعادة تعيين</button>
+            </div>
+          </div>
+
+          ${SharedContestantBar.renderScoreboard({
+            teams: teams,
+            scores: scores,
+            activeTeam: currentTurn,
+            teamOrder: ['right', 'left'],
+            buttonPayloadType: 'delta'
+          })}
+
+
+          <div class="info-bar">
+            <div class="info-item"><i class="fas fa-users"></i> الدور الحالي: <span class="info-badge">${getTurnName()}</span></div>
+            <div class="info-item"><i class="fas fa-layer-group"></i> إجمالي المستويات: <span class="info-badge">${totalLevels}</span></div>
+            <div class="info-item"><i class="fas fa-question-circle"></i> إجمالي الكلمات: <span class="info-badge">${totalQuestions}</span></div>
+            <div class="info-item"><i class="fas fa-check-circle"></i> تم الحل: <span class="info-badge">${answered.size}</span></div>
+            <div class="info-item"><i class="fas fa-star"></i> مستويات مكتملة: <span class="info-badge">${getCompletedLevelsCount()}</span></div>
+          </div>
+
+          <div class="levels-grid">
+            ${buildLevelCards()}
+          </div>
+        </section>
+      `;
+
+      bindBoardEvents();
+    }
+
+    function bindBoardEvents() {
+      app.querySelectorAll('.score-btn').forEach((button) => {
+        button.addEventListener('click', (event) => {
+          const { team, delta } = event.currentTarget.dataset;
+          updateScore(team, Number(delta));
+        });
+      });
+
+      app.querySelectorAll('.level-card').forEach((button) => {
+        button.addEventListener('click', () => {
+          renderLevel(Number(button.dataset.level));
+        });
+      });
+
+      document.getElementById('toggleTurnBtn')?.addEventListener('click', switchTurn);
+      document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+      document.getElementById('resetGameBtn')?.addEventListener('click', resetGame);
+    }
+
+    function resetGame() {
+      if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+        answered.clear();
+        answeredMeta = {};
+        saveDialectsProgress();
+        scores = { right: 0, left: 0 };
+        currentTurn = 'right';
+        saveGlobalGameState(teams, scores, currentTurn);
+        renderBoard();
+      }
+    }
+
+    function buildQuestionCards(levelIndex) {
+      const level = levelsData[levelIndex];
+
+      return level.questions.map((question, questionIndex) => {
+        const key = getQuestionKey(levelIndex, questionIndex);
+        const solved = answered.has(key);
+        const meta = answeredMeta[key] || null;
+        const answeredTeam = meta && (meta.team === 'right' || meta.team === 'left') ? meta.team : null;
+        const answeredTeamName = answeredTeam ? teams[answeredTeam] : '';
+
+        return `
+          <article class="dialect-card ${solved ? 'solved' : ''}" id="card_${levelIndex}_${questionIndex}">
+            <div class="dialect-head">
+              <span class="question-badge">السؤال ${questionIndex + 1} من ${level.questions.length}</span>
+              <span class="status-pill ${solved ? 'status-solved' : 'status-open'}">${solved ? 'تمت الإجابة' : ''}</span>
+            </div>
+
+            <div class="dialect-word">${question.word}</div>
+            <div class="dialect-country"><i class="fas fa-map-marker-alt"></i> ${question.country}</div>
+
+            <div>
+              <div class="answer-label"><i class="fas fa-lightbulb"></i> المعنى</div>
+              <div class="answer-display ${solved ? 'revealed' : ''}" id="answer_${levelIndex}_${questionIndex}" data-shown="${solved ? 'true' : 'false'}">${solved ? question.meaning : 'اضغط على زر إظهار الإجابة'}</div>
+            </div>
+
+            <div class="card-actions">
+              <button class="btn btn-light reveal-answer-btn" id="reveal_${levelIndex}_${questionIndex}" data-level="${levelIndex}" data-question="${questionIndex}" type="button">
+                <i class="fas ${solved ? 'fa-eye-slash' : 'fa-eye'}"></i> ${solved ? 'إخفاء الإجابة' : 'إظهار الإجابة'}
+              </button>
+              <button class="btn ${solved ? 'btn-success' : 'btn-primary'} toggle-solved-btn" data-level="${levelIndex}" data-question="${questionIndex}" type="button">
+                <i class="fas ${solved ? 'fa-undo-alt' : 'fa-check'}"></i> ${solved ? 'التراجع عن تعليم السؤال كمجاب' : 'تعليم السؤال كمجاب + احتساب النقاط'}
+              </button>
+            </div>
+
+            <div class="answered-state">
+              ${solved ? `الفريق المجيب: <strong>${answeredTeamName || 'تم تسجيل الإجابة'}</strong>` : `الدور الحالي: <strong>${getTurnName()}</strong>`}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderLevel(levelIndex) {
+      currentView = { type: 'level', levelIndex };
+
+      const level = levelsData[levelIndex];
+      const solvedCount = getSolvedCount(levelIndex);
+      const completed = solvedCount === level.questions.length;
+
+      app.innerHTML = `
+        <section class="question-container">
+          <div class="question-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-comments"></i></div>
+              <div class="logo-text">
+                <h2>${category.title}</h2>
+              </div>
+            </div>
+            <button class="btn" id="backToBoardBtn" type="button"><i class="fas fa-arrow-right"></i> العودة للوحة</button>
+          </div>
+
+          <div class="level-main">
+            <div class="level-summary">
+              <div class="meta-row">
+              </div>
+              <h3 class="level-title">${level.name}</h3>
+              <p class="level-subtitle">يمكنك فتح أي كلمة داخل هذا المستوى، إظهار المعنى، تعليمها كمجابة مع احتساب النقاط للفريق الحالي، ثم التراجع لاحقًا مع عكس النقاط والدور.</p>
+            </div>
+
+            <div class="dialects-grid">
+              ${buildQuestionCards(levelIndex)}
+            </div>
+          </div>
+        </section>
+      `;
+
+      bindLevelEvents(levelIndex);
+    }
+
+    function bindLevelEvents(levelIndex) {
+      document.getElementById('backToBoardBtn')?.addEventListener('click', () => {
+        renderBoard();
+      });
+
+      app.querySelectorAll('.reveal-answer-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          toggleAnswer(levelIndex, Number(button.dataset.question));
+        });
+      });
+
+      app.querySelectorAll('.toggle-solved-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+          toggleSolvedQuestion(levelIndex, Number(button.dataset.question));
+        });
+      });
+    }
+
+    function toggleAnswer(levelIndex, questionIndex) {
+      const question = levelsData[levelIndex].questions[questionIndex];
+      const answerDisplay = document.getElementById(`answer_${levelIndex}_${questionIndex}`);
+      const revealButton = document.getElementById(`reveal_${levelIndex}_${questionIndex}`);
+
+      if (!answerDisplay || !revealButton) {
+        return;
+      }
+
+      const isShown = answerDisplay.dataset.shown === 'true';
+      if (isShown) {
+        answerDisplay.textContent = 'اضغط على زر إظهار الإجابة';
+        answerDisplay.classList.remove('revealed');
+        answerDisplay.dataset.shown = 'false';
+        revealButton.innerHTML = '<i class="fas fa-eye"></i> إظهار الإجابة';
+      } else {
+        answerDisplay.textContent = question.meaning;
+        answerDisplay.classList.add('revealed');
+        answerDisplay.dataset.shown = 'true';
+        revealButton.innerHTML = '<i class="fas fa-eye-slash"></i> إخفاء الإجابة';
+      }
+    }
+
+    function toggleSolvedQuestion(levelIndex, questionIndex) {
+      const level = levelsData[levelIndex];
+      const key = getQuestionKey(levelIndex, questionIndex);
+
+      if (answered.has(key)) {
+        const meta = answeredMeta[key] || {};
+        const recordedTeam = meta.team === 'right' || meta.team === 'left'
+          ? meta.team
+          : currentTurn === 'right'
+            ? 'left'
+            : 'right';
+        const recordedPoints = Number.isFinite(meta.points) ? meta.points : level.points;
+
+        answered.delete(key);
+        delete answeredMeta[key];
+        scores[recordedTeam] = Math.max(0, scores[recordedTeam] - recordedPoints);
+        currentTurn = recordedTeam;
+      } else {
+        const scoredTeam = currentTurn;
+        answered.add(key);
+        answeredMeta[key] = { team: scoredTeam, points: level.points };
+        scores[scoredTeam] = Math.max(0, scores[scoredTeam] + level.points);
+        currentTurn = scoredTeam === 'right' ? 'left' : 'right';
+      }
+
+      saveDialectsProgress();
+      saveGlobalGameState(teams, scores, currentTurn);
+      renderLevel(levelIndex);
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === UserLocalStorage.getRawKey('globalGameState')) {
+        const newGlobal = loadGlobalGameState();
+        teams = { ...newGlobal.teams };
+        scores = { ...newGlobal.scores };
+        currentTurn = newGlobal.turn;
+        renderCurrentView();
+      }
+
+      if (event.key === DIALECTS_PROGRESS_KEY || event.key === DIALECTS_PROGRESS_LEGACY_KEY) {
+        progressState = loadDialectsProgress();
+        answered = progressState.answered;
+        answeredMeta = progressState.questionMeta;
+        renderCurrentView();
+      }
+    });
+
+    renderBoard();
+  </script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>اختصارات CTRL - تحدي الكيبورد</title>
+  <style>
+    :root {
+      --bg-primary: #0a0e27;
+      --bg-secondary: #13183f;
+      --surface-light: rgba(255, 255, 255, 0.95);
+      --text-primary: #ffffff;
+      --accent-gold: #ffd700;
+      --accent-blue: #4d9fff;
+      --accent-green: #16bf8a;
+      --accent-red: #ef4444;
+      --shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --text: #1a1a1a;
+      --muted: #5f6c8c;
+      --radius-2xl: 24px;
+      --radius-xl: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      padding: 20px;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      filter: none;
+    }
+
+    .app-shell {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .game-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-2xl);
+      padding: 20px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--accent-gold), #ff9933);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #1a1a1a;
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-text h1,
+    .logo-text h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .logo-text p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin: 4px 0 0;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      backdrop-filter: blur(5px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      box-shadow: 0 4px 12px rgba(77, 159, 255, 0.3);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .btn-light {
+      background: linear-gradient(135deg, var(--accent-gold), #e6b800);
+      color: #1a1a1a;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--accent-green), #0e9f6e);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, var(--accent-red), #b91c1c);
+      color: #fff;
+    }
+
+    .info-bar {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #fff;
+    }
+
+    .info-item {
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .info-badge {
+      background: var(--accent-gold);
+      color: #1a1a1a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .question-card {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .question-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .question-card.answered {
+      opacity: 0.7;
+      filter: grayscale(0.3);
+    }
+
+    .card-header {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 16px;
+      text-align: center;
+      color: #fff;
+    }
+
+        .card-header::after{
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('./background/ctrl.png') center/cover no-repeat;
+      opacity: 1.18;
+      pointer-events: none;
+    }
+    .card-footer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('./background/ctrl.png') center/cover no-repeat;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .card-header > *,
+    .card-footer > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .points {
+      font-size: 2.2rem;
+      font-weight: 900;
+    }
+
+    .difficulty {
+      font-size: 0.8rem;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+
+    .card-footer {
+      position: relative;
+      overflow: hidden;
+      padding: 12px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .status {
+      font-size: 1.6rem;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .status-solved {
+      background: var(--accent-green);
+      color: #fff;
+    }
+
+    .status-unsolved {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .question-container {
+      background: var(--surface-light);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .question-header {
+      background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+      color: #fff;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .question-main {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 24px;
+      padding: 32px;
+    }
+
+    .question-info {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .meta-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(77, 159, 255, 0.12);
+      color: #30446f;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid rgba(77, 159, 255, 0.18);
+    }
+
+    .question-label {
+      margin-bottom: 0.5em;
+      font-size: 1.5rem;
+      color: var(--accent-red);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .question-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .shortcut-display {
+      border-radius: 24px;
+      background: linear-gradient(135deg, #eef2ff, #ffffff);
+      border: 1px solid rgba(77, 159, 255, 0.16);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      padding: 28px 22px;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .shortcut-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 12px 24px rgba(77, 159, 255, 0.28);
+    }
+
+    .shortcut-text {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #1f2a44;
+      direction: ltr;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    .shortcut-caption {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .answer-panel {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+    }
+
+    .answer-panel h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .answer-display {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 48px 24px;
+      margin: 24px 0;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      word-break: break-word;
+      line-height: 1.8;
+    }
+
+    .answer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .answer-actions .btn {
+      width: 100%;
+    }
+
+    .footer-actions {
+      margin-top: 20px;
+    }
+
+    .answered-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 1080px) {
+      .question-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 840px) {
+      body {
+        padding: 12px;
+      }
+
+      .logo-text h1,
+      .logo-text h2 {
+        font-size: 1.45rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+
+      .game-header,
+      .question-header {
+        padding: 16px;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      .controls .btn {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 0;
+      }
+
+      .logo-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        font-size: 24px;
+      }
+
+      .logo-text h1,
+      .logo-text h2 {
+        font-size: 1.22rem;
+      }
+
+      .info-bar {
+        padding: 12px 14px;
+        border-radius: 16px;
+      }
+
+      .questions-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+
+      .points {
+        font-size: 1.5rem;
+      }
+
+      .question-main {
+        padding: 16px;
+      }
+
+      .question-info,
+      .answer-panel {
+        padding: 16px;
+        border-radius: 22px;
+      }
+
+      .meta-row {
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .meta-chip {
+        padding: 6px 9px;
+        font-size: 0.68rem;
+      }
+
+      .question-label {
+        font-size: 1.2rem;
+      }
+
+      .question-subtitle {
+        font-size: 0.9rem;
+      }
+
+      .shortcut-display {
+        min-height: 220px;
+        padding: 22px 16px;
+      }
+
+      .shortcut-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 1.6rem;
+      }
+
+      .shortcut-text {
+        font-size: 2rem;
+      }
+
+      .answer-display {
+        min-height: 180px;
+        padding: 20px 16px;
+        border-radius: 16px;
+        font-size: 1.45rem;
+      }
+
+      .btn {
+        min-height: 44px;
+        padding: 11px 14px;
+        font-size: 0.9rem;
+        border-radius: 14px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .controls .btn {
+        flex: 1 1 100%;
+      }
+
+      .shortcut-text {
+        font-size: 1.55rem;
+      }
+
+      .answer-display {
+        font-size: 1.15rem;
+        min-height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app"></div>
+  </div>
+
+  <script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+    const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+    const DEFAULT_SCORES = { right: 0, left: 0 };
+    const SHORTCUTS_PROGRESS_KEY = 'shortcutsGameState';
+    const SHORTCUTS_PROGRESS_LEGACY_KEY = 'shortcutsAnswered';
+
+    function loadGlobalGameState() {
+      try {
+        const saved = UserLocalStorage.getItem('globalGameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+            scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+            turn: parsed.turn === 'left' ? 'left' : 'right'
+          };
+        }
+      } catch (e) {
+        console.warn('Failed to load global state', e);
+      }
+      return { teams: DEFAULT_TEAMS, scores: DEFAULT_SCORES, turn: 'right' };
+    }
+
+    function saveGlobalGameState(teamsValue, scoresValue, turnValue) {
+      const state = { teams: teamsValue, scores: scoresValue, turn: turnValue };
+      UserLocalStorage.setItem('globalGameState', JSON.stringify(state));
+      window.dispatchEvent(new StorageEvent('storage', { key: UserLocalStorage.getRawKey('globalGameState'), newValue: JSON.stringify(state) }));
+    }
+
+    function updateGlobalScores(newScores) {
+      const current = loadGlobalGameState();
+      const updatedScores = { ...current.scores, ...newScores };
+      saveGlobalGameState(current.teams, updatedScores, current.turn);
+      return updatedScores;
+    }
+
+    function updateGlobalTurn(newTurn) {
+      const current = loadGlobalGameState();
+      saveGlobalGameState(current.teams, current.scores, newTurn);
+      return newTurn;
+    }
+
+    function loadShortcutsProgress() {
+      try {
+        const saved = UserLocalStorage.getItem(SHORTCUTS_PROGRESS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            return { answered: new Set(parsed), questionMeta: {} };
+          }
+          return {
+            answered: new Set(Array.isArray(parsed.answeredQuestions) ? parsed.answeredQuestions : []),
+            questionMeta: parsed.questionMeta && typeof parsed.questionMeta === 'object' && !Array.isArray(parsed.questionMeta)
+              ? parsed.questionMeta
+              : {}
+          };
+        }
+
+        const legacy = UserLocalStorage.getItem(SHORTCUTS_PROGRESS_LEGACY_KEY);
+        if (legacy) {
+          return { answered: new Set(JSON.parse(legacy)), questionMeta: {} };
+        }
+      } catch (e) {
+        console.warn('Failed to load shortcuts state', e);
+      }
+      return { answered: new Set(), questionMeta: {} };
+    }
+
+    function saveShortcutsProgress() {
+      const answeredQuestions = Array.from(answered);
+      const questionMeta = answeredQuestions.reduce((result, questionKey) => {
+        if (answeredMeta[questionKey]) {
+          result[questionKey] = answeredMeta[questionKey];
+        }
+        return result;
+      }, {});
+
+      UserLocalStorage.setItem(SHORTCUTS_PROGRESS_KEY, JSON.stringify({ answeredQuestions, questionMeta }));
+      UserLocalStorage.setItem(SHORTCUTS_PROGRESS_LEGACY_KEY, JSON.stringify(answeredQuestions));
+    }
+
+    const shortcutsData = [
+      { question: 'CTRL + P', answer: 'طباعة', icon: 'fa-print', color: 'linear-gradient(135deg,#14b8a6,#0d9488)' },
+      { question: 'CTRL + Q', answer: 'خروج', icon: 'fa-sign-out-alt', color: 'linear-gradient(135deg,#0ea5e9,#0284c7)' },
+      { question: 'CTRL + R', answer: 'محاذاة لليمين', icon: 'fa-align-right', color: 'linear-gradient(135deg,#ec4899,#db2777)' },
+      { question: 'CTRL + S', answer: 'حفظ', icon: 'fa-save', color: 'linear-gradient(135deg,#f59e0b,#d97706)' },
+      { question: 'CTRL + T', answer: 'علامة تبويب جديدة', icon: 'fa-window-maximize', color: 'linear-gradient(135deg,#8b5cf6,#7c3aed)' },
+      { question: 'CTRL + U', answer: 'تسطير', icon: 'fa-underline', color: 'linear-gradient(135deg,#10b981,#059669)' },
+      { question: 'CTRL + V', answer: 'لصق', icon: 'fa-paste', color: 'linear-gradient(135deg,#f97316,#ea580c)' },
+      { question: 'CTRL + W', answer: 'إغلاق النافذة', icon: 'fa-times-circle', color: 'linear-gradient(135deg,#6366f1,#4f46e5)' },
+      { question: 'CTRL + X', answer: 'قص', icon: 'fa-cut', color: 'linear-gradient(135deg,#ef4444,#dc2626)' },
+      { question: 'CTRL + Y', answer: 'إعادة', icon: 'fa-redo', color: 'linear-gradient(135deg,#f43f5e,#e11d48)' },
+      { question: 'CTRL + Z', answer: 'تراجع', icon: 'fa-undo', color: 'linear-gradient(135deg,#84cc16,#65a30d)' }
+    ];
+
+    const totalQuestions = shortcutsData.length;
+    let columnsCount = 4;
+    if (totalQuestions <= 8) {
+      columnsCount = 2;
+    } else if (totalQuestions <= 15) {
+      columnsCount = 3;
+    } else if (totalQuestions <= 25) {
+      columnsCount = 4;
+    } else if (totalQuestions <= 40) {
+      columnsCount = 5;
+    } else {
+      columnsCount = 6;
+    }
+
+    function getLevelConfig(index) {
+      const rowIndex = Math.floor(index / columnsCount);
+      const mod = rowIndex % 4;
+      if (mod === 0) {
+        return { name: 'درجة 100', points: 100, difficulty: 'سهل', color: 'linear-gradient(135deg,#1ec7a6,#0fb78f)' };
+      }
+      if (mod === 1) {
+        return { name: 'درجة 300', points: 300, difficulty: 'متوسط', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)' };
+      }
+      if (mod === 2) {
+        return { name: 'درجة 400', points: 400, difficulty: 'صعب', color: 'linear-gradient(135deg,#ff6b6b,#ff4d6d)' };
+      }
+      return { name: 'درجة 500', points: 500, difficulty: 'صعب جداً', color: 'linear-gradient(135deg,#b36bff,#7d4dff)' };
+    }
+
+    function getTileKey(index) {
+      const colIdx = index % columnsCount;
+      const lvlIdx = Math.floor(index / columnsCount);
+      return `shortcuts-${colIdx}-${lvlIdx}`;
+    }
+
+    let globalState = loadGlobalGameState();
+    let teams = { ...globalState.teams };
+    let scores = { ...globalState.scores };
+    let currentTurn = globalState.turn;
+    let shortcutsProgress = loadShortcutsProgress();
+    let answered = shortcutsProgress.answered;
+    let answeredMeta = shortcutsProgress.questionMeta;
+    let preserveQuestionView = false;
+
+    const app = document.getElementById('app');
+
+    function getTurnName() {
+      return currentTurn === 'right' ? teams.right : teams.left;
+    }
+
+    function switchTurn() {
+      currentTurn = currentTurn === 'right' ? 'left' : 'right';
+      updateGlobalTurn(currentTurn);
+      renderBoard();
+    }
+
+    function updateScore(team, delta) {
+      const newScore = Math.max(0, scores[team] + delta);
+      scores[team] = newScore;
+      scores = updateGlobalScores({ [team]: newScore });
+      renderBoard();
+    }
+
+    function buildQuestionCards() {
+      return shortcutsData.map((shortcut, index) => {
+        const level = getLevelConfig(index);
+        const tileColor = shortcut.color || level.color;
+        const done = answered.has(getTileKey(index));
+        return `
+          <div class="question-card ${done ? 'answered' : ''}" data-index="${index}">
+            <div class="card-header" style="background:${done ? 'linear-gradient(135deg,var(--tile-done),#7f889a)' : tileColor}">
+              <div class="points">${level.points}</div>
+            </div>
+            <div class="card-footer" style="background:${done ? 'linear-gradient(135deg,var(--tile-done),#7f889a)' : tileColor};color:#fff;">
+              <div class="status ${done ? 'status-solved' : 'status-unsolved'}">
+                ${done ? '✓ تم الحل' : ` ${index + 1}`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBoard() {
+      app.innerHTML = `
+        <section>
+          <div class="game-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-keyboard"></i></div>
+              <div class="logo-text">
+                <h1>اختصارات لوحة المفاتيح</h1>
+                <p>شاهد اختصار CTRL ثم حدّد معناه الصحيح. تماثل كامل مع air في القالب، التعليم، والتراجع.</p>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="btn btn-soft" id="backToCategoriesBtn" type="button"><i class="fas fa-arrow-right"></i> الرجوع للفئات</button>
+              <button class="btn btn-primary" id="toggleTurnBtn" type="button"><i class="fas fa-exchange-alt"></i> تبديل الدور</button>
+              <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-redo-alt"></i> إعادة تعيين</button>
+            </div>
+          </div>
+
+          ${SharedContestantBar.renderScoreboard({
+            teams: teams,
+            scores: scores,
+            activeTeam: currentTurn,
+            teamOrder: ['right', 'left'],
+            buttonPayloadType: 'delta'
+          })}
+
+
+          <div class="info-bar">
+            <div class="info-item">
+              <i class="fas fa-users"></i>
+              الدور الحالي: <span class="info-badge">${getTurnName()}</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-question-circle"></i>
+              إجمالي الأسئلة: <span class="info-badge">${totalQuestions}</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-check-circle"></i>
+              تم الحل: <span class="info-badge">${answered.size}</span>
+            </div>
+          </div>
+
+          <div class="questions-grid">
+            ${buildQuestionCards()}
+          </div>
+        </section>
+      `;
+
+      bindBoardEvents();
+    }
+
+    function bindBoardEvents() {
+      app.querySelectorAll('.score-btn').forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+          const { team, delta } = event.currentTarget.dataset;
+          updateScore(team, Number(delta));
+        });
+      });
+
+      app.querySelectorAll('.question-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const index = Number(card.dataset.index);
+          renderQuestion(index);
+        });
+      });
+
+      document.getElementById('toggleTurnBtn')?.addEventListener('click', switchTurn);
+      document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+      document.getElementById('resetGameBtn')?.addEventListener('click', resetGame);
+    }
+
+    function resetGame() {
+      if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+        answered.clear();
+        answeredMeta = {};
+        scores = { right: 0, left: 0 };
+        currentTurn = 'right';
+        saveShortcutsProgress();
+        saveGlobalGameState(teams, scores, currentTurn);
+        renderBoard();
+      }
+    }
+
+    function renderQuestion(questionIndex) {
+      const shortcut = shortcutsData[questionIndex];
+      const level = getLevelConfig(questionIndex);
+      const key = getTileKey(questionIndex);
+      const wasAnswered = answered.has(key);
+      const answerMeta = answeredMeta[key] || null;
+      const answeredTeam = answerMeta && (answerMeta.team === 'right' || answerMeta.team === 'left')
+        ? answerMeta.team
+        : null;
+      const answeredTeamName = answeredTeam ? teams[answeredTeam] : '';
+
+      app.innerHTML = `
+        <section class="question-container">
+          <div class="question-header">
+            <div class="logo-area">
+              <div class="logo-icon"><i class="fas fa-keyboard"></i></div>
+              <div class="logo-text">
+                <h2>اختصارات لوحة المفاتيح</h2>
+                <p>السؤال ${questionIndex + 1} • ${level.name} • ${level.difficulty}</p>
+              </div>
+            </div>
+            <button class="btn" id="backToBoardBtn" type="button"><i class="fas fa-arrow-right"></i> العودة للوحة</button>
+          </div>
+
+          <div class="question-main">
+            <div class="question-info">
+              <div class="meta-row">
+                <span class="meta-chip">النقاط: ${level.points}</span>
+                <span class="meta-chip">الصعوبة: ${level.difficulty}</span>
+                <span class="meta-chip">رقم السؤال: ${questionIndex + 1}</span>
+                <span class="meta-chip">الاختصار: ${shortcut.question}</span>
+              </div>
+              <h3 class="question-label">ما هو معنى هذا الاختصار؟</h3>
+              <p class="question-subtitle">يمكنك إعادة فتح السؤال حتى بعد تعليمه كمجاب، والتراجع عن التعليم سيعيد النقاط والدور.</p>
+              <div class="shortcut-display">
+                <div class="shortcut-icon"><i class="fas ${shortcut.icon}"></i></div>
+                <div class="shortcut-text">${shortcut.question}</div>
+                <div class="shortcut-caption">اختصار لوحة مفاتيح شائع</div>
+              </div>
+            </div>
+
+            <aside class="answer-panel">
+              <h3><i class="fas fa-lightbulb"></i> الإجابة الصحيحة</h3>
+              <div class="answer-display" id="answerDisplay">${wasAnswered ? shortcut.answer : 'اضغط على زر إظهار الإجابة'}</div>
+              <div class="answer-actions">
+                <button class="btn btn-light" id="revealAnswerBtn" type="button"><i class="fas fa-eye"></i> إظهار الإجابة</button>
+                <button class="btn btn-success" id="markAsAnsweredBtn" type="button">${wasAnswered ? '<i class="fas fa-undo-alt"></i> التراجع عن تعليم السؤال كمجاب' : '<i class="fas fa-check"></i> تعليم السؤال كمجاب + احتساب النقاط'}</button>
+              </div>
+              <div class="footer-actions">
+                <div class="answered-state">
+                  ${wasAnswered ? `الفريق المجيب: <strong>${answeredTeamName || 'تم تسجيل الإجابة'}</strong>` : `الدور الحالي: <strong>${getTurnName()}</strong>`}
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+
+      const backToBoardBtn = document.getElementById('backToBoardBtn');
+      const revealAnswerBtn = document.getElementById('revealAnswerBtn');
+      const markAsAnsweredBtn = document.getElementById('markAsAnsweredBtn');
+      let answerShown = wasAnswered;
+
+      backToBoardBtn?.addEventListener('click', () => {
+        const latestGlobal = loadGlobalGameState();
+        teams = { ...latestGlobal.teams };
+        scores = { ...latestGlobal.scores };
+        currentTurn = latestGlobal.turn;
+        renderBoard();
+      });
+
+      revealAnswerBtn?.addEventListener('click', () => {
+        const answerDisplay = document.getElementById('answerDisplay');
+        if (!answerDisplay) {
+          return;
+        }
+
+        if (answerShown) {
+          answerDisplay.textContent = 'اضغط على زر إظهار الإجابة';
+          answerShown = false;
+        } else {
+          answerDisplay.textContent = shortcut.answer;
+          answerShown = true;
+        }
+      });
+
+      markAsAnsweredBtn?.addEventListener('click', () => {
+        if (answered.has(key)) {
+          const recordedTeam = answeredMeta[key] && (answeredMeta[key].team === 'right' || answeredMeta[key].team === 'left')
+            ? answeredMeta[key].team
+            : currentTurn === 'right'
+              ? 'left'
+              : 'right';
+
+          answered.delete(key);
+          delete answeredMeta[key];
+          scores[recordedTeam] = Math.max(0, scores[recordedTeam] - level.points);
+          currentTurn = recordedTeam;
+        } else {
+          const scoredTeam = currentTurn;
+          answered.add(key);
+          answeredMeta[key] = { team: scoredTeam, points: level.points };
+          scores[scoredTeam] = Math.max(0, scores[scoredTeam] + level.points);
+          currentTurn = currentTurn === 'right' ? 'left' : 'right';
+        }
+
+        saveShortcutsProgress();
+
+        preserveQuestionView = true;
+        try {
+          saveGlobalGameState(teams, scores, currentTurn);
+        } finally {
+          preserveQuestionView = false;
+        }
+
+        renderQuestion(questionIndex);
+      });
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === UserLocalStorage.getRawKey('globalGameState')) {
+        const newGlobal = loadGlobalGameState();
+        teams = { ...newGlobal.teams };
+        scores = { ...newGlobal.scores };
+        currentTurn = newGlobal.turn;
+
+        if (preserveQuestionView) {
+          return;
+        }
+
+        renderBoard();
+      }
+
+      if (event.key === SHORTCUTS_PROGRESS_KEY || event.key === SHORTCUTS_PROGRESS_LEGACY_KEY) {
+        shortcutsProgress = loadShortcutsProgress();
+        answered = shortcutsProgress.answered;
+        answeredMeta = shortcutsProgress.questionMeta;
+        renderBoard();
+      }
+    });
+
+    renderBoard();
+  </script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>تحدي آيات السجود - لعبة القرآن الكريم</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0a0e27;
+      --bg-secondary: #13183f;
+      --surface-light: rgba(255, 255, 255, 0.95);
+      --surface-dark: rgba(26, 32, 53, 0.95);
+      --text-primary: #ffffff;
+      --text-secondary: #b8c3ff;
+      --accent-gold: #ffd700;
+      --accent-blue: #4d9fff;
+      --accent-green: #16bf8a;
+      --accent-red: #ef4444;
+      --accent-purple: #9b59b6;
+      --shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+      --border-radius: 24px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      color: var(--text-primary);
+      padding: 20px;
+    }
+
+    .game-container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .game-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(12px);
+      border-radius: var(--border-radius);
+      padding: 20px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--accent-gold), #ff9933);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .logo-text h1 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .logo-text p {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      margin: 4px 0 0;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      backdrop-filter: blur(5px);
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #3d7ed4);
+      box-shadow: 0 4px 12px rgba(77, 159, 255, 0.3);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--accent-green), #0e9f6e);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, var(--accent-red), #b91c1c);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-gold), #e6b800);
+      color: #1a1a1a;
+    }
+
+    .info-bar {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .info-badge {
+      background: var(--accent-gold);
+      color: #1a1a1a;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .question-card {
+      background: linear-gradient(135deg, #ffffff, #f8f9fa);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+
+    .question-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .question-card.answered {
+      opacity: 0.7;
+      filter: grayscale(0.3);
+    }
+
+    .card-header {
+      padding: 28px 16px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('./landmark/sajdah.png') center/cover no-repeat;
+      opacity: 1.28;
+      pointer-events: none;
+    }
+
+    .card-header > *,
+    .card-footer > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .points {
+      font-size: 2.2rem;
+      font-weight: 900;
+    }
+
+    .difficulty {
+      font-size: 0.8rem;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+
+    .card-footer {
+      padding: 12px;
+      text-align: center;
+      background: white;
+      color: #333;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .status {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 6px 6px;
+      border-radius: 20px;
+    }
+
+    .status-solved {
+      color: white;
+      font-size: 1.75rem;
+      font-weight: 800;
+      padding: 6px 11px;
+    }
+
+    .status-unsolved {
+      color: white;
+      font-size: 1.75rem;
+      font-weight: 800;
+      padding: 6px 11px;
+    }
+
+    .question-container {
+      background: var(--surface-light);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      color: #1a1a1a;
+    }
+
+    .question-header {
+      background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+      color: white;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .question-main {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 24px;
+      padding: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .question-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .question-info {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .question-image {
+      margin: 20px 0;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .question-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .answer-panel {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      padding: 24px;
+      color: white;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+    }
+
+    .answer-display {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 48px 24px;
+      margin: 24px 0;
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 700;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .answer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-overlay img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 840px) {
+      .scoreboard {
+        grid-template-columns: 1fr;
+        max-width: 720px;
+        margin: 0 auto 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+
+      .game-header {
+        padding: 16px;
+      }
+
+      .logo-text h1 {
+        font-size: 1.2rem;
+      }
+
+      .logo-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+      }
+
+      .questions-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+
+      .points {
+        font-size: 1.5rem;
+      }
+      .question-main {
+        padding: 16px;
+      }
+
+      .btn {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container" id="app"></div>
+  <div class="modal-overlay" id="imageModal">
+    <img id="modalImage" src="" alt="تكبير الصورة">
+  </div>
+
+  <script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+    // بيانات آيات السجود
+    const AYAT_LIST = [
+      { text: 'إِنَّ الَّذِينَ عِنْدَ رَبِّكَ لَا يَسْتَكْبِرُونَ عَنْ عِبَادَتِهِ وَيُسَبِّحُونَهُ وَلَهُ يَسْجُدُونَ', number: '206', surah: 'سورة الأعراف', fileName: '7_206.webp' },
+      { text: 'وَلِلَّهِ يَسْجُدُ مَنْ فِي السَّمَاوَاتِ وَالْأَرْضِ طَوْعًا وَكَرْهًا وَظِلَالُهُمْ بِالْغُدُوِّ وَالْآصَالِ', number: '15', surah: 'سورة الرعد', fileName: '13_15.webp' },
+      { text: 'وَلِلَّهِ يَسْجُدُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مِنْ دَابَّةٍ وَالْمَلَائِكَةُ وَهُمْ لَا يَسْتَكْبِرُونَ', number: '49-50', surah: 'سورة النحل', fileName: '16_49-50.webp' },
+      { text: 'إِنَّ الَّذِينَ أُوتُوا الْعِلْمَ مِنْ قَبْلِهِ إِذَا يُتْلَى عَلَيْهِمْ يَخِرُّونَ لِلْأَذْقَانِ سُجَّدًا', number: '107-109', surah: 'سورة الإسراء', fileName: '17_107-109.webp' },
+      { text: 'إِذَا تُتْلَى عَلَيْهِمْ آيَاتُ الرَّحْمَنِ خَرُّوا سُجَّدًا وَبُكِيًّا', number: '58', surah: 'سورة مريم', fileName: '19_58.webp' },
+      { text: 'أَلَمْ تَرَ أَنَّ اللَّهَ يَسْجُدُ لَهُ مَنْ فِي السَّمَاوَاتِ وَمَنْ فِي الْأَرْضِ', number: '18', surah: 'سورة الحج', fileName: '22_18.webp' },
+      { text: 'يَا أَيُّهَا الَّذِينَ آمَنُوا ارْكَعُوا وَاسْجُدُوا وَاعْبُدُوا رَبَّكُمْ', number: '77', surah: 'سورة الحج', fileName: '22_77.webp' },
+      { text: 'وَإِذَا قِيلَ لَهُمُ اسْجُدُوا لِلرَّحْمَنِ قَالُوا وَمَا الرَّحْمَنُ', number: '60', surah: 'سورة الفرقان', fileName: '25_60.webp' },
+    ];
+
+    const TOTAL_QUESTIONS = AYAT_LIST.length;
+    const SHARED_GAME_STATE_KEY = 'globalGameState';
+    const LOCAL_PROGRESS_KEY = 'sajdahProgress';
+    const LEGACY_STATE_KEY = 'ayatGameState';
+    const DEFAULT_TEAMS = {
+      first: 'الفريق الأول',
+      second: 'الفريق الثاني'
+    };
+    const DEFAULT_SCORES = {
+      first: 0,
+      second: 0
+    };
+
+    function normalizeScore(value, fallback) {
+      const numericValue = Number(value);
+      return Number.isFinite(numericValue) ? numericValue : fallback;
+    }
+
+    function toLocalTeams(sharedTeams) {
+      const teams = sharedTeams || {};
+      return {
+        first: teams.right || teams.first || DEFAULT_TEAMS.first,
+        second: teams.left || teams.second || DEFAULT_TEAMS.second
+      };
+    }
+
+    function toLocalScores(sharedScores) {
+      const scores = sharedScores || {};
+      return {
+        first: normalizeScore(scores.right ?? scores.first, DEFAULT_SCORES.first),
+        second: normalizeScore(scores.left ?? scores.second, DEFAULT_SCORES.second)
+      };
+    }
+
+    function toLocalTurn(sharedTurn) {
+      return sharedTurn === 'left' || sharedTurn === 'second' ? 'second' : 'first';
+    }
+
+    function toSharedTeams(localTeams) {
+      return {
+        right: localTeams.first,
+        left: localTeams.second
+      };
+    }
+
+    function toSharedScores(localScores) {
+      return {
+        right: localScores.first,
+        left: localScores.second
+      };
+    }
+
+    function toSharedTurn(localTurn) {
+      return localTurn === 'second' ? 'left' : 'right';
+    }
+
+    function readLegacyState() {
+      const saved = UserLocalStorage.getItem(LEGACY_STATE_KEY);
+      if (!saved) {
+        return null;
+      }
+
+      try {
+        return JSON.parse(saved);
+      } catch (error) {
+        console.error('خطأ في تحميل الحالة القديمة:', error);
+        return null;
+      }
+    }
+
+    function loadSharedGameState() {
+      const saved = UserLocalStorage.getItem(SHARED_GAME_STATE_KEY);
+      if (!saved) {
+        return null;
+      }
+
+      try {
+        const parsed = JSON.parse(saved);
+        return {
+          teams: toLocalTeams(parsed.teams),
+          scores: toLocalScores(parsed.scores),
+          currentTurn: toLocalTurn(parsed.turn)
+        };
+      } catch (error) {
+        console.error('خطأ في تحميل الحالة المشتركة:', error);
+        return null;
+      }
+    }
+
+    function loadAnsweredQuestions(legacyState) {
+      const saved = UserLocalStorage.getItem(LOCAL_PROGRESS_KEY);
+      if (saved) {
+        try {
+          return new Set(JSON.parse(saved));
+        } catch (error) {
+          console.error('خطأ في تحميل تقدم الصفحة:', error);
+        }
+      }
+
+      return new Set(legacyState?.answeredQuestions || []);
+    }
+
+    // حالة اللعبة
+    let gameState = {
+      teams: { ...DEFAULT_TEAMS },
+      scores: { ...DEFAULT_SCORES },
+      currentTurn: 'first',
+      answeredQuestions: new Set()
+    };
+
+    // تحديث أسماء الفرق من localStorage عند تحميل الصفحة
+    function syncTeamNamesFromGlobal() {
+      const savedTeams = UserLocalStorage.getItem('quiz_teams');
+      if (savedTeams) {
+        try {
+          const globalTeams = JSON.parse(savedTeams);
+          gameState.teams = {
+            first: globalTeams.right || globalTeams.first || DEFAULT_TEAMS.first,
+            second: globalTeams.left || globalTeams.second || DEFAULT_TEAMS.second
+          };
+          saveGameState();
+          renderBoard();
+          console.log('تم تحديث أسماء الفرق من التخزين العام:', gameState.teams);
+        } catch(e) {}
+      }
+    }
+
+    // تحميل الحالة من localStorage
+    function loadGameState() {
+      const sharedState = loadSharedGameState();
+      const legacyState = readLegacyState();
+
+      if (sharedState) {
+        gameState.teams = sharedState.teams;
+        gameState.scores = sharedState.scores;
+        gameState.currentTurn = sharedState.currentTurn;
+      } else if (legacyState) {
+        gameState.teams = {
+          first: legacyState.teams?.first || DEFAULT_TEAMS.first,
+          second: legacyState.teams?.second || DEFAULT_TEAMS.second
+        };
+        gameState.scores = {
+          first: normalizeScore(legacyState.scores?.first, DEFAULT_SCORES.first),
+          second: normalizeScore(legacyState.scores?.second, DEFAULT_SCORES.second)
+        };
+        gameState.currentTurn = legacyState.currentTurn === 'second' ? 'second' : 'first';
+      }
+
+      gameState.answeredQuestions = loadAnsweredQuestions(legacyState);
+      
+      // مزامنة أسماء الفرق من التخزين العام
+      syncTeamNamesFromGlobal();
+
+      if (!sharedState && legacyState) {
+        saveGameState();
+      }
+    }
+
+    // حفظ الحالة
+    function saveGameState() {
+      const sharedState = {
+        teams: toSharedTeams(gameState.teams),
+        scores: toSharedScores(gameState.scores),
+        turn: toSharedTurn(gameState.currentTurn)
+      };
+      const sharedStateJson = JSON.stringify(sharedState);
+
+      UserLocalStorage.setItem(SHARED_GAME_STATE_KEY, sharedStateJson);
+      UserLocalStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(Array.from(gameState.answeredQuestions)));
+
+      try {
+        window.dispatchEvent(new StorageEvent('storage', {
+          key: SHARED_GAME_STATE_KEY,
+          newValue: sharedStateJson
+        }));
+      } catch (error) {}
+    }
+
+    // تحديث النقاط
+    function updateScore(team, delta) {
+      const newScore = Math.max(0, gameState.scores[team] + delta);
+      gameState.scores[team] = newScore;
+      saveGameState();
+      renderBoard();
+    }
+
+    // تبديل الدور
+    function switchTurn() {
+      gameState.currentTurn = gameState.currentTurn === 'first' ? 'second' : 'first';
+      saveGameState();
+      renderBoard();
+    }
+
+    // الحصول على اسم الفريق الحالي
+    function getCurrentTeamName() {
+      return gameState.currentTurn === 'first' ? gameState.teams.first : gameState.teams.second;
+    }
+
+    // الحصول على تكوين مستوى السؤال
+    function getQuestionLevel(index) {
+      const levels = [
+        { points: 100, difficulty: '', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)' },
+        { points: 100, difficulty: '', color: 'linear-gradient(135deg,#f59e0b,#fbbf24)' },
+        { points: 100, difficulty: '', color: 'linear-gradient(135deg,#66b4ff,#4d9fff)' },
+        { points: 100, difficulty: '', color: 'linear-gradient(135deg,#f59e0b,#fbbf24)' },
+      ];
+
+      return levels[index % 4];
+    }
+
+    // عرض لوحة الأسئلة الرئيسية
+    function renderBoard() {
+      let cardsHtml = '';
+      
+      for (let i = 0; i < TOTAL_QUESTIONS; i++) {
+        const level = getQuestionLevel(i);
+        const isAnswered = gameState.answeredQuestions.has(i);
+        const question = AYAT_LIST[i];
+        
+        const cardTone = isAnswered
+          ? 'linear-gradient(135deg,var(--tile-done),#7f889a)'
+          : level.color;
+
+        cardsHtml += `
+          <div class="question-card ${isAnswered ? 'answered' : ''}" data-question-index="${i}">
+            <div class="card-header" style="background: ${cardTone}">
+              <div class="points">${level.points}</div>
+              <div class="difficulty">${isAnswered ? '✓ تم الحل' : level.difficulty}</div>
+            </div>
+            <div class="card-footer" style="background: ${cardTone}; color: white;">
+              <div class="status ${isAnswered ? 'status-solved' : 'status-unsolved'}">
+                ${isAnswered ? '✓ تم الحل' : ` ${i + 1}`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const html = `
+        <div class="game-header">
+          <div class="logo-area">
+            <div class="logo-icon">🕌</div>
+            <div class="logo-text">
+              <h1>آيات السجود</h1>
+              <p>تحدى معلوماتك عن آيات السجود في القرآن الكريم</p>
+            </div>
+          </div>
+          <div class="controls">
+            <a class="btn btn-gold" id="backToCategoriesBtn" href="index.html">
+              <i class="fas fa-th-large"></i> الرجوع إلى الفئات
+            </a>
+            <button class="btn btn-primary" id="toggleTurnBtn">
+              <i class="fas fa-exchange-alt"></i> تبديل الدور
+            </button>
+            <button class="btn btn-danger" id="resetGameBtn">
+              <i class="fas fa-redo-alt"></i> إعادة تعيين
+            </button>
+          </div>
+        </div>
+
+        ${SharedContestantBar.render({
+          teams: gameState.teams,
+          scores: gameState.scores,
+          activeTeam: gameState.currentTurn,
+          teamOrder: ['first', 'second'],
+          buttonPayloadType: 'delta',
+          infoItems: [
+            { iconClass: 'fas fa-users', label: 'الدور الحالي', value: getCurrentTeamName() },
+            { iconClass: 'fas fa-question-circle', label: 'إجمالي الأسئلة', value: TOTAL_QUESTIONS },
+            { iconClass: 'fas fa-check-circle', label: 'تم الحل', value: gameState.answeredQuestions.size }
+          ]
+        })}
+
+        <div class="questions-grid" id="questionsGrid">
+          ${cardsHtml}
+        </div>
+      `;
+
+      document.getElementById('app').innerHTML = html;
+      
+      document.querySelectorAll('.score-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const team = btn.dataset.team;
+          const delta = parseInt(btn.dataset.delta);
+          updateScore(team, delta);
+        });
+      });
+
+      document.querySelectorAll('.question-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const index = parseInt(card.dataset.questionIndex);
+          if (!gameState.answeredQuestions.has(index)) {
+            renderQuestion(index);
+          }
+        });
+      });
+
+      document.getElementById('toggleTurnBtn')?.addEventListener('click', switchTurn);
+      document.getElementById('resetGameBtn')?.addEventListener('click', resetGame);
+    }
+
+    // عرض صفحة السؤال
+    function renderQuestion(index) {
+      const question = AYAT_LIST[index];
+      const level = getQuestionLevel(index);
+      const answer = `${question.surah} - الآية ${question.number}`;
+      const isAnswered = gameState.answeredQuestions.has(index);
+
+      const html = `
+        <div class="question-container">
+          <div class="question-header">
+            <div class="logo-area">
+              <div>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="btn" id="backToBoardBtn">
+                <i class="fas fa-arrow-right"></i> العودة للوحة
+              </button>
+            </div>
+          </div>
+
+          <div class="question-main">
+            <div class="question-info">
+              <h3 style="margin-bottom: 0.5em; font-size: 1.5rem; color: red; font-weight: 900; text-align: rtl;">في أي سوره اية السجده ورقم الآية<br></h3>
+              <p style="font-size: 3.1rem; line-height: 2.3; margin-top: 16px; font-weight: 700; letter-spacing: 0.5px; text-align: center;">
+              {${question.text}}
+              </p>
+            </div>
+
+            <div class="answer-panel">
+              <h3><i class="fas fa-lightbulb"></i> الإجابة الصحيحة</h3>
+              <div class="answer-display" id="answerDisplay">
+                ${isAnswered ? answer : ' اضغط على زر إظهار الإجابة'}
+              </div>
+              <div class="answer-actions">
+                <button class="btn btn-gold" id="revealAnswerBtn">
+                  <i class="fas fa-eye"></i> إظهار الإجابة
+                </button>
+                <button class="btn btn-success" id="markAnsweredBtn" ${isAnswered ? 'disabled' : ''}>
+                  <i class="fas fa-check"></i> ${isAnswered ? '✓ تم الحل' : 'تعليم السؤال كمجاب + احتساب النقاط'}
+                </button>
+              </div>
+              <div class="info-item" style="margin-top: 20px; justify-content: center; background: rgba(255,255,255,0.2); padding: 12px; border-radius: 12px;">
+                <i class="fas fa-users"></i>
+                الفريق المجيب: <strong>${getCurrentTeamName()}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('app').innerHTML = html;
+
+      let answerRevealed = isAnswered;
+      const answerDisplay = document.getElementById('answerDisplay');
+      const revealBtn = document.getElementById('revealAnswerBtn');
+      const markBtn = document.getElementById('markAnsweredBtn');
+      
+      revealBtn?.addEventListener('click', () => {
+        if (!answerRevealed) {
+          answerDisplay.textContent = answer;
+          answerDisplay.style.animation = 'fadeIn 0.5s';
+          answerRevealed = true;
+        } else {
+          answerDisplay.textContent = 'اضغط على زر إظهار الإجابة ';
+          answerRevealed = false;
+        }
+      });
+
+      markBtn?.addEventListener('click', () => {
+        if (!gameState.answeredQuestions.has(index)) {
+          gameState.answeredQuestions.add(index);
+          const currentTeam = gameState.currentTurn;
+          const levelPoints = getQuestionLevel(index).points;
+          gameState.scores[currentTeam] += levelPoints;
+          saveGameState();
+          switchTurn();
+          renderBoard();
+        }
+      });
+
+      document.getElementById('backToBoardBtn')?.addEventListener('click', () => {
+        renderBoard();
+      });
+    }
+
+    // إعادة تعيين اللعبة بالكامل
+    function resetGame() {
+      if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة؟\nسيتم مسح جميع النقاط والإجابات وإعادة تعيين الأدوار.')) {
+        gameState = {
+          teams: { ...DEFAULT_TEAMS },
+          scores: { ...DEFAULT_SCORES },
+          currentTurn: 'first',
+          answeredQuestions: new Set()
+        };
+        saveGameState();
+        renderBoard();
+      }
+    }
+
+    // الاستماع لتغييرات أسماء الفرق من الصفحة الرئيسية
+    window.addEventListener('storage', (event) => {
+      if (event.key === UserLocalStorage.getRawKey('quiz_teams') && event.newValue) {
+        try {
+          const globalTeams = JSON.parse(event.newValue);
+          gameState.teams = {
+            first: globalTeams.right || globalTeams.first || DEFAULT_TEAMS.first,
+            second: globalTeams.left || globalTeams.second || DEFAULT_TEAMS.second
+          };
+          saveGameState();
+          renderBoard();
+          console.log('تم تحديث أسماء الفرق من حدث التخزين:', gameState.teams);
+        } catch(e) {}
+      }
+      
+      if (event.key === SHARED_GAME_STATE_KEY) {
+        const sharedState = loadSharedGameState();
+        if (sharedState) {
+          gameState.teams = sharedState.teams;
+          gameState.scores = sharedState.scores;
+          gameState.currentTurn = sharedState.currentTurn;
+          if (document.getElementById('questionsGrid')) {
+            renderBoard();
+          }
+        }
+      }
+    });
+
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .answer-display {
+        transition: all 0.3s ease;
+      }
+      
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      
+      .btn:disabled:hover {
+        transform: none;
+      }
+    `;
+    document.head.appendChild(style);
+
+    // تهيئة اللعبة
+    loadGameState();
+    renderBoard();
+  </script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>

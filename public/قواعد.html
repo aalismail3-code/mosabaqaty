@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>اختبار قواعد اللغة الإنجليزية</title>
+  <style>
+    :root{
+      --bg-1:#f4f7ff;
+      --bg-2:#edf3ff;
+      --surface:rgba(255,255,255,.92);
+      --text:#182033;
+      --muted:#707a92;
+      --line:rgba(88,104,156,.16);
+      --shadow-lg:0 24px 60px rgba(23,32,70,.14);
+      --shadow-md:0 14px 30px rgba(23,32,70,.10);
+      --shadow-sm:0 8px 18px rgba(23,32,70,.08);
+      --primary:#6c63ff;
+      --primary-2:#4d9fff;
+      --accent:#ff964f;
+      --success:#16bf8a;
+      --danger:#ef4444;
+      --tile-done:#97a1b4;
+      --radius-2xl:36px;
+      --radius-xl:28px;
+      --radius-lg:24px;
+      --radius-md:18px;
+      --radius-sm:14px;
+      --container-max:1320px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+
+    body{
+      min-height:100vh;
+      font-family:"Cairo",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(108,99,255,.15), transparent 24%),
+        radial-gradient(circle at 88% 14%, rgba(77,159,255,.14), transparent 20%),
+        radial-gradient(circle at 50% 100%, rgba(255,150,79,.12), transparent 24%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      padding:16px;
+    }
+
+    button{
+      font-family:inherit;
+      border:none;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+
+    button:hover{transform:translateY(-2px)}
+    button:active{transform:translateY(0)}
+    button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+    .app-shell{
+      width:min(var(--container-max), 100%);
+      margin:0 auto;
+    }
+
+    .board-shell, .question-shell{
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,.82);
+      border-radius:var(--radius-2xl);
+      box-shadow:var(--shadow-lg);
+      overflow:hidden;
+      backdrop-filter:blur(16px);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      padding:20px 24px;
+      background:linear-gradient(135deg, #2f3548 0%, #434b64 52%, #2a3043 100%);
+      color:#fff;
+    }
+
+    .brand-group{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+      flex:1 1 320px;
+    }
+
+    .logo-badge{
+      width:60px;
+      height:60px;
+      border-radius:20px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, var(--accent), #ffb15e);
+      color:#fff;
+      font-size:28px;
+      flex-shrink:0;
+      box-shadow:0 12px 24px rgba(255,150,79,.28);
+    }
+
+    .brand-text h1, .brand-text h2{
+      font-size:1.7rem;
+      line-height:1.1;
+      font-weight:900;
+      margin:0;
+    }
+
+    .brand-text p{
+      margin-top:5px;
+      color:rgba(255,255,255,.78);
+      font-size:.92rem;
+      font-weight:700;
+    }
+
+    .toolbar{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:10px;
+      flex-wrap:wrap;
+      flex:1 1 260px;
+    }
+
+    .btn{
+      min-height:48px;
+      padding:12px 18px;
+      border-radius:16px;
+      font-size:.98rem;
+      font-weight:800;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      white-space:nowrap;
+      box-shadow:var(--shadow-sm);
+    }
+
+    .btn-primary{color:#fff;background:linear-gradient(135deg, var(--accent), #ff9f56)}
+    .btn-secondary{color:#fff;background:linear-gradient(135deg, var(--primary), var(--primary-2))}
+    .btn-soft{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+    .btn-light{color:var(--text);background:#edf2ff;border:1px solid #dbe6ff}
+    .btn-success{color:#fff;background:linear-gradient(135deg, var(--success), #1dd39a)}
+    .btn-danger{
+      color:#fff;
+      background:linear-gradient(135deg, var(--danger), #dc2626)
+    }
+
+    .turn-indicator{
+      margin:0 24px;
+      padding:14px 18px;
+      border-radius:20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      background:linear-gradient(135deg, rgba(108,99,255,.08), rgba(77,159,255,.1));
+      border:1px solid rgba(108,99,255,.13);
+    }
+
+    .turn-badge{
+      padding:8px 14px;
+      border-radius:999px;
+      color:#fff;
+      font-weight:900;
+      background:linear-gradient(135deg, var(--success), #1dd39a);
+    }
+
+    .board-content{padding:22px 24px 24px}
+
+    /* شبكة البطاقات */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .quiz-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: transform .18s, box-shadow .18s;
+      cursor: pointer;
+      border: 1px solid var(--line);
+    }
+
+    .quiz-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .quiz-card.completed {
+      opacity: 0.75;
+    }
+
+    .quiz-card-header {
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .quiz-card-points {
+      font-size: 1.8rem;
+      font-weight: 900;
+    }
+
+    .quiz-card-difficulty {
+      font-size: .8rem;
+      font-weight: 700;
+      margin-top: 5px;
+      opacity: 0.9;
+    }
+
+    .quiz-card-footer {
+      padding: 12px;
+      text-align: center;
+      background: linear-gradient(180deg, #fff, #f8fbff);
+    }
+
+    .quiz-card-status {
+      font-size: .75rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .board-note{
+      margin-top:16px;
+      color:var(--muted);
+      font-size:.95rem;
+      font-weight:700;
+      text-align:center;
+    }
+
+    /* واجهة السؤال */
+    .quiz-container {
+      padding: 22px 24px 24px;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .question-header .question-number {
+      margin-inline-end: 40px;
+    }
+    @media (max-width: 768px){
+      .question-header .question-number {
+        margin-inline-end: 0;
+        margin-bottom: 12px;
+      }
+    }
+
+    .question-number {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: 800;
+    }
+
+    .question-number.viewed {
+      background: linear-gradient(135deg, var(--success), #1dd39a);
+    }
+
+    .turn-badge-small {
+      background: linear-gradient(135deg, var(--success), #1dd39a);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: 800;
+    }
+
+    .question-viewed-mark {
+      margin-right: 8px;
+      font-size: .9rem;
+    }
+
+    .question-box {
+      background: linear-gradient(135deg, #fef9e6, #fff8e8);
+      border-radius: 25px;
+      padding: 30px;
+      margin-bottom: 25px;
+      text-align: center;
+      border: 1px solid #e8dcc8;
+      margin-top: 60px;
+    }
+
+    .question-text {
+      font-size: 2.7rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .answer-blank {
+      display: inline-block;
+      min-width: 140px;
+      padding: 6px 15px;
+      background: rgb(202, 188, 160);
+      color: #1f1d1d;
+      border-radius: 10px;
+      margin: 0 5px;
+      font-size: 1.6rem;
+      font-weight: 900;
+    }
+    .answer-blank #selected-answer {
+      font-size: 3.3rem;
+      font-weight: 900;
+      display: inline-block;
+      line-height: 1.2;
+            color: #e00808;
+
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: row-reverse;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+    .options-grid > .option-btn {
+      flex: 1 1 0;
+      min-width: 130px;
+    }
+
+    .option-btn {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 15px;
+      cursor: pointer;
+      transition: all .2s;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.1rem;
+      direction: ltr;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      transform: translateX(-3px);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: rgba(108,99,255,.1);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: rgba(22,191,138,.1);
+    }
+
+    .option-btn.incorrect {
+      border-color: var(--danger);
+      background: rgba(239,68,68,.1);
+    }
+
+    .option-letter {
+      font-weight: 900;
+      color: var(--primary);
+      margin-left: 8px;
+      font-size: 2.1rem;
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+
+    .option-text {
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+    }
+
+    .answer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+      
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    /* Popup Styles */
+    .result-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .result-popup.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup-content {
+      background: #fff;
+      border-radius: 40px;
+      padding: 35px;
+      text-align: center;
+      max-width: 450px;
+      width: 90%;
+      position: relative;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .result-popup.active .popup-content {
+      transform: scale(1);
+    }
+
+    .popup-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin: 0 auto 20px auto;
+    }
+
+    .popup-icon.correct {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .popup-icon.incorrect {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .popup-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .popup-title.correct {
+      color: var(--success);
+    }
+
+    .popup-title.incorrect {
+      color: var(--danger);
+    }
+
+    .popup-answer {
+      background: #edf2ff;
+      border-radius: 20px;
+      padding: 15px;
+      margin: 15px 0;
+    }
+
+    .popup-answer-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .popup-answer-text {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .popup-explanation {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 15px 0;
+    }
+
+    .popup-close {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: 800;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 768px){
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px;
+      }
+      .question-text{font-size:1.3rem}
+      .options-grid{grid-template-columns:1fr}
+      .answer-blank{font-size:1.2rem; min-width: 100px;}
+      .answer-actions{grid-template-columns:1fr}
+      .question-header{flex-direction: column; align-items: stretch;}
+      .question-number, .turn-badge-small{text-align: center;}
+    }
+
+    @media (max-width: 640px){
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px;
+      }
+      .quiz-card-points{font-size:1.3rem}
+    }
+
+    /* ===== AIR UNIFIED THEME OVERRIDE ===== */
+    :root{
+      --bg-primary:#0a0e27 !important;
+      --bg-secondary:#13183f !important;
+      --surface-light:rgba(255,255,255,.95) !important;
+      --text-primary:#ffffff !important;
+      --accent-gold:#ffd700 !important;
+      --accent-blue:#4d9fff !important;
+      --accent-green:#16bf8a !important;
+      --accent-red:#ef4444 !important;
+      --shadow:0 25px 40px rgba(0,0,0,.25) !important;
+      --transition:all .3s cubic-bezier(.4,0,.2,1) !important;
+      --text:#1a1a1a !important;
+      --muted:#5f6c8c !important;
+      --radius-2xl:24px !important;
+      --radius-xl:24px !important;
+      --radius-md:16px !important;
+    }
+
+    body{
+      color:var(--text-primary) !important;
+      background:linear-gradient(135deg,var(--bg-primary) 0%,var(--bg-secondary) 100%) !important;
+      padding:20px !important;
+    }
+
+    .app-shell{max-width:1600px !important;width:auto !important;margin:0 auto !important;}
+
+    .board-shell,.question-shell,.question-container{
+      background:transparent !important;
+      color:var(--text) !important;
+      box-shadow:none !important;
+      border:0 !important;
+      border-radius:0 !important;
+      overflow:visible !important;
+    }
+
+    .topbar,.game-header,.question-header{
+      background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.05)) !important;
+      backdrop-filter:blur(12px) !important;
+      -webkit-backdrop-filter:blur(12px) !important;
+      border-radius:var(--radius-2xl) !important;
+      padding:20px 32px !important;
+      margin-bottom:24px !important;
+      border:1px solid rgba(255,255,255,.10) !important;
+      color:#fff !important;
+    }
+
+    .logo-badge{
+      width:56px !important;
+      height:56px !important;
+      border-radius:20px !important;
+      background:linear-gradient(135deg,var(--accent-gold),#ff9933) !important;
+      color:#1a1a1a !important;
+      box-shadow:0 8px 20px rgba(255,215,0,.30) !important;
+    }
+
+    .brand-text h1,.brand-text h2{
+      font-size:1.8rem !important;
+      font-weight:900 !important;
+      line-height:1.2 !important;
+      color:#fff !important;
+    }
+
+    .brand-text p{
+      font-size:.85rem !important;
+      opacity:.82 !important;
+      color:rgba(255,255,255,.82) !important;
+    }
+
+    .toolbar{
+      display:flex !important;
+      gap:12px !important;
+      flex-wrap:wrap !important;
+      width:auto !important;
+    }
+
+    .btn{
+      min-height:48px !important;
+      padding:12px 24px !important;
+      border-radius:16px !important;
+      font-size:.9rem !important;
+      font-weight:800 !important;
+      background:rgba(255,255,255,.10) !important;
+      color:#fff !important;
+      backdrop-filter:blur(5px) !important;
+      box-shadow:none !important;
+      border:0 !important;
+      transition:var(--transition) !important;
+    }
+
+    .btn-primary,.btn-secondary{background:linear-gradient(135deg,var(--accent-blue),#3d7ed4) !important;box-shadow:0 4px 12px rgba(77,159,255,.30) !important;color:#fff !important;}
+    .btn-light{background:linear-gradient(135deg,var(--accent-gold),#e6b800) !important;color:#1a1a1a !important;}
+    .btn-success{background:linear-gradient(135deg,var(--accent-green),#0e9f6e) !important;color:#fff !important;}
+    .btn-danger{background:linear-gradient(135deg,var(--accent-red),#b91c1c) !important;color:#fff !important;}
+    .btn-soft{background:rgba(255,255,255,.10) !important;color:#fff !important;border:0 !important;}
+
+    .turn-indicator,.info-bar{
+      background:rgba(0,0,0,.30) !important;
+      border-radius:20px !important;
+      padding:16px 24px !important;
+      margin:0 0 24px 0 !important;
+      display:flex !important;
+      align-items:center !important;
+      justify-content:space-between !important;
+      gap:16px !important;
+      flex-wrap:wrap !important;
+      color:#fff !important;
+      border:0 !important;
+    }
+
+    .turn-indicator strong,.info-item{font-size:1rem !important;display:flex !important;align-items:center !important;gap:10px !important;flex-wrap:wrap !important;font-weight:800 !important;color:#fff !important;}
+    .turn-badge,.info-badge{background:var(--accent-gold) !important;color:#1a1a1a !important;padding:6px 16px !important;border-radius:999px !important;font-weight:900 !important;box-shadow:none !important;}
+
+    .board-content{padding:0 !important;}
+
+    .cards-grid{
+      display:grid !important;
+      grid-template-columns:repeat(auto-fill,minmax(200px,1fr)) !important;
+      gap:20px !important;
+    }
+
+    .quiz-card{
+      background:linear-gradient(135deg,#fff,#f8f9fa) !important;
+      border-radius:20px !important;
+      overflow:hidden !important;
+      cursor:pointer !important;
+      transition:var(--transition) !important;
+      box-shadow:0 8px 20px rgba(0,0,0,.15) !important;
+      border:0 !important;
+    }
+
+    .quiz-card:hover{transform:translateY(-8px) !important;box-shadow:0 16px 30px rgba(0,0,0,.25) !important;}
+    .quiz-card.completed{opacity:.7 !important;filter:grayscale(.3) !important;}
+    .quiz-card-header{padding:28px 16px !important;text-align:center !important;color:#fff !important;position:relative !important;overflow:hidden !important;isolation:isolate !important;}
+    .quiz-card-header::after{
+      content:'' !important;
+      position:absolute !important;
+      inset:0 !important;
+      background-image:url('./خلفية/قواعد.png') !important;
+      background-size:cover !important;
+      background-position:center !important;
+      opacity:.35 !important;
+      z-index:0 !important;
+    }
+    .quiz-card-header > *{position:relative !important;z-index:1 !important;}
+    .quiz-card-points{font-size:2.2rem !important;font-weight:900 !important;}
+    .quiz-card-difficulty{font-size:.8rem !important;margin-top:6px !important;opacity:.9 !important;}
+    .quiz-card-footer{padding:12px !important;text-align:center !important;background:#fff !important;color:#333 !important;}
+    .quiz-card-status{font-size:1.3rem !important;font-weight:900 !important;padding:6px 12px !important;border-radius:20px !important;display:inline-block !important;}
+    .board-note{margin-top:16px !important;color:rgba(255,255,255,.75) !important;font-size:.94rem !important;font-weight:800 !important;line-height:1.8 !important;text-align:center !important;}
+
+    .quiz-container{
+      background:var(--surface-light) !important;
+      border-radius:var(--radius-2xl) !important;
+      overflow:hidden !important;
+      color:var(--text) !important;
+      box-shadow:var(--shadow) !important;
+      padding:24px !important;
+    }
+
+    .question-header{
+      background:rgba(0,0,0,.30) !important;
+      border-radius:20px !important;
+      padding:16px 24px !important;
+      margin-bottom:24px !important;
+      border:0 !important;
+      color:#fff !important;
+      display:flex !important;
+      justify-content:space-between !important;
+      align-items:center !important;
+      flex-wrap:wrap !important;
+      gap:16px !important;
+    }
+
+    .question-header .question-number{margin-inline-end:0 !important;}
+
+    .question-number,.turn-badge-small{
+      background:var(--accent-gold) !important;
+      color:#1a1a1a !important;
+      padding:8px 16px !important;
+      border-radius:999px !important;
+      font-weight:900 !important;
+      box-shadow:none !important;
+    }
+
+    .question-number.viewed{background:linear-gradient(135deg,var(--accent-green),#0e9f6e) !important;color:#fff !important;}
+
+    .question-box{
+      background:#f8f9fa !important;
+      border-radius:20px !important;
+      padding:24px !important;
+      border:1px solid rgba(0,0,0,.06) !important;
+      box-shadow:0 8px 20px rgba(0,0,0,.08) !important;
+      margin:0 0 24px !important;
+      text-align:center !important;
+    }
+
+    .question-text{
+      font-size:2.3rem !important;
+      font-weight:900 !important;
+      color:#1a1a1a !important;
+      line-height:1.7 !important;
+    }
+
+    .answer-blank{
+      background:rgba(77,159,255,.12) !important;
+      color:#30446f !important;
+      border:1px solid rgba(77,159,255,.18) !important;
+      border-radius:14px !important;
+      min-width:140px !important;
+    }
+
+    .answer-blank #selected-answer{color:var(--accent-red) !important;font-size:2.2rem !important;}
+
+    .options-grid{
+      display:grid !important;
+      grid-template-columns:1fr 1fr !important;
+      gap:12px !important;
+      margin-bottom:25px !important;
+    }
+
+    .options-grid > .option-btn{min-width:0 !important;}
+
+    .option-btn{
+      background:#fff !important;
+      border:2px solid rgba(77,159,255,.16) !important;
+      border-radius:16px !important;
+      padding:14px 16px !important;
+      transition:var(--transition) !important;
+      box-shadow:0 4px 12px rgba(0,0,0,.05) !important;
+    }
+
+    .option-btn:hover{border-color:var(--accent-blue) !important;transform:translateY(-3px) !important;}
+    .option-btn.selected{border-color:var(--accent-blue) !important;background:rgba(77,159,255,.10) !important;}
+    .option-btn.correct{border-color:var(--accent-green) !important;background:rgba(22,191,138,.12) !important;}
+    .option-btn.incorrect{border-color:var(--accent-red) !important;background:rgba(239,68,68,.12) !important;}
+    .option-letter{color:var(--accent-blue) !important;font-size:1.8rem !important;}
+    .option-text{font-size:1.45rem !important;font-weight:800 !important;color:#1a1a1a !important;}
+
+    .answer-actions{display:grid !important;grid-template-columns:1fr 1fr !important;gap:12px !important;margin-top:20px !important;}
+    .answer-actions .btn{width:100% !important;}
+
+    footer{
+      text-align:center !important;
+      padding:20px !important;
+      color:rgba(255,255,255,.82) !important;
+      font-size:.8rem !important;
+    }
+
+    .result-popup{background:rgba(12,16,29,.84) !important;backdrop-filter:blur(6px) !important;}
+    .popup-content{
+      background:var(--surface-light) !important;
+      border-radius:24px !important;
+      box-shadow:var(--shadow) !important;
+      padding:28px !important;
+    }
+    .popup-answer{background:#f8f9fa !important;border-radius:16px !important;border:1px solid rgba(0,0,0,.06) !important;}
+    .popup-answer-text{color:var(--accent-blue) !important;}
+    .popup-explanation{color:var(--muted) !important;}
+    .popup-close{background:linear-gradient(135deg,var(--accent-blue),#3d7ed4) !important;border-radius:16px !important;}
+
+    @media (max-width:1080px){
+      .question-text{font-size:1.8rem !important;}
+    }
+
+    @media (max-width:840px){
+      body{padding:12px !important;}
+      .brand-text h1,.brand-text h2{font-size:1.45rem !important;}
+      .options-grid{grid-template-columns:1fr !important;}
+    }
+
+    @media (max-width:640px){
+      .topbar{padding:16px !important;}
+      .toolbar{width:100% !important;}
+      .toolbar .btn{flex:1 1 calc(50% - 6px) !important;min-width:0 !important;}
+      .logo-badge{width:52px !important;height:52px !important;border-radius:16px !important;font-size:24px !important;}
+      .cards-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr)) !important;gap:12px !important;}
+      .quiz-card-points{font-size:1.5rem !important;}
+      .quiz-container{padding:16px !important;}
+      .question-header{padding:12px 14px !important;border-radius:16px !important;}
+      .question-text{font-size:1.35rem !important;}
+      .answer-blank{min-width:100px !important;font-size:1.1rem !important;}
+      .answer-blank #selected-answer{font-size:1.6rem !important;}
+      .option-text{font-size:1.1rem !important;}
+      .answer-actions{grid-template-columns:1fr !important;}
+      .btn{min-height:44px !important;padding:11px 14px !important;font-size:.9rem !important;border-radius:14px !important;}
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="app"></div>
+  </div>
+
+  <!-- Popup النتيجة -->
+  <div id="resultPopup" class="result-popup">
+    <div class="popup-content">
+      <div class="popup-icon" id="popupIcon">
+        <i class="fas fa-check"></i>
+      </div>
+      <div class="popup-title" id="popupTitle">إجابة صحيحة!</div>
+      <div class="popup-answer">
+        <div class="popup-answer-label">الإجابة التي اخترتها:</div>
+        <div class="popup-answer-text" id="popupSelectedAnswer"></div>
+      </div>
+      <div class="popup-answer">
+        <div class="popup-answer-label">الإجابة الصحيحة:</div>
+        <div class="popup-answer-text" id="popupCorrectAnswer"></div>
+      </div>
+      <div class="popup-explanation" id="popupExplanation"></div>
+      <button class="popup-close" id="closePopupBtn">
+        <i class="fas fa-check"></i> حسناً
+      </button>
+    </div>
+  </div>
+
+  <script src="shared/user-state.js"></script>
+  <script src="shared/contestant-bar.js"></script>
+  <script>
+    // ==================== بيانات الأسئلة ====================
+    const quizData = [
+      { id: 0, question: "Neither Ali nor his friends ........ coming.", options: ["was", "is", "are", "were"], correct: 2, explanation: "الإجابة الصحيحة: 'are' لأن الفاعل الأقرب (friends) جمع." },
+      { id: 1, question: "They ........ to school every day.", options: ["went", "goes", "going", "go"], correct: 3, explanation: "الإجابة الصحيحة: 'go' لأنها تصف عادة يومية (Present Simple)." },
+
+      { id: 2, question: "It's high time we ........ home.", options: ["went", "go", "going", "goes"], correct: 0, explanation: "الإجابة الصحيحة: 'went' في جمل It's high time + past simple." },
+      { id: 3, question: "We ........ visited London many times.", options: ["have", "has", "had", "having"], correct: 0, explanation: "الإجابة الصحيحة: 'have' مع they/we/I في المضارع التام (Present Perfect)." },
+            
+      { id: 4, question: "If it rains, I ........ stay home.", options: ["may", "would", "should", "will"], correct: 3, explanation: "الإجابة الصحيحة: 'will' في الجمل الشرطية من النوع الأول." },
+      { id: 5, question: "The more you study, ........ you learn.", options: ["most", "more", "the more", "the most"], correct: 2, explanation: "الإجابة الصحيحة: 'the more' في صيغة المقارنة المزدوجة." },
+
+      { id: 6, question: "The car ........ by my father.", options: ["bought", "was bought", "is buying", "buys"], correct: 1, explanation: "الإجابة الصحيحة: 'was bought' لأنها صيغة المبني للمجهول في الماضي." },
+      { id: 7, question: "I'd rather you ........ smoking.", options: ["stop", "stopped", "stops", "stopping"], correct: 1, explanation: "الإجابة الصحيحة: 'stopped' بعد I'd rather في جملة عن شخص آخر." },
+
+      { id: 8, question: "This is the man ........ car was stolen.", options: ["which", "who", "whom", "whose"], correct: 3, explanation: "الإجابة الصحيحة: 'whose' للإشارة إلى الملكية." },
+      { id: 9, question: "She ........ be tired; she worked all day.", options: ["must", "can", "should", "may"], correct: 0, explanation: "الإجابة الصحيحة: 'must' للتعبير عن استنتاج قوي." },
+];
+      
+
+    
+
+    const totalQuestions = quizData.length;
+
+    function getLevelConfig(index) {
+      const colors = [
+        'linear-gradient(135deg,#1ec7a6,#0fb78f)',
+        'linear-gradient(135deg,#66b4ff,#4d9fff)',
+        'linear-gradient(135deg,#ff6b6b,#ff4d6d)',
+        'linear-gradient(135deg,#b36bff,#7d4dff)'
+      ];
+      const points = [100, 200, 100, 200];
+      const difficulty = ['', '', '', ''];
+      const idx = index % 4;
+      return {
+        name: `درجة ${points[idx]}`,
+        points: points[idx],
+        difficulty: difficulty[idx],
+        color: colors[idx]
+      };
+    }
+
+    // ==================== إدارة الحالة العامة ====================
+    const DEFAULT_TEAMS = { right: 'الفريق الأول', left: 'الفريق الثاني' };
+    const DEFAULT_SCORES = { right: 0, left: 0 };
+
+    function loadGlobalGameState() {
+      try {
+        const saved = UserLocalStorage.getItem('globalGameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            teams: { ...DEFAULT_TEAMS, ...(parsed.teams || {}) },
+            scores: { ...DEFAULT_SCORES, ...(parsed.scores || {}) },
+            turn: parsed.turn === 'left' ? 'left' : 'right'
+          };
+        }
+      } catch(e) {}
+      return { teams: DEFAULT_TEAMS, scores: DEFAULT_SCORES, turn: 'right' };
+    }
+
+    function saveGlobalGameState(teams, scores, turn) {
+      UserLocalStorage.setItem('globalGameState', JSON.stringify({ teams, scores, turn }));
+    }
+
+    // ==================== الحالة ====================
+    let globalState = loadGlobalGameState();
+    let teams = { ...globalState.teams };
+    let scores = { ...globalState.scores };
+    let currentTurn = globalState.turn;
+    let answeredQuestions = new Set();
+
+    const app = document.getElementById('app');
+    const ANSWERED_KEY = 'grammar_test_answers';
+
+    function loadAnsweredQuestions() {
+      const saved = UserLocalStorage.getItem(ANSWERED_KEY);
+      if(saved) {
+        try {
+          const arr = JSON.parse(saved);
+          answeredQuestions = new Set(arr);
+        } catch(e) {}
+      }
+    }
+
+    function saveAnsweredQuestions() {
+      UserLocalStorage.setItem(ANSWERED_KEY, JSON.stringify(Array.from(answeredQuestions)));
+    }
+
+    function isQuestionAnswered(qId) {
+      return answeredQuestions.has(qId);
+    }
+
+    function markQuestionAnswered(qId) {
+      answeredQuestions.add(qId);
+      saveAnsweredQuestions();
+    }
+
+    function getTurnName() {
+      return currentTurn === 'right' ? teams.right : teams.left;
+    }
+
+    function updateScore(team, operation) {
+      const delta = 100;
+      let newScore = scores[team];
+      if (operation === 'plus') newScore += delta;
+      else newScore = Math.max(0, newScore - delta);
+      scores[team] = newScore;
+      saveGlobalGameState(teams, scores, currentTurn);
+      renderBoard();
+    }
+
+    // ==================== عرض اللوحة الرئيسية ====================
+    function renderBoard() {
+      const answeredCount = answeredQuestions.size;
+      const cardsHtml = quizData.map((q, idx) => {
+        const level = getLevelConfig(idx);
+        const completed = isQuestionAnswered(idx);
+        return `
+          <div class="quiz-card ${completed ? 'completed' : ''}" data-question="${idx}">
+            <div class="quiz-card-header" style="background: ${level.color}">
+              <div class="quiz-card-points">${level.points}</div>
+              <div class="quiz-card-difficulty">${level.difficulty}</div>
+            </div>
+            <div class="quiz-card-footer">
+              <div class="quiz-card-status" style="background:${completed ? 'var(--success)' : 'var(--primary)'};color:#fff;">
+                ${completed ? '✓ تم الحل' : ` ${idx + 1}`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      app.innerHTML = `
+        <section class="board-shell">
+          <div class="topbar">
+            <div class="brand-group">
+              <div class="logo-badge">📚</div>
+              <div class="brand-text">
+                <h1>اختبار قواعد اللغة الإنجليزية</h1>
+                <p>اختر الإجابة الصحيحة لكل سؤال - كل سؤال مستقل</p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-soft" id="backToCategoriesBtn">الرجوع للفئات</button>
+              <button class="btn btn-primary" id="toggleTurnBtn">تبديل الدور</button>
+              <button class="btn btn-danger" id="resetGameBtn" type="button"><i class="fas fa-rotate-left"></i> إعادة تعيين الكل</button>
+            </div>
+          </div>
+          ${SharedContestantBar.renderScoreboard({
+            teams: teams,
+            scores: scores,
+            activeTeam: currentTurn,
+            teamOrder: ['right', 'left'],
+            buttonPayloadType: 'op'
+          })}
+
+          <div class="turn-indicator">
+            <strong>الدور الحالي على: <span class="turn-badge">${getTurnName()}</span></strong>
+            <strong>عدد الأسئلة: <span class="turn-badge">${totalQuestions}</span></strong>
+            <strong>تم الحل: <span class="turn-badge" style="background:var(--tile-done)">${answeredCount}</span></strong>
+          </div>
+          <div class="board-content">
+            <div class="cards-grid" id="cardsGrid">
+              ${cardsHtml}
+            </div>
+          </div>
+        </section>
+      `;
+      bindBoardEvents();
+    }
+
+    function bindBoardEvents() {
+      app.querySelectorAll('.score-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const { team, op } = e.currentTarget.dataset;
+          updateScore(team, op);
+        });
+      });
+      app.querySelectorAll('.quiz-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          const qIdx = Number(card.dataset.question);
+          startSingleQuestion(qIdx);
+        });
+      });
+      document.getElementById('toggleTurnBtn')?.addEventListener('click', () => {
+        currentTurn = currentTurn === 'right' ? 'left' : 'right';
+        saveGlobalGameState(teams, scores, currentTurn);
+        renderBoard();
+      });
+      document.getElementById('backToCategoriesBtn')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+      // زر إعادة تعيين الكل
+      document.getElementById('resetGameBtn')?.addEventListener('click', resetGame);
+      function resetGame() {
+        if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+          answeredQuestions.clear();
+          saveAnsweredQuestions();
+          scores = { right: 0, left: 0 };
+          currentTurn = 'right';
+          saveGlobalGameState(teams, scores, currentTurn);
+          renderBoard();
+        }
+      }
+    }
+
+    function startSingleQuestion(qIdx) {
+      currentQuestionObj = quizData[qIdx];
+      selectedAnswer = null;
+      isConfirmed = false;
+      const wasAnswered = isQuestionAnswered(qIdx);
+      if (wasAnswered) {
+        isConfirmed = true;
+      }
+      app.innerHTML = `
+        <section class="question-shell">
+          <div class="topbar">
+            <div class="brand-group">
+              <div class="logo-badge">📚</div>
+              <div class="brand-text">
+                <h2>اختبار قواعد اللغة الإنجليزية</h2>
+              </div>
+            </div>
+            <div class="toolbar">
+              <button class="btn btn-soft" id="backToBoardBtn">العودة للوحة</button>
+            </div>
+          </div>
+          <div class="quiz-container">
+            <div class="question-header">
+              <div class="question-number" id="question-number">
+                <span id="question-number-text">سؤال ${qIdx + 1}</span>
+                <span class="question-viewed-mark">✓</span>
+              </div>
+              <div class="turn-badge-small">
+                🎯 الدور: ${getTurnName()}
+              </div>
+            </div>
+            <div class="question-box">
+              <div class="question-text" id="question-text"></div>
+            </div>
+            <div class="options-grid" id="options-container"></div>
+            <div class="answer-actions">
+              <button class="btn btn-primary" id="confirmAnswerBtn"><i class="fas fa-check-circle"></i> تأكيد الإجابة</button>
+              <button class="btn ${wasAnswered ? 'btn-success' : 'btn-light'}" id="markAsAnsweredBtn" type="button">
+                ${wasAnswered ? '✅ تم تعليم السؤال' : '📌 تعليم السؤال كمجاب'}
+              </button>
+            </div>
+          </div>
+          <footer><p>جميع الحقوق محفوظة © 2026 Abdullah Alismail</p></footer>
+        </section>
+      `;
+      document.getElementById('backToBoardBtn')?.addEventListener('click', () => {
+        renderBoard();
+      });
+      document.getElementById('confirmAnswerBtn')?.addEventListener('click', confirmAnswer);
+      document.getElementById('markAsAnsweredBtn')?.addEventListener('click', markAsSolved);
+      loadSingleQuestion();
+    }
+
+    function markAsSolved() {
+      const markBtn = document.getElementById('markAsAnsweredBtn');
+      const questionNumberDiv = document.getElementById('question-number');
+      const confirmBtn = document.getElementById('confirmAnswerBtn');
+      if (isQuestionAnswered(currentQuestionObj.id)) {
+        answeredQuestions.delete(currentQuestionObj.id);
+        saveAnsweredQuestions();
+        if(markBtn) {
+          markBtn.innerHTML = '📌 تعليم السؤال كمجاب';
+          markBtn.className = 'btn btn-light';
+        }
+        questionNumberDiv.classList.remove('viewed');
+        isConfirmed = false;
+        selectedAnswer = null;
+        if(confirmBtn) confirmBtn.disabled = false;
+      } else {
+        markQuestionAnswered(currentQuestionObj.id);
+        if(markBtn) {
+          markBtn.innerHTML = '✅ تم تعليم السؤال';
+          markBtn.className = 'btn btn-success';
+        }
+        questionNumberDiv.classList.add('viewed');
+        if(confirmBtn) confirmBtn.disabled = true;
+        isConfirmed = true;
+      }
+      loadSingleQuestion();
+    }
+
+    function confirmAnswer() {
+      if (isQuestionAnswered(currentQuestionObj.id)) {
+        alert('تم حل هذا السؤال مسبقاً!');
+        return;
+      }
+      
+      if (selectedAnswer === null) {
+        alert('الرجاء اختيار إجابة أولاً');
+        return;
+      }
+      
+      const isCorrect = selectedAnswer === currentQuestionObj.correct;
+      const selectedAnswerText = currentQuestionObj.options[selectedAnswer];
+      const correctAnswerText = currentQuestionObj.options[currentQuestionObj.correct];
+      const explanation = currentQuestionObj.explanation;
+      
+      // عرض Popup النتيجة
+      showResultPopup(isCorrect, selectedAnswerText, correctAnswerText, explanation);
+      
+      // تحديث الحالة
+      isConfirmed = true;
+      if (isCorrect) {
+        markQuestionAnswered(currentQuestionObj.id);
+      }
+      
+      // تحديث واجهة الخيارات
+      loadSingleQuestion();
+      
+      // تحديث حالة زر التأكيد
+      const confirmBtn = document.getElementById('confirmAnswerBtn');
+      if (confirmBtn) confirmBtn.disabled = true;
+      
+      // تحديث زر تعليم السؤال
+      const markBtn = document.getElementById('markAsAnsweredBtn');
+      if (isCorrect && markBtn) {
+        markBtn.innerHTML = '<i class="fas fa-check-circle"></i> تم الحل ✓';
+        const questionNumberDiv = document.getElementById('question-number');
+        questionNumberDiv.classList.add('viewed');
+      }
+    }
+
+    function showResultPopup(isCorrect, selectedAnswerText, correctAnswerText, explanation) {
+      const popup = document.getElementById('resultPopup');
+      const popupIcon = document.getElementById('popupIcon');
+      const popupTitle = document.getElementById('popupTitle');
+      const popupSelectedAnswer = document.getElementById('popupSelectedAnswer');
+      const popupCorrectAnswer = document.getElementById('popupCorrectAnswer');
+      const popupExplanation = document.getElementById('popupExplanation');
+      
+      if (isCorrect) {
+        popupIcon.className = 'popup-icon correct';
+        popupIcon.innerHTML = '<i class="fas fa-check"></i>';
+        popupTitle.className = 'popup-title correct';
+        popupTitle.textContent = '✅ إجابة صحيحة!';
+      } else {
+        popupIcon.className = 'popup-icon incorrect';
+        popupIcon.innerHTML = '<i class="fas fa-times"></i>';
+        popupTitle.className = 'popup-title incorrect';
+        popupTitle.textContent = '❌ إجابة خاطئة!';
+      }
+      
+      popupSelectedAnswer.textContent = selectedAnswerText;
+      popupCorrectAnswer.textContent = correctAnswerText;
+      popupExplanation.textContent = explanation;
+      
+      popup.classList.add('active');
+    }
+
+    function closePopup() {
+      const popup = document.getElementById('resultPopup');
+      popup.classList.remove('active');
+    }
+
+    // ==================== واجهة السؤال الواحد ====================
+    let currentQuestionObj = null;
+    let selectedAnswer = null;
+    let isConfirmed = false;
+
+    function loadSingleQuestion() {
+      const q = currentQuestionObj;
+      const questionTextEl = document.getElementById('question-text');
+      const optionsContainer = document.getElementById('options-container');
+      const questionNumberDiv = document.getElementById('question-number');
+      const confirmBtn = document.getElementById('confirmAnswerBtn');
+      const markBtn = document.getElementById('markAsAnsweredBtn');
+      
+      questionTextEl.innerHTML = q.question.replace(/\.{3,}/g, 
+        `<span class="answer-blank">
+          <span id="selected-answer">${selectedAnswer !== null ? q.options[selectedAnswer] : '_____'}</span>
+        </span>`);
+      
+      optionsContainer.innerHTML = '';
+      q.options.forEach((option, index) => {
+        const optionElement = document.createElement('div');
+        optionElement.className = 'option-btn';
+        
+        if (selectedAnswer === index) optionElement.classList.add('selected');
+        if (isConfirmed && isQuestionAnswered(q.id)) {
+          if (index === q.correct) optionElement.classList.add('correct');
+          else if (index === selectedAnswer && index !== q.correct) optionElement.classList.add('incorrect');
+        }
+        
+        optionElement.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + index)}-</span><span class="option-text">${option}</span>`;
+        optionElement.onclick = () => selectAnswerOption(index);
+        optionsContainer.appendChild(optionElement);
+      });
+      
+      document.getElementById('question-number-text').textContent = `سؤال ${q.id + 1}`;
+      
+      const wasAnswered = isQuestionAnswered(q.id);
+      if (wasAnswered) {
+        questionNumberDiv.classList.add('viewed');
+        if (markBtn) markBtn.innerHTML = '<i class="fas fa-check-circle"></i> تم الحل ✓';
+        if (confirmBtn) confirmBtn.disabled = true;
+        isConfirmed = true;
+      } else {
+        questionNumberDiv.classList.remove('viewed');
+        if (markBtn) markBtn.innerHTML = '<i class="fas fa-check-circle"></i> تعليم السؤال كمجاب';
+        if (confirmBtn) confirmBtn.disabled = false;
+      }
+    }
+
+    function selectAnswerOption(answerIndex) {
+      if (isQuestionAnswered(currentQuestionObj.id)) return;
+      if (isConfirmed) return;
+      
+      selectedAnswer = answerIndex;
+      loadSingleQuestion();
+    }
+
+    function resetGame() {
+      if (confirm('⚠️ هل أنت متأكد من إعادة تعيين اللعبة بالكامل؟\nسيتم مسح جميع الإجابات والنقاط والدور الحالي.')) {
+        answeredQuestions.clear();
+        saveAnsweredQuestions();
+        scores = { right: 0, left: 0 };
+        currentTurn = 'right';
+        saveGlobalGameState(teams, scores, currentTurn);
+        renderBoard();
+      }
+    }
+
+    // ربط إغلاق الـ Popup
+    document.getElementById('closePopupBtn')?.addEventListener('click', closePopup);
+    // إغلاق عند الضغط خارج الـ Popup
+    document.getElementById('resultPopup')?.addEventListener('click', (e) => {
+      if (e.target === document.getElementById('resultPopup')) {
+        closePopup();
+      }
+    });
+
+    // تهيئة
+    loadAnsweredQuestions();
+    renderBoard();
+  </script>
+  <script src="shared/game-keyboard-shortcuts.js" defer></script>
+  <script src="shared/unified-timer.js" defer></script>
+</body>
+</html>
